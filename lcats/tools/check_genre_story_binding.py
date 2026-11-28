@@ -30,15 +30,19 @@ Problems are listed on stderr, one per line, in three kinds:
 
 Exit codes: ``0`` every baseline story is present and matches, and no unlisted
 story has a ``genre.json`` (one ``ok:`` line on stdout); ``1`` at least one
-problem; ``2`` an unreadable or malformed baseline, an empty baseline, or an
-unreadable or non-directory root.
+problem; ``2`` an unreadable or malformed baseline, an empty baseline, a
+non-directory root, or a root or directory under it that cannot be listed or
+examined (the check never reports ``ok`` after skipping part of the tree).
 """
 
 import argparse
+import errno
 import hashlib
 import json
+import os
 import pathlib
 import re
+import stat
 import sys
 from typing import Any
 
@@ -54,7 +58,7 @@ DEFAULT_BASELINE = (
 
 STORY_NAME = "story.json"
 SIDECAR_NAME = "genre.json"
-_HEX64 = re.compile(r"^[0-9a-f]{64}$")
+_HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
 def _require_story_id(lcats_id: str, where: str) -> str:
@@ -99,7 +103,7 @@ def load_baseline(path: pathlib.Path) -> dict[str, str]:
                 raise ValueError(f"{where}: missing string lcats_id")
             _require_story_id(lcats_id, where)
             story_hash = row.get("story_content_hash")
-            if not isinstance(story_hash, str) or not _HEX64.match(story_hash):
+            if not isinstance(story_hash, str) or not _HEX64.fullmatch(story_hash):
                 raise ValueError(
                     f"{where}: story_content_hash for {lcats_id} is not 64 hex digits"
                 )
@@ -120,6 +124,51 @@ def sha256_file(path: pathlib.Path) -> str:
     return digest.hexdigest()
 
 
+_ABSENT_ERRNOS = (errno.ENOENT, errno.ENOTDIR, errno.ELOOP)
+
+
+def _is_regular_file(path: pathlib.Path) -> bool:
+    """Return whether ``path`` is a regular file, following symlinks.
+
+    ``False`` only when the file is not there. Any other failure, such as a
+    permission error, propagates; ``Path.is_file`` does not promise that on every
+    Python version, and treating an unexaminable file as absent could let the
+    check pass.
+    """
+    try:
+        mode = os.stat(path).st_mode
+    except OSError as exc:
+        if exc.errno in _ABSENT_ERRNOS:
+            return False
+        raise
+    return stat.S_ISREG(mode)
+
+
+def _sidecar_ids(root: pathlib.Path) -> list[str]:
+    """Return ``<collection>/<story>`` for each ``genre.json`` under ``root``.
+
+    This walks with ``os.scandir`` rather than ``Path.glob``, which silently skips
+    a directory it cannot list. Here that would hide an unlisted sidecar and let
+    the check report ``ok``.
+
+    Raises:
+        OSError: If the root or a collection directory cannot be listed, or a
+            path in it cannot be examined.
+    """
+    found: list[str] = []
+    with os.scandir(root) as collections:
+        for collection in collections:
+            if not collection.is_dir():
+                continue
+            with os.scandir(collection.path) as stories:
+                for story in stories:
+                    if story.is_dir() and _is_regular_file(
+                        pathlib.Path(story.path) / SIDECAR_NAME
+                    ):
+                        found.append(f"{collection.name}/{story.name}")
+    return found
+
+
 def check_root(root: pathlib.Path, baseline: dict[str, str]) -> dict[str, list[str]]:
     """Compare ``root`` with ``baseline``; return problems by kind.
 
@@ -129,7 +178,8 @@ def check_root(root: pathlib.Path, baseline: dict[str, str]) -> dict[str, list[s
 
     Raises:
         ValueError: If ``root`` is not a directory.
-        OSError: If a story file that exists cannot be read.
+        OSError: If the root or a directory under it cannot be listed, a story
+            or sidecar path cannot be examined, or a story file cannot be read.
     """
     if not root.is_dir():
         raise ValueError(f"root is not a directory: {root}")
@@ -137,15 +187,11 @@ def check_root(root: pathlib.Path, baseline: dict[str, str]) -> dict[str, list[s
     missing: list[str] = []
     for lcats_id, expected in baseline.items():
         story = root / lcats_id / STORY_NAME
-        if not story.is_file():
+        if not _is_regular_file(story):
             missing.append(lcats_id)
         elif sha256_file(story) != expected:
             changed.append(lcats_id)
-    unlisted = [
-        f"{sidecar.parent.parent.name}/{sidecar.parent.name}"
-        for sidecar in root.glob(f"*/*/{SIDECAR_NAME}")
-        if sidecar.is_file()
-    ]
+    unlisted = _sidecar_ids(root)
     return {
         "changed": sorted(changed),
         "missing": sorted(missing),

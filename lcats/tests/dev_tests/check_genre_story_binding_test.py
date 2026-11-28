@@ -105,6 +105,8 @@ class LoadBaselineTest(unittest.TestCase):
             "short hash": self._row(story_hash="abc"),
             "uppercase hash": self._row(story_hash=_sha(b"x").upper()),
             "non-string hash": json.dumps({"lcats_id": "a/b", "story_content_hash": 7}),
+            "hash with a trailing newline": self._row(story_hash=_sha(b"x") + "\n"),
+            "hash with a leading space": self._row(story_hash=" " + _sha(b"x")),
         }
         for label, line in cases.items():
             with self.subTest(label), self.assertRaises(ValueError):
@@ -263,6 +265,14 @@ class MainTest(unittest.TestCase):
         code, _out, _err = self._main()
         self.assertEqual(code, 2)
 
+    def test_baseline_hash_with_trailing_newline_exits_2_not_changed(self):
+        row = {"lcats_id": "a/one", "story_content_hash": _sha(b"x") + "\n"}
+        self.baseline.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        code, out, err = self._main()
+        self.assertEqual(code, 2)
+        self.assertEqual(out, "")
+        self.assertNotIn("changed:", err)
+
     def test_missing_root_exits_2(self):
         code, _out, err = _run_main(
             "--root", str(self.root / "nope"), "--baseline", str(self.baseline)
@@ -277,6 +287,67 @@ class MainTest(unittest.TestCase):
         ):
             binding.main(["--baseline", str(self.baseline)])
         self.assertEqual(raised.exception.code, 2)
+
+
+@unittest.skipIf(
+    not hasattr(os, "geteuid") or os.geteuid() == 0,
+    "permission bits are not enforced for uid 0 or without POSIX permissions",
+)
+class UnlistableTreeTest(unittest.TestCase):
+    """A tree the check cannot fully examine must fail, never report ``ok``.
+
+    The baseline stories stay reachable by their known paths in the listing
+    cases, so only the scan for unlisted sidecars can notice the problem.
+    """
+
+    LISTING_DENIED = 0o111  # may traverse, may not list
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        base = pathlib.Path(self._tmp.name)
+        self.root = base / "data"
+        self.root.mkdir()
+        self.baseline_path = base / "baseline.jsonl"
+        stories = {"a/one": b"one"}
+        _write_root(self.root, stories)
+        _write_baseline(self.baseline_path, stories)
+        _write_root(self.root, {"c/extra": b"{}"})
+        (self.root / "c/extra/genre.json").write_text("{}", encoding="utf-8")
+
+    def _deny(self, path: pathlib.Path, mode: int) -> None:
+        original = path.stat().st_mode
+        path.chmod(mode)
+        # Cleanups run last-in first-out, so this runs before the tree is removed.
+        self.addCleanup(path.chmod, original)
+
+    def _assert_cannot_report_ok(self) -> None:
+        with self.assertRaises(OSError):
+            binding.check_root(self.root, binding.load_baseline(self.baseline_path))
+        code, out, err = _run_main(
+            "--root", str(self.root), "--baseline", str(self.baseline_path)
+        )
+        self.assertEqual(code, 2)
+        self.assertEqual(out, "")
+        self.assertTrue(err.startswith("error: "), err)
+
+    def test_the_unlisted_sidecar_is_found_while_everything_is_listable(self):
+        problems = binding.check_root(
+            self.root, binding.load_baseline(self.baseline_path)
+        )
+        self.assertEqual(problems["unlisted"], ["c/extra"])
+
+    def test_root_listing_denied(self):
+        self._deny(self.root, self.LISTING_DENIED)
+        self._assert_cannot_report_ok()
+
+    def test_collection_listing_denied(self):
+        self._deny(self.root / "c", self.LISTING_DENIED)
+        self._assert_cannot_report_ok()
+
+    def test_story_directory_that_cannot_be_examined(self):
+        self._deny(self.root / "c" / "extra", 0o000)
+        self._assert_cannot_report_ok()
 
 
 class RealBaselineTest(unittest.TestCase):
