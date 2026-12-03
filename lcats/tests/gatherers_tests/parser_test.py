@@ -7,7 +7,7 @@ mocks. Integration call-order checks remain in parser_wiring_test.py.
 
 import unittest
 
-from lcats.gatherers.mass_quantities import parser
+from lcats.gatherers import parser
 
 
 START = "*** START OF THE PROJECT GUTENBERG EBOOK SAMPLE ***"

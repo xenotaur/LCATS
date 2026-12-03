@@ -125,6 +125,8 @@ class DocumentationTests(unittest.TestCase):
     def test_migration_extraction_example_reuses_original_bytes_offline(self):
         path, inspect_example = self.migration_example("inspect-story")
         _, publish_example = self.migration_example("publish-story")
+
+
         with tempfile.TemporaryDirectory() as temporary:
             root = pathlib.Path(temporary)
             cache = root / "cache"
@@ -169,6 +171,7 @@ class DocumentationTests(unittest.TestCase):
                     )
                     namespace = {"source": source}
                     # Redirect only the documented output root; execute both real examples.
+                    
                     example = (
                         inspect_example
                         + "\n"
