@@ -100,7 +100,7 @@ the runbook must not lose evidence sidecars. It is not driven by WorldCon timing
 - **WI-PROMOTE-0133**: build the release-time story-binding check for the seeded genre
   sidecars: a read-only tool comparing the regenerated `data/` story bytes with the
   146-row baseline, a runbook step, and the adopted-decision status line for the
-  binding note. Proposed.
+  binding note. Resolved (PR #559; the tool is `tools/check_genre_story_binding.py`).
 
 Resolved provenance, not listed in `work_items` because they predate this
 workstream: `WI-PROMOTE-0108`, `WI-GENRE-0109`, `WI-PROMOTE-0112`,

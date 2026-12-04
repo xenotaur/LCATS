@@ -2,7 +2,7 @@
 id: WI-PROMOTE-0133
 title: Build the release-time story-binding check for the seeded genre sidecars
 type: deliverable
-status: proposed
+status: resolved
 priority: medium
 owner: unassigned
 contributors: []
@@ -27,7 +27,7 @@ depends_on:
 blocked_by: []
 blocked: false
 blocked_reason: null
-resolution: null
+resolution: 'Implemented and merged in PR #559: tools/check_genre_story_binding.py, a read-only check comparing the sha256 of each story.json under a root with the 146-row baseline from WI-PROMOTE-0124. It exits 1 for changed, missing or unlisted-with-genre.json stories, and 2 when the baseline or any required part of the tree cannot be read. It has 34 tests, including agreement with archive_checkpoints.py verify. Runbook step 3b states the mismatch rule, and the binding note status line records the adopted decision. A review round fixed two defects before merge: Path.glob silently skipping unlistable directories, and the hash pattern accepting a trailing newline. Not done by design: the effective-input hash and the gather reproducibility measurement stay in the backlog.'
 expected_actions:
   - read_files
   - create_file
