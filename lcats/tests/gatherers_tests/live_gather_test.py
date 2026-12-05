@@ -48,7 +48,7 @@ PARAGRAPHS = [
     f"Paragraph {i}: the travelers waited beside the quiet river and watched the boats."
     for i in range(15)
 ]
-BODY = "\n\n".join(PARAGRAPHS)
+BODY = "\n\n".join(PARAGRAPHS) + "\n"   # KMM 
 CONTENT = "The Bell\n\nJohn Smith\n\n" + BODY
 ENVELOPE = (
     "The Project Gutenberg eBook of The Bell\n\n"
@@ -159,6 +159,10 @@ class LiveGatherTests(unittest.TestCase):
         source.policy = resources.NetworkPolicy()
         report = parser.inspect_story(BOOK_ID, source=source)
         self.assertIsNone(report["rejection"])
+        print("----------------")
+        print(report["body"])
+        print(BODY)
+        print("----------------")
         self.assertEqual(report["body"], BODY)
         self.assertEqual(report["provenance"]["original_sha256"], artifact.sha256)
         self.assertEqual(report["metadata"]["aliases"], ["J. Smith"])
