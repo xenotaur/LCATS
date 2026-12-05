@@ -190,30 +190,22 @@ class TestGather(unittest.TestCase):
     """Unit tests for the gather() function."""
 
     def setUp(self):
-        """Set up isolated filesystem and registry state."""
         self._tmp = tempfile.TemporaryDirectory()
+        # gather() now writes a run_log.RunLog by default -- point it at a
+        # throwaway directory rather than the real default (logs/gather/
+        # relative to cwd), so these unit tests don't leave real files
+        # behind in whatever directory happens to run them (WI-RUNLOG-0082).
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
-
+        # Do not consult or modify the persistent LCATS registry in unit tests.
         self.registry_check = self.enterContext(
-            unittest.mock.patch(
+            patch(
                 "lcats.gatherers.gatherlib.registry.check_story",
                 return_value=False,
             )
         )
-
         self.registry_add = self.enterContext(
-            unittest.mock.patch(
-                "lcats.gatherers.gatherlib.registry.add_story"
-            )
+            patch("lcats.gatherers.gatherlib.registry.add_story")
         )
-
-#    def setUp(self):
-#        self._tmp = tempfile.TemporaryDirectory()
-#        # gather() now writes a run_log.RunLog by default -- point it at a
-#        # throwaway directory rather than the real default (logs/gather/
-#        # relative to cwd), so these unit tests don't leave real files
-#        # behind in whatever directory happens to run them (WI-RUNLOG-0082).
-#        self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -295,6 +287,16 @@ class TestGatherExtensionPoints(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
+        # Do not consult or modify the persistent LCATS registry in unit tests.
+        self.registry_check = self.enterContext(
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            )
+        )
+        self.registry_add = self.enterContext(
+            patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -358,7 +360,7 @@ class TestGatherExtensionPoints(unittest.TestCase):
             verbose=False,
             log_dir=self.log_dir,
         )
-        
+
         _filename, _url, callback = mock_instance.download.call_args_list[0].args
         _description, text, _metadata = callback("<html></html>")
         self.assertEqual(text, "fixed extraction result")
@@ -425,7 +427,6 @@ class TestGatherExtensionPoints(unittest.TestCase):
         called_urls = {call.args[1] for call in mock_instance.download.call_args_list}
         self.assertEqual(called_urls, {EXAMPLE_GUTENBERG})
 
-
         _filename, _url, callback = mock_instance.download.call_args_list[0].args
         html = """
         <html><body>
@@ -463,6 +464,16 @@ class TestGatherRunLogging(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
+        # Do not consult or modify the persistent LCATS registry in unit tests.
+        self.registry_check = self.enterContext(
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            )
+        )
+        self.registry_add = self.enterContext(
+            patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
 
     def tearDown(self):
         self._tmp.cleanup()

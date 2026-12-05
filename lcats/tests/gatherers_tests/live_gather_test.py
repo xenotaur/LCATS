@@ -25,6 +25,7 @@ from lcats.gatherers import downloaders
 from lcats.gatherers import gutenberg_source
 from lcats.gatherers import main
 from lcats.gatherers import parser
+from lcats.gatherers import registry
 from lcats.gatherers import overrides
 from lcats.gatherers.sherlock import gatherer as sherlock
 from lcats.gatherers import story_output
@@ -39,6 +40,10 @@ from tests.gettenberg_tests import catalog_test
 from tests.gettenberg_tests import preparation_test
 from tests.gettenberg_tests import resources_test
 
+# Keep references to the real functions before any per-test patches begin.
+_REAL_REGISTRY_CHECK = registry.check_story
+_REAL_REGISTRY_ADD = registry.add_story
+
 BOOK_ID = 990001
 SOURCE_URI = f"https://www.gutenberg.org/ebooks/{BOOK_ID}.txt.utf-8"
 ORIGIN = "https://fixture.invalid"
@@ -48,7 +53,7 @@ PARAGRAPHS = [
     f"Paragraph {i}: the travelers waited beside the quiet river and watched the boats."
     for i in range(15)
 ]
-BODY = "\n\n".join(PARAGRAPHS) + "\n"   # KMM 
+BODY = "\n\n".join(PARAGRAPHS) + "\n"
 CONTENT = "The Bell\n\nJohn Smith\n\n" + BODY
 ENVELOPE = (
     "The Project Gutenberg eBook of The Bell\n\n"
@@ -89,6 +94,26 @@ class LiveGatherTests(unittest.TestCase):
         self.root = pathlib.Path(self.temp.name).resolve()
         self.cache = self.root / "cache"
         self.data = self.root / "data"
+        # Use a real, isolated registry so successive runs can see registrations
+        # made earlier in the same test without touching the user's registry.
+        self.registry_path = self.root / "registry" / "test_registry.db"
+        original_check = _REAL_REGISTRY_CHECK
+        original_add = _REAL_REGISTRY_ADD
+
+        def check_test_story(filename, authors):
+            return original_check(filename, authors, registry=self.registry_path)
+
+        def add_test_story(filename, authors, source=None):
+            return original_add(
+                filename, authors, source=source, registry=self.registry_path
+            )
+
+        self.enterContext(
+            mock.patch.object(registry, "check_story", side_effect=check_test_story)
+        )
+        self.enterContext(
+            mock.patch.object(registry, "add_story", side_effect=add_test_story)
+        )
         self.archive = self.root / "fixture.tar.bz2"
         self.write_archive()
         self.manager = lifecycle.CatalogManager(self.cache)
@@ -159,10 +184,6 @@ class LiveGatherTests(unittest.TestCase):
         source.policy = resources.NetworkPolicy()
         report = parser.inspect_story(BOOK_ID, source=source)
         self.assertIsNone(report["rejection"])
-        print("----------------")
-        print(report["body"])
-        print(BODY)
-        print("----------------")
         self.assertEqual(report["body"], BODY)
         self.assertEqual(report["provenance"]["original_sha256"], artifact.sha256)
         self.assertEqual(report["metadata"]["aliases"], ["J. Smith"])
@@ -592,6 +613,9 @@ class LiveGatherTests(unittest.TestCase):
                 # Each status must encounter genuinely uncached sources/outputs.
                 self.cache = self.root / f"cache-{status}"
                 self.data = self.root / f"data-{status}"
+                self.registry_path = (
+                    self.root / f"registry-{status}" / "test_registry.db"
+                )
                 self.manager = lifecycle.CatalogManager(self.cache)
                 self.store = resources.ResourceStore(self.cache)
                 books, client, requests = self.http_batch(status)

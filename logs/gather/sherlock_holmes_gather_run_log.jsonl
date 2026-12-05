@@ -338,3 +338,17 @@
 {"corpus": "Sherlock Holmes", "event": "run_end", "story_count": 12, "timestamp": "2026-11-13T02:16:35.326977Z"}
 {"corpus": "Sherlock Holmes", "event": "run_start", "story_count": 12, "timestamp": "2026-11-13T12:59:59.567301Z"}
 {"corpus": "Sherlock Holmes", "event": "run_end", "story_count": 12, "timestamp": "2026-11-13T12:59:59.568966Z"}
+{"corpus": "Sherlock Holmes", "event": "run_start", "story_count": 12, "timestamp": "2026-12-05T00:53:44.742935Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "scandal_in_bohemia", "timestamp": "2026-12-05T00:53:44.789782Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "red_headed_league", "timestamp": "2026-12-05T00:53:44.853386Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "case_of_identity", "timestamp": "2026-12-05T00:53:44.892097Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "boscombe_valley", "timestamp": "2026-12-05T00:53:44.932116Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "five_orange_pips", "timestamp": "2026-12-05T00:53:44.973154Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "twisted_lip", "timestamp": "2026-12-05T00:53:45.013864Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "blue_carbuncle", "timestamp": "2026-12-05T00:53:45.086811Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "speckled_band", "timestamp": "2026-12-05T00:53:45.127772Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "engineers_thumb", "timestamp": "2026-12-05T00:53:45.168437Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "noble_bachelor", "timestamp": "2026-12-05T00:53:45.209599Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "beryl_coronet", "timestamp": "2026-12-05T00:53:45.250343Z"}
+{"corpus": "Sherlock Holmes", "event": "story_downloaded", "filename": "copper_beeches", "timestamp": "2026-12-05T00:53:45.323247Z"}
+{"corpus": "Sherlock Holmes", "event": "run_end", "story_count": 12, "timestamp": "2026-12-05T00:53:45.323290Z"}

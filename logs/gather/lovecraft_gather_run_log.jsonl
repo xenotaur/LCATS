@@ -386,3 +386,13 @@
 {"corpus": "Lovecraft", "event": "run_end", "story_count": 17, "timestamp": "2026-11-13T02:16:35.498450Z"}
 {"corpus": "Lovecraft", "event": "run_start", "story_count": 17, "timestamp": "2026-11-13T12:59:59.570054Z"}
 {"corpus": "Lovecraft", "event": "run_end", "story_count": 17, "timestamp": "2026-11-13T12:59:59.572515Z"}
+{"corpus": "Lovecraft", "event": "run_start", "story_count": 17, "timestamp": "2026-12-05T00:53:45.323951Z"}
+{"corpus": "Lovecraft", "event": "story_downloaded", "filename": "the_call_of_cthulhu", "timestamp": "2026-12-05T00:53:45.338996Z"}
+{"corpus": "Lovecraft", "event": "story_downloaded", "filename": "the_dunwich_horror", "timestamp": "2026-12-05T00:53:45.357171Z"}
+{"corpus": "Lovecraft", "event": "story_downloaded", "filename": "at_the_mountains_of_madness", "timestamp": "2026-12-05T00:53:45.398090Z"}
+{"corpus": "Lovecraft", "event": "story_downloaded", "filename": "the_shadow_over_innsmouth", "timestamp": "2026-12-05T00:53:45.417260Z"}
+{"corpus": "Lovecraft", "event": "story_downloaded", "filename": "the_shunned_house", "timestamp": "2026-12-05T00:53:45.430504Z"}
+{"corpus": "Lovecraft", "event": "story_downloaded", "filename": "the_case_of_charles_dexter_ward", "timestamp": "2026-12-05T00:53:45.467895Z"}
+{"corpus": "Lovecraft", "event": "story_downloaded", "filename": "the_horror_at_red_hook", "timestamp": "2026-12-05T00:53:45.479139Z"}
+{"corpus": "Lovecraft", "event": "story_downloaded", "filename": "through_the_gates_of_the_silver_key", "timestamp": "2026-12-05T00:53:45.495927Z"}
+{"corpus": "Lovecraft", "event": "run_end", "story_count": 17, "timestamp": "2026-12-05T00:53:45.496565Z"}

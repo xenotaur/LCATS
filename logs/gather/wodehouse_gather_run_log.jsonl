@@ -243,3 +243,6 @@
 {"corpus": "Wodehouse", "event": "run_end", "story_count": 12, "timestamp": "2026-11-13T02:16:35.701978Z"}
 {"corpus": "Wodehouse", "event": "run_start", "story_count": 12, "timestamp": "2026-11-13T12:59:59.586449Z"}
 {"corpus": "Wodehouse", "event": "run_end", "story_count": 12, "timestamp": "2026-11-13T12:59:59.588676Z"}
+{"corpus": "Wodehouse", "event": "run_start", "story_count": 12, "timestamp": "2026-12-05T00:53:45.678978Z"}
+{"corpus": "Wodehouse", "event": "story_downloaded", "filename": "the_mixer", "timestamp": "2026-12-05T00:53:45.713912Z"}
+{"corpus": "Wodehouse", "event": "run_end", "story_count": 12, "timestamp": "2026-12-05T00:53:45.714796Z"}

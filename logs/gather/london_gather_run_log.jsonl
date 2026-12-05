@@ -230,3 +230,13 @@
 {"corpus": "london", "event": "run_end", "story_count": 8, "timestamp": "2026-11-13T02:16:37.750449Z"}
 {"corpus": "london", "event": "run_start", "story_count": 8, "timestamp": "2026-11-13T12:59:59.602756Z"}
 {"corpus": "london", "event": "run_end", "story_count": 8, "timestamp": "2026-11-13T12:59:59.603915Z"}
+{"corpus": "london", "event": "run_start", "story_count": 8, "timestamp": "2026-12-05T00:53:47.496198Z"}
+{"corpus": "london", "event": "story_downloaded", "filename": "love_of_life", "timestamp": "2026-12-05T00:53:47.517007Z"}
+{"corpus": "london", "event": "story_downloaded", "filename": "a_day_s_lodging", "timestamp": "2026-12-05T00:53:47.535568Z"}
+{"corpus": "london", "event": "story_downloaded", "filename": "the_white_man_s_way", "timestamp": "2026-12-05T00:53:47.552892Z"}
+{"corpus": "london", "event": "story_downloaded", "filename": "the_story_of_keesh", "timestamp": "2026-12-05T00:53:47.598439Z"}
+{"corpus": "london", "event": "story_downloaded", "filename": "the_unexpected", "timestamp": "2026-12-05T00:53:47.618264Z"}
+{"corpus": "london", "event": "story_downloaded", "filename": "brown_wolf", "timestamp": "2026-12-05T00:53:47.637061Z"}
+{"corpus": "london", "event": "story_downloaded", "filename": "the_sun_dog_trail", "timestamp": "2026-12-05T00:53:47.657318Z"}
+{"corpus": "london", "event": "story_downloaded", "filename": "negore_the_coward", "timestamp": "2026-12-05T00:53:47.674076Z"}
+{"corpus": "london", "event": "run_end", "story_count": 8, "timestamp": "2026-12-05T00:53:47.674116Z"}

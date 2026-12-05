@@ -2238,13 +2238,6 @@ def gather_story_result(gatherer, story, *, source):
     title_db, author_part = file_name.split("__", 1)
     author_db = author_part.rsplit(".", 1)[0]
 
-    # Checking must not insert anything: acquisition, extraction and publication
-    # can still fail or reject this story.
-    if registry.check_story(title_db, author_db):
-        return StoryGatherResult(
-            story, None, "Mass Quantities -- Story already appears", "skipped"
-        )
-
     story_slug = os.path.splitext(file_name)[0]
     existing = (
         pathlib.Path(gatherer.path) / story_slug / discovery.CANONICAL_STORY_FILENAME
@@ -2254,6 +2247,13 @@ def gather_story_result(gatherer, story, *, source):
         # the source again. This also reconciles an unregistered existing file.
         registry.add_story(title_db, author_db, source="Gutenberg mass retrieval")
         return StoryGatherResult(story, str(existing), None, "reused")
+
+    # Checking must not insert anything: acquisition, extraction and publication
+    # can still fail or reject this story.
+    if registry.check_story(title_db, author_db):
+        return StoryGatherResult(
+            story, None, "Mass Quantities -- Story already appears", "skipped"
+        )
     report = _inspect_metadata(story, metadata, source)
     if report["rejection"] is not None:
         return StoryGatherResult(story, None, report["rejection"], "skipped")

@@ -278,3 +278,6 @@
 {"corpus": "Hemingway", "event": "run_end", "story_count": 14, "timestamp": "2026-11-13T02:16:35.662863Z"}
 {"corpus": "Hemingway", "event": "run_start", "story_count": 14, "timestamp": "2026-11-13T12:59:59.582929Z"}
 {"corpus": "Hemingway", "event": "run_end", "story_count": 14, "timestamp": "2026-11-13T12:59:59.584658Z"}
+{"corpus": "Hemingway", "event": "run_start", "story_count": 14, "timestamp": "2026-12-05T00:53:45.640876Z"}
+{"corpus": "Hemingway", "event": "story_downloaded", "filename": "to_day_is_friday", "timestamp": "2026-12-05T00:53:45.675307Z"}
+{"corpus": "Hemingway", "event": "run_end", "story_count": 14, "timestamp": "2026-12-05T00:53:45.675594Z"}
