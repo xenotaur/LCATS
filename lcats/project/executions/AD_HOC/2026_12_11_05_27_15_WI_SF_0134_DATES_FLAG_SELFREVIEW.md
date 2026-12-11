@@ -3,8 +3,8 @@ execution_id: 2026_12_11_05_27_15_WI_SF_0134_DATES_FLAG_SELFREVIEW
 prompt_id: PROMPT(AD_HOC:WI_SF_0134_DATES_FLAG_SELFREVIEW)[2026-12-11T05:27:11+00:00]
 work_item: AD_HOC
 status: in_progress
-rerun_of:
-pr:
+rerun_of: 2026_12_11_05_28_03_WI_SF_0134
+pr: https://github.com/xenotaur/LCATS/pull/562
 commit:
 created_at: 2026-12-11T05:27:15+00:00
 agent: claude_app
