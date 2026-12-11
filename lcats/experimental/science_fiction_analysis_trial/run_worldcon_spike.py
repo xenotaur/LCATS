@@ -24,6 +24,7 @@ import urllib.parse
 import uuid
 from typing import Any, Callable, Iterable
 
+from lcats.analysis.science_fiction import composition_sources
 from lcats.analysis.science_fiction import evidence
 from lcats.analysis.science_fiction import fact_table
 from lcats.analysis.science_fiction import heinlein
@@ -173,12 +174,14 @@ class RunnerOptions:
     include_heinlein: bool = False
     include_heinlein_temporal: bool = False
     # Inputs of the date-aware stage. The analysis date defaults to today when
-    # unset; an owner-supplied composition interval is the only date source
-    # until the date tooling of WI-SF-0128 exists.
+    # unset. The composition interval comes either from one owner-supplied
+    # interval for the whole run, or per story from an owner-dates file
+    # (``lcats-composition-dates-v1``, read by ``composition_sources``).
     analysis_date: str | None = None
     model_knowledge_cutoff: str | None = None
     composition_earliest: str | None = None
     composition_latest: str | None = None
+    composition_dates_file: pathlib.Path | None = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -273,8 +276,9 @@ def run_spike(options: RunnerOptions) -> dict[str, Any]:
         options = dataclasses.replace(
             options, analysis_date=datetime.date.today().isoformat()
         )
-    _enforce_run_gate(manifest, options, selected_stories)
-    plan = _plan(options, manifest, selected_stories, output_root)
+    composition_dates = _load_composition_dates(options)
+    _enforce_run_gate(manifest, options, selected_stories, composition_dates)
+    plan = _plan(options, manifest, selected_stories, output_root, composition_dates)
     run_id = _new_run_id()
     if options.dry_run:
         return _summary(
@@ -334,7 +338,13 @@ def run_spike(options: RunnerOptions) -> dict[str, Any]:
                 "story_start", run_id=run_id, story_id=story.story_id, title=story.title
             )
             result = _run_story(
-                story, output_root, options, active_backend, run_id, log
+                story,
+                output_root,
+                options,
+                active_backend,
+                run_id,
+                log,
+                composition_dates=composition_dates,
             )
             results.append(result)
             _append_story_result(output_root, result)
@@ -462,6 +472,7 @@ def _run_story(
     active_backend: llm_backend.LLMBackend,
     run_id: str,
     log: run_log.RunLog | None = None,
+    composition_dates: CompositionDates | None = None,
 ) -> StoryResult:
     started = time.monotonic()
     input_tokens = 0
@@ -583,6 +594,7 @@ def _run_story(
                 output_root=output_root,
                 run_id=run_id,
                 log=log,
+                composition_dates=composition_dates,
             )
             if not temporal_reused:
                 input_tokens += temporal_response.input_tokens
@@ -2139,15 +2151,68 @@ def _run_heinlein_stage(
         )
 
 
+@dataclasses.dataclass(frozen=True)
+class CompositionDates:
+    """An owner-dates file read once per run: its entries and the hash of its bytes."""
+
+    path: pathlib.Path
+    sha256: str
+    stories: dict[str, composition_sources.OwnerDates]
+
+
+def _load_composition_dates(options: RunnerOptions) -> CompositionDates | None:
+    """The owner-dates file of the run, or ``None`` when none was given.
+
+    The file is read once, so the entries checked at preflight, the hash in the
+    run plan and the intervals every story uses all come from the same bytes. It
+    is the only date source when given, so it may not be combined with the
+    run-wide ``--composition-earliest`` and ``--composition-latest``.
+    """
+
+    if options.composition_dates_file is None:
+        return None
+    if options.composition_earliest is not None or (
+        options.composition_latest is not None
+    ):
+        raise ValueError(
+            "--composition-dates-file cannot be combined with "
+            "--composition-earliest or --composition-latest"
+        )
+    path = pathlib.Path(options.composition_dates_file)
+    data = path.read_bytes()
+    return CompositionDates(
+        path=path,
+        sha256=hashlib.sha256(data).hexdigest(),
+        stories=composition_sources.parse_owner_dates(data.decode("utf-8")),
+    )
+
+
 def _temporal_inputs(
     options: RunnerOptions,
+    story_id: str | None = None,
+    composition_dates: CompositionDates | None = None,
 ) -> tuple[str, str | None, heinlein_temporal.CompositionInterval]:
-    """The analysis date, model knowledge cutoff and owner-supplied interval."""
+    """The analysis date, model knowledge cutoff and composition interval.
+
+    With an owner-dates file the interval is that story's entry, or an unbounded
+    interval with a caveat when the file has no entry for it. Without one it is
+    the run-wide owner-supplied interval, or unbounded.
+    """
 
     analysis_date = options.analysis_date or datetime.date.today().isoformat()
     heinlein_temporal.month_range(analysis_date)
     if options.model_knowledge_cutoff is not None:
         heinlein_temporal.month_range(options.model_knowledge_cutoff)
+    if options.composition_dates_file is not None:
+        if composition_dates is None:
+            composition_dates = _load_composition_dates(options)
+        if composition_dates is None or story_id is None:
+            raise ValueError("a story is needed to read the owner dates file")
+        composition = composition_sources.build_interval(
+            owner=composition_dates.stories.get(story_id)
+        )
+        heinlein_temporal.validate_composition_window(composition, analysis_date)
+        return analysis_date, options.model_knowledge_cutoff, composition
     earliest = options.composition_earliest
     latest = options.composition_latest
     if earliest is None and latest is None:
@@ -2182,6 +2247,7 @@ def _run_heinlein_temporal_stage(
     output_root: pathlib.Path,
     run_id: str,
     log: run_log.RunLog | None,
+    composition_dates: CompositionDates | None = None,
 ) -> tuple[
     heinlein_temporal.HeinleinTemporalAnalysis,
     llm_backend.BackendResponse,
@@ -2203,7 +2269,9 @@ def _run_heinlein_temporal_stage(
     system_prompt = _heinlein_temporal_system_prompt()
     tool_schema = _heinlein_temporal_tool_schema()
     analysis_id = f"{_stable_slug(story.story_id)}-heinlein-temporal-v1"
-    analysis_date, cutoff, composition = _temporal_inputs(options)
+    analysis_date, cutoff, composition = _temporal_inputs(
+        options, story.story_id, composition_dates
+    )
     human, existing_statuses = heinlein_temporal.borrow_human(
         heinlein_analysis,
         story_hash=prepared.story_hash,
@@ -3575,13 +3643,23 @@ def _enforce_run_gate(
     manifest: SpikeManifest,
     options: RunnerOptions,
     stories: tuple[SpikeStory, ...],
+    composition_dates: CompositionDates | None = None,
 ) -> None:
     gate = manifest.gates[options.mode]
     if options.include_heinlein_temporal:
         # Operator date inputs are checked before any model call, so a typo
         # fails the run immediately instead of after four stages have spent
-        # their calls.
-        _temporal_inputs(options)
+        # their calls. With an owner-dates file every selected story's
+        # interval is checked here.
+        if composition_dates is None:
+            composition_dates = _load_composition_dates(options)
+        if composition_dates is None:
+            _temporal_inputs(options)
+        else:
+            for story in stories:
+                _temporal_inputs(options, story.story_id, composition_dates)
+    elif options.composition_dates_file is not None:
+        raise ValueError("--composition-dates-file needs --include-heinlein-temporal")
     if options.include_heinlein and _paid_call_requested(options, gate):
         raise ValueError(
             "the Heinlein stage adds a model call per story and is not covered "
@@ -3829,6 +3907,7 @@ def _plan(
     manifest: SpikeManifest,
     stories: tuple[SpikeStory, ...],
     output_root: pathlib.Path,
+    composition_dates: CompositionDates | None = None,
 ) -> dict[str, Any]:
     gate = manifest.gates[options.mode]
     return {
@@ -3852,6 +3931,11 @@ def _plan(
             if options.include_heinlein_temporal
             else {}
         ),
+        **(
+            {"composition_dates": _composition_dates_plan(composition_dates, stories)}
+            if composition_dates is not None
+            else {}
+        ),
         "retry_policy": {
             "truncation": "once_with_doubled_max_tokens",
             "transient_provider_or_network": "once",
@@ -3866,6 +3950,22 @@ def _plan(
         "cumulative_budget_usd": gate.cumulative_budget_usd,
         "prior_spend_usd": _effective_prior_spend(options),
         "estimated_story_cost_usd": gate.estimated_story_cost_usd,
+    }
+
+
+def _composition_dates_plan(
+    composition_dates: CompositionDates, stories: tuple[SpikeStory, ...]
+) -> dict[str, Any]:
+    """Which file dated the run, and which stories it does and does not cover."""
+
+    owner_dates = composition_dates.stories
+    run_ids = [story.story_id for story in stories]
+    return {
+        "path": _display_path(composition_dates.path),
+        "sha256": composition_dates.sha256,
+        "stories_with_dates": [item for item in run_ids if item in owner_dates],
+        "stories_without_dates": [item for item in run_ids if item not in owner_dates],
+        "unknown_story_ids": sorted(set(owner_dates) - set(run_ids)),
     }
 
 
@@ -4489,6 +4589,13 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         "--composition-latest",
         help="owner-supplied latest composition date (YYYY or YYYY-MM)",
     )
+    parser.add_argument(
+        "--composition-dates-file",
+        type=pathlib.Path,
+        help="owner-dates file (lcats-composition-dates-v1) giving each story its "
+        "own composition interval; a story with no entry is unbounded; cannot be "
+        "combined with --composition-earliest or --composition-latest",
+    )
     return parser.parse_args(argv)
 
 
@@ -4517,6 +4624,7 @@ def _options_from_args(args: argparse.Namespace) -> RunnerOptions:
         model_knowledge_cutoff=args.model_knowledge_cutoff,
         composition_earliest=args.composition_earliest,
         composition_latest=args.composition_latest,
+        composition_dates_file=args.composition_dates_file,
     )
 
 
