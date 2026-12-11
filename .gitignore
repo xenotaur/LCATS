@@ -33,14 +33,14 @@ lcats/tempspace
 Thumbs.db
 
 # Ignore local copies of data corpus.
-data/
+/data/
 lcats/data
 lcats/lcats/data
 lcats/notebooks/data
 lcats/lcats/notebooks/data
 
 # Ignore local copies of cache files.
-cache/
+/cache/
 lcats/cache
 lcats/lcats/cache
 lcats/notebooks/cache

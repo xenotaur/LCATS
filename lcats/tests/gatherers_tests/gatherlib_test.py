@@ -196,6 +196,16 @@ class TestGather(unittest.TestCase):
         # relative to cwd), so these unit tests don't leave real files
         # behind in whatever directory happens to run them (WI-RUNLOG-0082).
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
+        # Do not consult or modify the persistent LCATS registry in unit tests.
+        self.registry_check = self.enterContext(
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            )
+        )
+        self.registry_add = self.enterContext(
+            patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -277,6 +287,16 @@ class TestGatherExtensionPoints(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
+        # Do not consult or modify the persistent LCATS registry in unit tests.
+        self.registry_check = self.enterContext(
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            )
+        )
+        self.registry_add = self.enterContext(
+            patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -444,6 +464,16 @@ class TestGatherRunLogging(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
+        # Do not consult or modify the persistent LCATS registry in unit tests.
+        self.registry_check = self.enterContext(
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            )
+        )
+        self.registry_add = self.enterContext(
+            patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
 
     def tearDown(self):
         self._tmp.cleanup()
