@@ -2,10 +2,10 @@
 execution_id: 2026_12_11_05_35_33_WI_SF_0134_DATES_FLAG_REVIEW
 prompt_id: PROMPT(AD_HOC:WI_SF_0134_DATES_FLAG_REVIEW)[2026-12-11T05:35:29+00:00]
 work_item: AD_HOC
-status: in_progress
+status: landed
 rerun_of: 2026_12_11_05_28_03_WI_SF_0134
 pr: https://github.com/xenotaur/LCATS/pull/562
-commit:
+commit: b8e38ba4b0a51a77d0082e1f410dd32e8d99f6ac
 created_at: 2026-12-11T05:35:33+00:00
 agent: claude_app
 instruction_source: user_prompt
