@@ -394,6 +394,19 @@ class OwnerFileTest(unittest.TestCase):
     def test_an_empty_stories_object_is_a_valid_empty_file(self):
         self.assertEqual({}, cs.load_owner_dates(self._write(self._file())))
 
+    def test_parsing_text_matches_loading_the_file(self):
+        text = self._file(**{"london/brown_wolf": {"latest": "1906", "basis": "x"}})
+        self.assertEqual(
+            cs.load_owner_dates(self._write(text)), cs.parse_owner_dates(text)
+        )
+        duplicate = (
+            '{"version": "lcats-composition-dates-v1", "stories": '
+            '{"a": {"earliest": "1845", "basis": "x"}, '
+            '"a": {"earliest": "1900", "basis": "y"}}}'
+        )
+        with self.assertRaises(ValueError):
+            cs.parse_owner_dates(duplicate)
+
 
 if __name__ == "__main__":
     unittest.main()

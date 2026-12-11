@@ -91,9 +91,14 @@ are not the disputed-anecdote kind; an alternate-history story with no counted
 counterfactual premise (including one whose divergences are all incidental, which
 returns `absent`) or without `different: present`.
 
+## Runner support (added by WI-SF-0134)
+
+The runner reads this dates file per story with `--composition-dates-file`, and
+`manifests/heinlein_temporal_validation_manifest.json` holds both controls with
+the expected outcomes above, re-confirmed by the owner on 2026-12-10.
+
 ## Not decided
 
 - Lower bounds for both stories (none is supported by an opened source).
-- A runner flag to read the owner-dates file; WI-SF-0131 still needs one.
 - The nine hand checks listed in `composition_date_source_evaluation.md`, and the
   seven canary stories' own dates, are separate from these two controls.

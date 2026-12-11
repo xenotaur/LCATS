@@ -245,11 +245,19 @@ def owner_dates_from_dict(data: Any) -> dict[str, OwnerDates]:
     return result
 
 
+def parse_owner_dates(text: str) -> dict[str, OwnerDates]:
+    """Parse owner-dates file text; a duplicate story ID is an error.
+
+    Lets a caller hash and parse the same bytes, read once.
+    """
+
+    return owner_dates_from_dict(json.loads(text, object_pairs_hook=_no_duplicates))
+
+
 def load_owner_dates(path: pathlib.Path | str) -> dict[str, OwnerDates]:
     """Read a reviewable owner-dates file; a duplicate story ID is an error."""
 
-    text = pathlib.Path(path).read_text(encoding="utf-8")
-    return owner_dates_from_dict(json.loads(text, object_pairs_hook=_no_duplicates))
+    return parse_owner_dates(pathlib.Path(path).read_text(encoding="utf-8"))
 
 
 # --- interval construction -----------------------------------------------
