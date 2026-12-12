@@ -2,10 +2,10 @@
 execution_id: 2026_12_11_23_50_11_WI_PROMOTE_0135_SELFREVIEW
 prompt_id: PROMPT(AD_HOC:WI_PROMOTE_0135_SELFREVIEW)[2026-12-11T23:50:11+00:00]
 work_item: AD_HOC
-status: in_progress
+status: landed
 rerun_of: 2026_12_11_05_23_29_WI_PROMOTE_0135
 pr: https://github.com/xenotaur/LCATS/pull/561
-commit:
+commit: 20c0c6d72ae918670453c7b11f799db7fc20426f
 agent: claude_app
 instruction_source: https://github.com/xenotaur/LCATS/pull/561
 session_transcript: claude-app:6a2dbae2-adca-4a2a-92fe-2e95d3b2a4e0
