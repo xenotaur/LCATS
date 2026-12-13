@@ -96,9 +96,12 @@ returns `absent`) or without `different: present`.
 The runner reads this dates file per story with `--composition-dates-file`, and
 `manifests/heinlein_temporal_validation_manifest.json` holds both controls with
 the expected outcomes above, re-confirmed by the owner on 2026-12-10.
+The seven canary stories' own dates were recorded later, on 2026-12-11, in
+`heinlein_temporal_validation_dates.json`, which copies these two control
+entries unchanged; that is the file the canary run uses.
 
 ## Not decided
 
 - Lower bounds for both stories (none is supported by an opened source).
-- The nine hand checks listed in `composition_date_source_evaluation.md`, and the
-  seven canary stories' own dates, are separate from these two controls.
+- The nine hand checks listed in `composition_date_source_evaluation.md` are
+  separate from these two controls.

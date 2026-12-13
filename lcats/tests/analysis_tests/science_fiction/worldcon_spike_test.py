@@ -13,6 +13,8 @@ from unittest.mock import patch
 
 from experimental.science_fiction_analysis_trial import run_worldcon_spike
 from lcats.analysis.science_fiction import composition_sources
+from lcats.analysis.science_fiction import fact_table
+from lcats.analysis.science_fiction import heinlein_temporal
 from lcats.analysis.science_fiction import preparation
 from lcats.analysis.science_fiction import knight
 from lcats.analysis.science_fiction import novum
@@ -3385,6 +3387,7 @@ _VALIDATION_MANIFEST = (
     _EXPERIMENT_DIR / "manifests" / "heinlein_temporal_validation_manifest.json"
 )
 _CONTROL_DATES = _EXPERIMENT_DIR / "heinlein_temporal_control_dates.json"
+_VALIDATION_DATES = _EXPERIMENT_DIR / "heinlein_temporal_validation_dates.json"
 _OTHER_STAGE_TOOLS = (
     run_worldcon_spike.EVIDENCE_TOOL_NAME,
     run_worldcon_spike.KNIGHT_TOOL_NAME,
@@ -3655,6 +3658,42 @@ class WorldconTemporalValidationManifestTest(unittest.TestCase):
     def test_every_dated_control_is_in_the_manifest(self):
         dates = composition_sources.load_owner_dates(_CONTROL_DATES)
         self.assertTrue(set(dates) <= set(self.stories))
+
+    def test_the_validation_dates_cover_exactly_the_nine_stories(self):
+        dates = composition_sources.load_owner_dates(_VALIDATION_DATES)
+        self.assertEqual(set(self.EXPECTED_ORDER), set(dates))
+
+    def test_the_validation_dates_copy_the_control_entries_unchanged(self):
+        def stories(path):
+            return json.loads(path.read_text(encoding="utf-8"))["stories"]
+
+        validation = stories(_VALIDATION_DATES)
+        for story_id, entry in stories(_CONTROL_DATES).items():
+            self.assertEqual(entry, validation[story_id])
+
+    def test_sunburn_is_dated_before_the_mars_flip(self):
+        dates = composition_sources.load_owner_dates(_VALIDATION_DATES)
+        sunburn = dates["mass_quantities/a_case_of_sunburn__fontenay"]
+        mars = next(
+            fact
+            for fact in fact_table.default_table().facts
+            if fact.fact_id == "mars_thick_atmosphere"
+        )
+        self.assertLess(
+            heinlein_temporal.month_range(sunburn.latest)[1],
+            heinlein_temporal.month_range(mars.change_at)[0],
+        )
+
+    def test_a_lower_bound_is_set_only_where_a_source_dates_the_writing(self):
+        dates = composition_sources.load_owner_dates(_VALIDATION_DATES)
+        for story_id, entry in dates.items():
+            with self.subTest(story_id):
+                if entry.earliest is None:
+                    self.assertTrue(
+                        any("No lower bound" in caveat for caveat in entry.caveats)
+                    )
+                else:
+                    self.assertIn("written", entry.basis)
 
     def test_a_fake_smoke_run_dates_the_controls_and_writes_the_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:
