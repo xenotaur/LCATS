@@ -130,7 +130,7 @@ def gather_baseline_ebooks(
     worst = 0
     # Ascending, as the full run walks them, so an earlier id keeps a shared slug.
     ids = sorted(set(baseline_ebook_ids()) | set(extra_ids))
-    for number in ids:
+    for index, number in enumerate(ids):
         command = one_ebook_command(mode, number, cache_dir)
         code, text = run_logged(command, work, env, "console_mass_quantities.log")
         lines = [line for line in text.splitlines() if line.strip()]
@@ -144,6 +144,10 @@ def gather_baseline_ebooks(
         consecutive = consecutive + 1 if message.startswith("Gathering failed") else 0
         if mode == "cold" and consecutive >= MAX_CONSECUTIVE_FAILURES:
             print("stopping: repeated gather failures", file=sys.stderr)
+            # Give each untried ebook its cause, so it is not left unexplained.
+            reason = f"not attempted: run stopped after {consecutive} failures in a row"
+            for skipped in ids[index + 1 :]:
+                results[str(skipped)] = {"exit_code": None, "message": reason}
             break
     log_dir = work / "logs"
     log_dir.mkdir(exist_ok=True)

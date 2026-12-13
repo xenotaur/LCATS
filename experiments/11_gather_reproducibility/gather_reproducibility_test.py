@@ -11,6 +11,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -184,6 +185,24 @@ class RunGatherTest(unittest.TestCase):
         self.assertIn("--offline", replay)
         self.assertNotIn("--yes", replay)
         self.assertNotIn("--offline", cold)
+
+    def test_early_stop_records_untried_ebooks_as_not_attempted(self):
+        numbers = list(range(1, 9))
+        failed = (2, "Gathering failed: down\n")
+        with (
+            mock.patch.object(run_gather, "baseline_ebook_ids", lambda: numbers),
+            mock.patch.object(run_gather, "run_logged", lambda *args: failed),
+        ):
+            run_gather.gather_baseline_ebooks("cold", self.root, self.root, {})
+        logs = self.root / "logs"
+        results = json.loads((logs / "mass_quantities_ids.json").read_text())
+        self.assertEqual([str(n) for n in numbers], list(results))
+        self.assertEqual("Gathering failed: down", results["5"]["message"])
+        for number in ("6", "7", "8"):
+            self.assertIsNone(results[number]["exit_code"])
+            self.assertIn("not attempted", results[number]["message"])
+        by_story, _ = compare.load_log_causes(logs / "gather")
+        self.assertIn("not attempted", by_story[8])
 
     def test_cold_without_network_permission_is_refused(self):
         with self.assertRaises(SystemExit):
