@@ -3,8 +3,8 @@ execution_id: 2026_12_13_01_00_45_WI_SF_0131_CANARY_DATES_SELFREVIEW
 prompt_id: PROMPT(AD_HOC:WI_SF_0131_CANARY_DATES_SELFREVIEW)[2026-12-13T01:00:44+00:00]
 work_item: AD_HOC
 status: in_progress
-rerun_of:
-pr:
+rerun_of: 2026_12_13_01_01_24_WI_SF_0131_CANARY_DATES
+pr: https://github.com/xenotaur/LCATS/pull/564
 commit:
 created_at: 2026-12-13T01:00:45+00:00
 agent: claude_app
