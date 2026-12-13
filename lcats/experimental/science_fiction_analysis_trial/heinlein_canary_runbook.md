@@ -389,5 +389,16 @@ with the controls' owner dates:
 PYTHONPATH=src python experimental/science_fiction_analysis_trial/run_worldcon_spike.py --manifest experimental/science_fiction_analysis_trial/manifests/heinlein_temporal_validation_manifest.json --mode smoke --backend fake --include-heinlein --include-heinlein-temporal --analysis-date 2026-12-10 --composition-dates-file experimental/science_fiction_analysis_trial/heinlein_temporal_control_dates.json --output-root /tmp/lcats-wi-sf-0134-smoke
 ```
 
-The seven other canary stories have no owner dates yet, so a canary run with
-that file records them as unbounded and lists them in the run plan.
+For the canary run, pass `heinlein_temporal_validation_dates.json` instead: it
+dates all nine stories (the seven canary stories, each cited to sources opened
+on 2026-12-11 and accepted by the owner, plus the two control entries copied
+unchanged), so no story is left unbounded. The controls file stays as the
+record of the controls' own dating. A fake-backend check of the full canary set
+with that file:
+
+```bash
+PYTHONPATH=src python experimental/science_fiction_analysis_trial/run_worldcon_spike.py --manifest experimental/science_fiction_analysis_trial/manifests/heinlein_temporal_validation_manifest.json --mode canary --backend fake --include-heinlein --include-heinlein-temporal --analysis-date 2026-12-11 --composition-dates-file experimental/science_fiction_analysis_trial/heinlein_temporal_validation_dates.json --output-root /tmp/lcats-wi-sf-0131-canary-fake
+```
+
+The run plan's `composition_dates` entry should list nine stories with dates
+and none without.
