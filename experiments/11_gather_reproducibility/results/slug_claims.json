@@ -1,0 +1,775 @@
+{
+  "1_000_a_plate__mckenty": {
+    "baseline_id": 50921,
+    "claimants": [
+      50921
+    ],
+    "eligible_claimants": [
+      50921
+    ]
+  },
+  "2_b_r_0_2_b__vonnegut": {
+    "baseline_id": 21279,
+    "claimants": [
+      21279
+    ],
+    "eligible_claimants": [
+      21279
+    ]
+  },
+  "30deg_cattywonkus__bell": {
+    "baseline_id": 60862,
+    "claimants": [],
+    "eligible_claimants": []
+  },
+  "6_frightened_men__silverberg": {
+    "baseline_id": 65446,
+    "claimants": [],
+    "eligible_claimants": []
+  },
+  "8_million_dollars_from_mars__marks": {
+    "baseline_id": 66435,
+    "claimants": [],
+    "eligible_claimants": []
+  },
+  "a_bad_day_for_sales__leiber": {
+    "baseline_id": 50819,
+    "claimants": [
+      50819
+    ],
+    "eligible_claimants": [
+      50819
+    ]
+  },
+  "a_bad_day_for_vermin__laumer": {
+    "baseline_id": 51258,
+    "claimants": [
+      51258
+    ],
+    "eligible_claimants": [
+      51258
+    ]
+  },
+  "a_bottle_of_old_wine__lewis": {
+    "baseline_id": 30004,
+    "claimants": [
+      30004
+    ],
+    "eligible_claimants": [
+      30004
+    ]
+  },
+  "a_case_of_sunburn__fontenay": {
+    "baseline_id": 59825,
+    "claimants": [
+      59825
+    ],
+    "eligible_claimants": [
+      59825
+    ]
+  },
+  "a_city_near_centaurus__doede": {
+    "baseline_id": 50802,
+    "claimants": [
+      50802
+    ],
+    "eligible_claimants": [
+      50802
+    ]
+  },
+  "a_cold_night_for_crying__marlowe": {
+    "baseline_id": 58790,
+    "claimants": [
+      58790
+    ],
+    "eligible_claimants": [
+      58790
+    ]
+  },
+  "a_drift_from_redwood_camp__harte": {
+    "baseline_id": 2712,
+    "claimants": [
+      2712
+    ],
+    "eligible_claimants": [
+      2712
+    ]
+  },
+  "a_fall_of_glass__lee": {
+    "baseline_id": 51609,
+    "claimants": [
+      51609
+    ],
+    "eligible_claimants": [
+      51609
+    ]
+  },
+  "a_filbert_is_a_nut__raphael": {
+    "baseline_id": 23588,
+    "claimants": [
+      23588
+    ],
+    "eligible_claimants": [
+      23588
+    ]
+  },
+  "a_gift_for_terra__holden": {
+    "baseline_id": 32487,
+    "claimants": [
+      32487
+    ],
+    "eligible_claimants": [
+      32487
+    ]
+  },
+  "a_gift_from_earth__banister": {
+    "baseline_id": 51129,
+    "claimants": [
+      51129
+    ],
+    "eligible_claimants": [
+      51129
+    ]
+  },
+  "a_great_day_for_the_irish__hopf": {
+    "baseline_id": 60846,
+    "claimants": [
+      60846
+    ],
+    "eligible_claimants": [
+      60846
+    ]
+  },
+  "a_hitch_in_space__leiber": {
+    "baseline_id": 53042,
+    "claimants": [
+      53042
+    ],
+    "eligible_claimants": [
+      53042
+    ]
+  },
+  "a_husband_for_my_wife__stuart": {
+    "baseline_id": 51460,
+    "claimants": [
+      51460
+    ],
+    "eligible_claimants": [
+      51460
+    ]
+  },
+  "a_jar_of_jelly_beans__gregory": {
+    "baseline_id": 72538,
+    "claimants": [
+      72538
+    ],
+    "eligible_claimants": [
+      72538
+    ]
+  },
+  "a_philanthropist__bacon": {
+    "baseline_id": 23366,
+    "claimants": [
+      23366
+    ],
+    "eligible_claimants": [
+      23366
+    ]
+  },
+  "a_prevaricated_parade__tuttle": {
+    "baseline_id": 66857,
+    "claimants": [
+      66857
+    ],
+    "eligible_claimants": [
+      66857
+    ]
+  },
+  "a_reversion_to_type__bacon": {
+    "baseline_id": 23364,
+    "claimants": [
+      23364
+    ],
+    "eligible_claimants": [
+      23364
+    ]
+  },
+  "ajax_for_example__tuttle": {
+    "baseline_id": 68820,
+    "claimants": [
+      68820
+    ],
+    "eligible_claimants": [
+      68820
+    ]
+  },
+  "all_wool__tuttle": {
+    "baseline_id": 65933,
+    "claimants": [
+      65933
+    ],
+    "eligible_claimants": [
+      65933
+    ]
+  },
+  "amy_foster__conrad": {
+    "baseline_id": 495,
+    "claimants": [
+      495
+    ],
+    "eligible_claimants": [
+      495
+    ]
+  },
+  "back_home__davis": {
+    "baseline_id": 73567,
+    "claimants": [
+      73567
+    ],
+    "eligible_claimants": [
+      73567
+    ]
+  },
+  "bearly_reasonable__tuttle": {
+    "baseline_id": 66024,
+    "claimants": [
+      66024
+    ],
+    "eligible_claimants": [
+      66024
+    ]
+  },
+  "brown_john_s_body__marks": {
+    "baseline_id": 32076,
+    "claimants": [
+      32076
+    ],
+    "eligible_claimants": [
+      32076
+    ]
+  },
+  "cinders__tuttle": {
+    "baseline_id": 66044,
+    "claimants": [
+      66044
+    ],
+    "eligible_claimants": [
+      66044
+    ]
+  },
+  "cold_ghost__geier": {
+    "baseline_id": 32685,
+    "claimants": [
+      32685
+    ],
+    "eligible_claimants": [
+      32685
+    ]
+  },
+  "cool_air__lovecraft": {
+    "baseline_id": 73177,
+    "claimants": [
+      73177
+    ],
+    "eligible_claimants": [
+      73177
+    ]
+  },
+  "country_lodgings__mitford": {
+    "baseline_id": 22838,
+    "claimants": [
+      22838
+    ],
+    "eligible_claimants": [
+      22838
+    ]
+  },
+  "creepin_tintypes__tuttle": {
+    "baseline_id": 66045,
+    "claimants": [
+      66045
+    ],
+    "eligible_claimants": [
+      66045
+    ]
+  },
+  "death_and_taxes__hartzell": {
+    "baseline_id": 61158,
+    "claimants": [
+      61158
+    ],
+    "eligible_claimants": [
+      61158
+    ]
+  },
+  "dig_me_no_grave__howard": {
+    "baseline_id": 71066,
+    "claimants": [
+      71066
+    ],
+    "eligible_claimants": [
+      71066
+    ]
+  },
+  "dirty_work_for_doughgod__tuttle": {
+    "baseline_id": 66050,
+    "claimants": [
+      66050
+    ],
+    "eligible_claimants": [
+      66050
+    ]
+  },
+  "don_t_think_about_it__stuart": {
+    "baseline_id": 60935,
+    "claimants": [
+      60935
+    ],
+    "eligible_claimants": [
+      60935
+    ]
+  },
+  "doom_of_the_house_of_duryea__peirce": {
+    "baseline_id": 32710,
+    "claimants": [
+      32710
+    ],
+    "eligible_claimants": [
+      32710
+    ]
+  },
+  "dough_or_dynamite__tuttle": {
+    "baseline_id": 66898,
+    "claimants": [
+      66898
+    ],
+    "eligible_claimants": [
+      66898
+    ]
+  },
+  "each_man_kills__glad": {
+    "baseline_id": 23301,
+    "claimants": [
+      23301
+    ],
+    "eligible_claimants": [
+      23301
+    ]
+  },
+  "easy_come_easy_go__sabin": {
+    "baseline_id": 68450,
+    "claimants": [
+      68450
+    ],
+    "eligible_claimants": [
+      68450
+    ]
+  },
+  "easy_money__sinclair": {
+    "baseline_id": 71348,
+    "claimants": [
+      71348
+    ],
+    "eligible_claimants": [
+      71348
+    ]
+  },
+  "eight_million_dollars_from_mars__marks": {
+    "baseline_id": 66435,
+    "claimants": [
+      66435
+    ],
+    "eligible_claimants": [
+      66435
+    ]
+  },
+  "especially_dance_hall_women__ellerbe_ellerbe": {
+    "baseline_id": 73556,
+    "claimants": [
+      73556
+    ],
+    "eligible_claimants": [
+      73556
+    ]
+  },
+  "eve_s_diary_complete__twain": {
+    "baseline_id": 8525,
+    "claimants": [
+      8525
+    ],
+    "eligible_claimants": [
+      8525
+    ]
+  },
+  "extracts_from_adam_s_diary_translated_from_the_ori__twain": {
+    "baseline_id": 1892,
+    "claimants": [
+      1892
+    ],
+    "eligible_claimants": [
+      1892
+    ]
+  },
+  "he__lovecraft": {
+    "baseline_id": 68547,
+    "claimants": [
+      68547
+    ],
+    "eligible_claimants": [
+      68547
+    ]
+  },
+  "in_the_dark__clark": {
+    "baseline_id": 32638,
+    "claimants": [
+      32638
+    ],
+    "eligible_claimants": [
+      32638
+    ]
+  },
+  "in_the_valley_of_the_shadow__bacon": {
+    "baseline_id": 23365,
+    "claimants": [
+      23365
+    ],
+    "eligible_claimants": [
+      23365
+    ]
+  },
+  "into_the_blue__austin": {
+    "baseline_id": 73541,
+    "claimants": [
+      73541
+    ],
+    "eligible_claimants": [
+      73541
+    ]
+  },
+  "isle_of_the_undead__eshbach": {
+    "baseline_id": 32470,
+    "claimants": [
+      32470
+    ],
+    "eligible_claimants": [
+      32470
+    ]
+  },
+  "john_bull_on_the_guadalquivir_from_tales_from_all__trollope": {
+    "baseline_id": 3615,
+    "claimants": [
+      3615
+    ],
+    "eligible_claimants": [
+      3615
+    ]
+  },
+  "julia_the_apostate__bacon": {
+    "baseline_id": 23367,
+    "claimants": [
+      23367
+    ],
+    "eligible_claimants": [
+      23367
+    ]
+  },
+  "le_monsieur_de_la_petite_dame__burnett": {
+    "baseline_id": 23329,
+    "claimants": [
+      23329
+    ],
+    "eligible_claimants": [
+      23329
+    ]
+  },
+  "listen_children_listen__west": {
+    "baseline_id": 72506,
+    "claimants": [
+      72506
+    ],
+    "eligible_claimants": [
+      72506
+    ]
+  },
+  "long_odds__haggard": {
+    "baseline_id": 2730,
+    "claimants": [
+      1918,
+      2730
+    ],
+    "eligible_claimants": [
+      1918,
+      2730
+    ]
+  },
+  "miss_sarah_jack_of_spanish_town_jamaica__trollope": {
+    "baseline_id": 3699,
+    "claimants": [
+      3699
+    ],
+    "eligible_claimants": [
+      3699
+    ]
+  },
+  "mrs_dud_s_sister__bacon": {
+    "baseline_id": 23369,
+    "claimants": [
+      23369
+    ],
+    "eligible_claimants": [
+      23369
+    ]
+  },
+  "mrs_general_talboys__trollope": {
+    "baseline_id": 3716,
+    "claimants": [
+      3716
+    ],
+    "eligible_claimants": [
+      3716
+    ]
+  },
+  "mrs_korner_sins_her_mercies__jerome": {
+    "baseline_id": 867,
+    "claimants": [
+      867
+    ],
+    "eligible_claimants": [
+      867
+    ]
+  },
+  "my_friend_the_murderer__doyle": {
+    "baseline_id": 23059,
+    "claimants": [
+      23059
+    ],
+    "eligible_claimants": [
+      23059
+    ]
+  },
+  "one_day_at_arle__burnett": {
+    "baseline_id": 23330,
+    "claimants": [
+      23330
+    ],
+    "eligible_claimants": [
+      23330
+    ]
+  },
+  "passion_fruit__stacpoole": {
+    "baseline_id": 70651,
+    "claimants": [
+      70651
+    ],
+    "eligible_claimants": [
+      70651
+    ]
+  },
+  "puppet_government__revelle": {
+    "baseline_id": 60401,
+    "claimants": [
+      60401
+    ],
+    "eligible_claimants": [
+      60401
+    ]
+  },
+  "six_frightened_men__silverberg": {
+    "baseline_id": 65446,
+    "claimants": [
+      65446
+    ],
+    "eligible_claimants": [
+      65446
+    ]
+  },
+  "splashes_of_red__davis": {
+    "baseline_id": 73618,
+    "claimants": [
+      73618
+    ],
+    "eligible_claimants": [
+      73618
+    ]
+  },
+  "the_adventure_of_elizabeth_morey_of_new_york_1901__becke": {
+    "baseline_id": 25057,
+    "claimants": [
+      25057
+    ],
+    "eligible_claimants": [
+      25057
+    ]
+  },
+  "the_adventure_of_the_dying_detective__doyle": {
+    "baseline_id": 2347,
+    "claimants": [
+      2347
+    ],
+    "eligible_claimants": [
+      2347
+    ]
+  },
+  "the_adventure_of_the_red_circle__doyle": {
+    "baseline_id": 2345,
+    "claimants": [
+      2345
+    ],
+    "eligible_claimants": [
+      2345
+    ]
+  },
+  "the_courting_of_lady_jane__bacon": {
+    "baseline_id": 23368,
+    "claimants": [
+      23368
+    ],
+    "eligible_claimants": [
+      23368
+    ]
+  },
+  "the_facts_concerning_the_recent_carnival_of_crime__twain": {
+    "baseline_id": 3183,
+    "claimants": [
+      3183
+    ],
+    "eligible_claimants": [
+      3183
+    ]
+  },
+  "the_girl_in_the_crowd__terhune": {
+    "baseline_id": 69030,
+    "claimants": [
+      69030
+    ],
+    "eligible_claimants": [
+      69030
+    ]
+  },
+  "the_gray_brotherhood__leverage": {
+    "baseline_id": 68951,
+    "claimants": [
+      68951
+    ],
+    "eligible_claimants": [
+      68951
+    ]
+  },
+  "the_house_of_heine_brothers_in_munich__trollope": {
+    "baseline_id": 3724,
+    "claimants": [
+      3724
+    ],
+    "eligible_claimants": [
+      3724
+    ]
+  },
+  "the_hunter_s_lodge_case__christie": {
+    "baseline_id": 67160,
+    "claimants": [
+      67160
+    ],
+    "eligible_claimants": [
+      67160
+    ]
+  },
+  "the_lamplighter__dickens": {
+    "baseline_id": 927,
+    "claimants": [
+      927
+    ],
+    "eligible_claimants": [
+      927
+    ]
+  },
+  "the_leak__futrelle": {
+    "baseline_id": 37146,
+    "claimants": [
+      37146
+    ],
+    "eligible_claimants": [
+      37146
+    ]
+  },
+  "the_marriage_of_william_durrant__cummings": {
+    "baseline_id": 67342,
+    "claimants": [
+      67342
+    ],
+    "eligible_claimants": [
+      67342
+    ]
+  },
+  "the_pirate_s_pocket_book__calthrop": {
+    "baseline_id": 24783,
+    "claimants": [
+      24783
+    ],
+    "eligible_claimants": [
+      24783
+    ]
+  },
+  "the_red_fetish__long": {
+    "baseline_id": 73604,
+    "claimants": [
+      73604
+    ],
+    "eligible_claimants": [
+      73604
+    ]
+  },
+  "the_relics_of_general_chasse_a_tale_of_antwerp__trollope": {
+    "baseline_id": 3711,
+    "claimants": [
+      3711
+    ],
+    "eligible_claimants": [
+      3711
+    ]
+  },
+  "the_seven_missionaries__mcneile": {
+    "baseline_id": 74118,
+    "claimants": [
+      74118
+    ],
+    "eligible_claimants": [
+      74118
+    ]
+  },
+  "the_spring_of_a_lion__haggard": {
+    "baseline_id": 66915,
+    "claimants": [
+      66915
+    ],
+    "eligible_claimants": [
+      66915
+    ]
+  },
+  "the_westminster_alice__saki": {
+    "baseline_id": 58201,
+    "claimants": [
+      58201
+    ],
+    "eligible_claimants": [
+      58201
+    ]
+  },
+  "thirty_degrees_cattywonkus__bell": {
+    "baseline_id": 60862,
+    "claimants": [
+      60862
+    ],
+    "eligible_claimants": [
+      60862
+    ]
+  },
+  "to_the_lights__norton": {
+    "baseline_id": 69063,
+    "claimants": [
+      69063
+    ],
+    "eligible_claimants": [
+      69063
+    ]
+  }
+}
