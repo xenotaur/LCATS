@@ -7,8 +7,10 @@ options. It decides nothing and changes no gatherer, baseline, evidence file,
 
 **Short answer: no.** A release run as the runbook describes would stop at the
 step 3b seed dry run, because three seeded sidecars have no story to go to. Past
-that, the binding check would fail. In the cold run, 60 of the 146 stories were byte-identical to the
-assessed files, 83 differed and 3 were no longer produced under their assessed id.
+that, the binding check would fail. In the cold run, after one follow-up of its two
+network failures, 60 of the 146 stories were byte-identical to the assessed files,
+83 differed and 3 were no longer produced under their assessed id. (The cold run
+on its own gave 51, 82 and 13 not produced.)
 
 Runner, commands and per-story rows:
 [`experiments/11_gather_reproducibility/`](../../../experiments/11_gather_reproducibility/README.md).
@@ -36,6 +38,10 @@ twice, both times read-only at the source. The first replay ran the plain
 `lcats gather mass_quantities`, which aborted at its first cache miss
 (`results/run_a_full_collection_abort.txt`); the replay was then repeated, from a
 second copy, one ebook at a time.
+
+The work item asks for source hashes with the results. Only `mass_quantities`
+stories produced under their assessed id record a source identity; curated rows do
+not, and only the grimm source hashes were saved.
 
 ## Results
 
@@ -100,8 +106,9 @@ ASCII apostrophe in `Project Gutenberg's`, and the UTF-8 files for 23059 and
 - **Three renamed stories.** Leading digits are now spelled out, so
   `30deg_cattywonkus__bell`, `6_frightened_men__silverberg` and
   `8_million_dollars_from_mars__marks` appear as `thirty_degrees_...`,
-  `six_...` and `eight_million_...`. Their bodies are unchanged. Their sidecars
-  would have no story to sit beside.
+  `six_...` and `eight_million_...`. Their bodies are unchanged, but the title
+  the model is shown comes from the directory name, so their assessed input does
+  change. Their sidecars would have no story to sit beside.
 - **One slug collision.** Ebooks 1918 and 2730 are two Project Gutenberg versions
   of *Long Odds* and give the same slug. The full list is walked in ascending
   order, so 1918 writes `long_odds__haggard` first and 2730 reuses it. The sidecar
@@ -134,6 +141,12 @@ None is implemented here. They can be combined.
 | **2. Change what `gather` writes** (keep the old `url`, move provenance out of `story.json`) | The `url` and provenance difference on the 69 stories with identical bodies, only if serialization and `url` form match exactly | Changes the Gettenberg provenance design. Does not fix the `name` change on 3615, the 12 changed bodies, the renames, the collision or the grimm files. Byte equality would need to be re-measured |
 | **3. Accept harmless differences and re-baseline** | The provenance, `url`, quote, accent and whitespace differences | Needs a recorded owner decision that the assessments stay valid although `url` changed. The footer and 1918 cases are not harmless. The baseline becomes a hash of files that were never assessed, so it should keep the original hashes too |
 | **4. Re-assess the affected stories** | Gives current assessments for the new files | Up to 84 model assessments (and 2 for grimm), with their cost and possible changes of result; sidecars must be rebuilt and promoted. Does not stop the next upstream change |
+
+Options 3 and 4 carry a further cost. Tests in
+`tests/dev_tests/check_genre_story_binding_test.py`, and
+`archive_checkpoints.py verify`, require the tracked `corpora/` stories to match
+the baseline, and the baseline to match the archived checkpoints. Promoting changed
+stories, with or without a new baseline, breaks them unless that design changes too.
 
 Whatever is chosen, three problems are defects in their own right:
 

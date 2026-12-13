@@ -65,7 +65,8 @@ PYTHONPATH=lcats/src python experiments/11_gather_reproducibility/slug_claims.py
   cold run stops the `mass_quantities` pass after 5 failed ebooks in a row.
 - **Failures:** each collection, and by default each baseline ebook, has its own
   process, so one failure does not hide the rest. `run_gather.py` exits 0 when
-  everything was attempted; the per-process codes are in the work directory.
+  the run finishes, including after that early stop, whose untried ebooks are
+  recorded as not attempted; the per-process codes are in the work directory.
   `compare.py` exits 2 if a `corpora/` story no longer matches the baseline.
 - **Writes:** only under `<work>` and `results/`. The shared `data/` and cache are
   read once, to copy the cache for run A.
