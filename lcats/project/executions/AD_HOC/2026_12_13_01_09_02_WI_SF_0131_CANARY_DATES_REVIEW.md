@@ -2,10 +2,10 @@
 execution_id: 2026_12_13_01_09_02_WI_SF_0131_CANARY_DATES_REVIEW
 prompt_id: PROMPT(AD_HOC:WI_SF_0131_CANARY_DATES_REVIEW)[2026-12-13T01:09:02+00:00]
 work_item: AD_HOC
-status: in_progress
+status: landed
 rerun_of: 2026_12_13_01_01_24_WI_SF_0131_CANARY_DATES
 pr: https://github.com/xenotaur/LCATS/pull/564
-commit:
+commit: 6b7eabf0d918fa6d72e041c70d2d615715e1d59f
 created_at: 2026-12-13T01:09:02+00:00
 agent: claude_app
 instruction_source: project/work_items/proposed/WI-SF-0131.md
