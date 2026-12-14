@@ -1248,10 +1248,15 @@ against that baseline, `tools/check_genre_story_binding.py` with tests, as a ste
 `docs/reference/prepare-corpora-release.md` step 3b that states the re-assess-or-accept
 rule. It uses file bytes (conservative: also flags unused fields such as `year`).
 
+**Measured:** `WI-PROMOTE-0135` (`project/design/gather-reproducibility.md`,
+`experiments/11_gather_reproducibility/`) found that a fresh gather does not reproduce
+the assessed files: of 146, 60 identical, 83 differ and 3 are renamed.
+
 **Still open:** an effective-input hash over `author`, `url` and the body
-(exact; never a body hash alone, which misses changes the model is shown), and a
-measurement of whether a fresh `lcats gather` reproduces the stored text byte for byte
-(not measured).
+(exact; never a body hash alone, which misses changes the model is shown); the owner's
+choice among the options in the findings note; and three defects it found: the end-notice
+pattern in `gettenberg/cleanup.py` misses a typographic apostrophe (ebooks 23059, 23365), the `long_odds__haggard` slug collision (1918
+before 2730) and three renamed slugs that orphan their sidecars.
 
 **Related:** `project/design/genre-sidecar-story-binding.md`; `WI-PROMOTE-0118`;
 `WI-PROMOTE-0124`; `WI-PROMOTE-0133`; `WS-SIDECAR-SAFE-PROMOTION`.
