@@ -2,7 +2,7 @@
 id: WI-PROMOTE-0135
 title: Measure whether a fresh gather reproduces the story files the genre sidecars were assessed against
 type: investigation
-status: proposed
+status: resolved
 priority: high
 owner: unassigned
 contributors: []
@@ -25,7 +25,7 @@ depends_on:
 blocked_by: []
 blocked: false
 blocked_reason: null
-resolution: null
+resolution: 'Measured and merged in PR #563: a fresh gather does not reproduce the assessed stories. In the cold run plus one follow-up of its two network failures, 60 of 146 were byte-identical, 83 differed and 3 were renamed. Findings and options are in project/design/gather-reproducibility.md and the runner and per-story rows in experiments/11_gather_reproducibility/. Departures: run B gathered only the assessed mass_quantities ids plus 1918; the shared cache was copied twice for run A; source hashes were not saved for the curated collections apart from the grimm HTML. The choice among the options and the three defects found are left to the owner and recorded in the backlog.'
 expected_actions:
   - read_files
   - create_file

@@ -106,7 +106,7 @@ the runbook must not lose evidence sidecars. It is not driven by WorldCon timing
   binding note. Resolved (PR #559; the tool is `tools/check_genre_story_binding.py`).
 - **WI-PROMOTE-0135**: measure whether a fresh `gather` reproduces the story files the
   seeded genre sidecars were assessed against, classify every difference, and set out
-  options. Proposed.
+  options. Resolved (PR #563): a fresh gather does not reproduce them.
 
 Resolved provenance, not listed in `work_items` because they predate this
 workstream: `WI-PROMOTE-0108`, `WI-GENRE-0109`, `WI-PROMOTE-0112`,
