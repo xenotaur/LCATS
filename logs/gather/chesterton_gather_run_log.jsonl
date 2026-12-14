@@ -240,3 +240,7 @@
 {"corpus": "Chesterton", "event": "run_end", "story_count": 12, "timestamp": "2026-11-13T12:59:59.602189Z"}
 {"corpus": "Chesterton", "event": "run_start", "story_count": 12, "timestamp": "2026-12-05T00:53:47.486255Z"}
 {"corpus": "Chesterton", "event": "run_end", "story_count": 12, "timestamp": "2026-12-05T00:53:47.488304Z"}
+{"corpus": "Chesterton", "event": "run_start", "story_count": 12, "timestamp": "2026-12-11T19:28:46.311178Z"}
+{"corpus": "Chesterton", "event": "run_end", "story_count": 12, "timestamp": "2026-12-11T19:28:46.313487Z"}
+{"corpus": "Chesterton", "event": "run_start", "story_count": 12, "timestamp": "2026-12-12T00:34:09.755659Z"}
+{"corpus": "Chesterton", "event": "run_end", "story_count": 12, "timestamp": "2026-12-12T00:34:09.757266Z"}

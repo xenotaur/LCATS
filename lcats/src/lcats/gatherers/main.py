@@ -113,31 +113,34 @@ def run(
                 else "Network: permitted for missing sources during execution; catalog setup requires approval."
             )
             return "\n".join(lines), 0
-        with contextlib.ExitStack() as stack:
-            source = None
-            if service is not None:
-                approved = approval_cli.confirm_setup(service, service.plan(), yes=yes)
-                service.prepare(approved=approved)
-                from lcats.gatherers import gutenberg_source
+        with registry.use_cache_dir(cache_dir):
+            with contextlib.ExitStack() as stack:
+                source = None
+                if service is not None:
+                    approved = approval_cli.confirm_setup(
+                        service, service.plan(), yes=yes
+                    )
+                    service.prepare(approved=approved)
+                    from lcats.gatherers import gutenberg_source
 
-                catalog = stack.enter_context(service.manager.open())
-                source = gutenberg_source.GutenbergStorySource(
-                    catalog, service.store, routes=routes, policy=policy
-                )
-            summaries = []
-            incomplete = False
-            for item in requirements:
-                print(f"Running gatherer: {item.name}")
-                module = importlib.import_module(GATHERERS[item.name])
-                if item.needs_catalog:
-                    result = module.gather(source=source)
-                    if item.name == "mass_quantities":
-                        summaries.append(f"{item.name}: {result.summary}")
-                        incomplete = incomplete or result.incomplete
-                else:
-                    module.gather(offline=offline, cache_dir=cache_dir)
+                    catalog = stack.enter_context(service.manager.open())
+                    source = gutenberg_source.GutenbergStorySource(
+                        catalog, service.store, routes=routes, policy=policy
+                    )
+                summaries = []
+                incomplete = False
+                for item in requirements:
+                    print(f"Running gatherer: {item.name}")
+                    module = importlib.import_module(GATHERERS[item.name])
+                    if item.needs_catalog:
+                        result = module.gather(source=source)
+                        if item.name == "mass_quantities":
+                            summaries.append(f"{item.name}: {result.summary}")
+                            incomplete = incomplete or result.incomplete
+                    else:
+                        module.gather(offline=offline, cache_dir=cache_dir)
 
-        registry.export_registry(include_source=True)
+            registry.export_registry(include_source=True)
         if incomplete:
             return (
                 "Gathering incomplete: cleanup refusals or unavailable sources remain.\n"

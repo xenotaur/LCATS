@@ -18,6 +18,8 @@ The registry can also be exported as a human-readable text file.
 """
 
 import sqlite3
+import contextlib
+import contextvars
 import json
 import os
 from datetime import datetime
@@ -30,13 +32,52 @@ DEFAULT_REGISTRY_DIR = env.cache_root() / "registry"
 DEFAULT_REGISTRY = DEFAULT_REGISTRY_DIR / "lcats_registry.db"
 DEFAULT_REGISTRY_TSV = DEFAULT_REGISTRY_DIR / "lcats_registry.tsv"
 
+# A CLI invocation may select a different cache root. Context-local state
+# isolates simultaneous operations without altering LCATS_CACHE_DIR globally.
+_CACHE_DIR = contextvars.ContextVar("lcats_registry_cache_dir", default=None)
 
-def _connect(registry=DEFAULT_REGISTRY):
+
+@contextlib.contextmanager
+def use_cache_dir(cache_dir):
+    """Use a cache-specific registry for the duration of one gathering operation.
+
+    Args:
+        cache_dir: Explicit cache root, or None/False for the current
+            LCATS_CACHE_DIR (or its ordinary default).
+    """
+    if cache_dir is None or cache_dir is False:
+        yield
+        return
+
+    token = _CACHE_DIR.set(Path(cache_dir))
+    try:
+        yield
+    finally:
+        _CACHE_DIR.reset(token)
+
+
+def current_cache_root():
+    """Return the active cache root, resolving the environment at call time."""
+    selected = _CACHE_DIR.get()
+    return selected if selected is not None else env.cache_root()
+
+
+def default_registry_path():
+    """Return the SQLite path for the current gathering cache."""
+    return current_cache_root() / "registry" / "lcats_registry.db"
+
+
+def default_registry_tsv_path():
+    """Return the export path alongside the current gathering registry."""
+    return current_cache_root() / "registry" / "lcats_registry.tsv"
+
+
+def _connect(registry=None):
     """
     Open the registry database, creating it if necessary.
     """
 
-    registry_path = Path(registry)
+    registry_path = Path(default_registry_path() if registry is None else registry)
     registry_path.parent.mkdir(parents=True, exist_ok=True)
 
     conn = sqlite3.connect(registry_path)
@@ -90,7 +131,7 @@ def _normalize_filename(filename):
     return os.path.basename(os.fspath(filename)).strip().casefold()
 
 
-def check_story(filename, authors, registry=DEFAULT_REGISTRY):
+def check_story(filename, authors, registry=None):
     """
     Return True if the story is already in the registry.
 
@@ -128,7 +169,7 @@ def check_story(filename, authors, registry=DEFAULT_REGISTRY):
     return result is not None
 
 
-def add_story(filename, authors, source=None, registry=DEFAULT_REGISTRY):
+def add_story(filename, authors, source=None, registry=None):
     """
     Add a story to the registry.
 
@@ -170,9 +211,7 @@ def add_story(filename, authors, source=None, registry=DEFAULT_REGISTRY):
         return cursor.rowcount == 1
 
 
-def check_and_add(
-    filename, authors, mode="warn", source=None, registry=DEFAULT_REGISTRY
-):
+def check_and_add(filename, authors, mode="warn", source=None, registry=None):
     """
     Check whether a story has already been encountered.
 
@@ -265,8 +304,8 @@ def check_and_add(
 
 
 def export_registry(
-    output_file=DEFAULT_REGISTRY_TSV,
-    registry=DEFAULT_REGISTRY,
+    output_file=None,
+    registry=None,
     include_source=False,
     format="tsv",
 ):
@@ -307,7 +346,9 @@ def export_registry(
         """
         ).fetchall()
 
-    output_path = Path(output_file)
+    output_path = Path(
+        default_registry_tsv_path() if output_file is None else output_file
+    )
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, "w", encoding="utf-8") as output:
@@ -350,7 +391,7 @@ def export_registry(
     return len(stories)
 
 
-def clear_registry(registry=DEFAULT_REGISTRY):
+def clear_registry(registry=None):
     """
     Remove all entries from the registry.
 
@@ -366,7 +407,7 @@ def clear_registry(registry=DEFAULT_REGISTRY):
         )
 
 
-def registry_count(registry=DEFAULT_REGISTRY):
+def registry_count(registry=None):
     """
     Return the number of unique stories in the registry.
     """

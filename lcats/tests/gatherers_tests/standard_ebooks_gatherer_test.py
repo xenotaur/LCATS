@@ -1060,7 +1060,13 @@ class TestStandardEbooksStoryCache(LCATSTestCase):
         self.patch_attribute(
             gatherer, "DEFAULT_CACHE_DIR", self.tmp_path / "default-cache"
         )
-        self.patch_attribute(downloaders, "DataGatherer", Mock())
+        mock_gatherer = Mock()
+        mock_gatherer.path = str(self.tmp_path / "corpus")
+        self.patch_attribute(
+            downloaders,
+            "DataGatherer",
+            Mock(return_value=mock_gatherer),
+        )
         self.patch_attribute(
             names,
             "canonical_author",

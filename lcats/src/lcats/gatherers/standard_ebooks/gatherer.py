@@ -24,6 +24,8 @@ from lcats.utils import env
 from lcats.gatherers import normalization
 from lcats.gatherers import parser
 from lcats.gatherers import registry
+from lcats.gatherers import story_output
+from lcats.analysis.corpus import discovery
 
 DEFAULT_URL = "https://standardebooks.org/subjects/shorts" "?per-page=48&view=list"
 
@@ -651,6 +653,28 @@ def _add_saved_story(title_db: str, author_db: str) -> None:
     registry.add_story(title_db, author_db, source="Standard EBooks")
 
 
+def _local_story_path(gatherer, title: str, author: str) -> Path:
+    """Compute the canonical story path without downloading or creating files."""
+    file_name, _, _ = _story_registry_key(title, author)
+    story_slug = os.path.splitext(file_name)[0]
+    return Path(gatherer.path) / story_slug / discovery.CANONICAL_STORY_FILENAME
+
+
+def _reuse_local_story(gatherer, title: str, author: str):
+    """Reuse and register a local story, or return None when absent."""
+    existing = _local_story_path(gatherer, title, author)
+    if not story_output.existing(existing):
+        return None
+
+    _, title_db, author_db = _story_registry_key(title, author)
+    _add_saved_story(title_db, author_db)
+    if not hasattr(gather_story, "story"):
+        gather_story.story = 0
+    story_id = gather_story.story
+    gather_story.story += 1
+    return story_id, str(existing), None
+
+
 def gather_story(
     gatherer,
     html: str,
@@ -672,8 +696,14 @@ def gather_story(
 
     file_name, title_db, author_db = _story_registry_key(expected_title, author)
 
-    # gather_collection checks before downloading; direct callers check here.
-    # Neither path registers a story until the JSON file has been saved.
+    # Reuse an existing canonical output before checking the global registry.
+    # A reused story is registered but is never downloaded or overwritten.
+    reused = _reuse_local_story(gatherer, expected_title, author)
+    if reused is not None:
+        return reused
+
+    # Collection callers have already checked the registry. A direct caller
+    # still checks it before extracting an absent local story.
     if not registry_checked and _story_exists(expected_title, author):
         return gather_story.story, None, "Standard EBooks -- Story already appears"
 
@@ -784,16 +814,18 @@ def gather_story(
         data_to_save, collection=path, story_id=story_slug
     )
 
-    # Ensure the file path exists.
+    # Ensure the output bucket exists. Publishing is atomic and never
+    # overwrites a previously saved story, including a concurrent writer's.
     _, file_path = gatherer.ensure(story_slug)
+    written = story_output.publish(file_path, data_to_save)
+    if not written and not story_output.existing(file_path):
+        raise OSError(f"Story publication did not create an output: {file_path}")
 
-    # Write data to JSON file
-    with open(file_path, "w", encoding="utf-8") as json_file:
-        json.dump(data_to_save, json_file, indent=4)
-
+    # Reconcile the registry only after a new or existing output is confirmed.
     _add_saved_story(title_db, author_db)
-    gather_story.story = gather_story.story + 1
-    return gather_story.story - 1, file_path, None
+    story_id = gather_story.story
+    gather_story.story += 1
+    return story_id, str(file_path), None
 
 
 def get_author_from_standard_ebooks_url(url):
@@ -805,6 +837,14 @@ def get_title_from_standard_ebooks_url(url):
 
 
 def gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=False):
+    """Gather a collection with registry state bound to its selected cache."""
+    with registry.use_cache_dir(cache_dir):
+        return _gather_collection(
+            toc_url, delay=delay, metadata_mode=metadata_mode, cache_dir=cache_dir
+        )
+
+
+def _gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=False):
     """Run DataGatherers for one collection of stories from StandardEBooks."""
 
     full_toc_url = toc_url + "/text"
@@ -863,8 +903,15 @@ def gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=Fa
     failed_stories = {}
 
     for story in stories:
-        # Use the TOC title and author to check the registry without changing it.
-        # Missing stories are added only after successful extraction and saving.
+        # Reuse the local canonical output before consulting the global registry
+        # or retrieving the original story page.
+        reused = _reuse_local_story(gatherer, story.title, author)
+        if reused is not None:
+            story_id, filename, _ = reused
+            gathered_stories[story_id] = filename
+            continue
+
+        # A registry entry elsewhere still prevents duplicate acquisition.
         if _story_exists(story.title, author):
             print(
                 f"[{story.number:03d}/{len(stories):03d}] "

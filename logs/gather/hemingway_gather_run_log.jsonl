@@ -281,3 +281,9 @@
 {"corpus": "Hemingway", "event": "run_start", "story_count": 14, "timestamp": "2026-12-05T00:53:45.640876Z"}
 {"corpus": "Hemingway", "event": "story_downloaded", "filename": "to_day_is_friday", "timestamp": "2026-12-05T00:53:45.675307Z"}
 {"corpus": "Hemingway", "event": "run_end", "story_count": 14, "timestamp": "2026-12-05T00:53:45.675594Z"}
+{"corpus": "Hemingway", "event": "run_start", "story_count": 14, "timestamp": "2026-12-11T19:28:44.226649Z"}
+{"corpus": "Hemingway", "event": "story_downloaded", "filename": "to_day_is_friday", "timestamp": "2026-12-11T19:28:44.260497Z"}
+{"corpus": "Hemingway", "event": "run_end", "story_count": 14, "timestamp": "2026-12-11T19:28:44.260843Z"}
+{"corpus": "Hemingway", "event": "run_start", "story_count": 14, "timestamp": "2026-12-12T00:34:07.745354Z"}
+{"corpus": "Hemingway", "event": "story_downloaded", "filename": "to_day_is_friday", "timestamp": "2026-12-12T00:34:07.778450Z"}
+{"corpus": "Hemingway", "event": "run_end", "story_count": 14, "timestamp": "2026-12-12T00:34:07.778878Z"}
