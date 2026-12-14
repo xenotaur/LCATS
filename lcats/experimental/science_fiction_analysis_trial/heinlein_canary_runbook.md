@@ -340,17 +340,7 @@ it. A live validation is `WI-SF-0131`.
 Inputs: `--analysis-date` (default today), `--model-knowledge-cutoff`, and an
 owner-supplied composition interval with `--composition-earliest` and
 `--composition-latest`. With no interval the stage records an unbounded one and
-says so. For a run over several stories, `--composition-dates-file PATH` instead
-gives each story its own interval from an owner-dates file
-(`lcats-composition-dates-v1`, read by
-`lcats.analysis.science_fiction.composition_sources`); a story with no entry gets
-an unbounded interval with a caveat. The file cannot be combined with
-`--composition-earliest` or `--composition-latest`, needs
-`--include-heinlein-temporal`, and is checked for every selected story before any
-model call. The run plan records its path and sha256 and lists the stories it
-dates, the stories it does not, and any story IDs it names that are not in the
-run. Each story's interval is part of that story's date-aware checkpoint, so a
-changed entry reruns only that story's date-aware stage. `human` is copied from this run's Heinlein record when `--include-heinlein`
+says so. `human` is copied from this run's Heinlein record when `--include-heinlein`
 is also set and that record is complete and matches the story and evidence set;
 otherwise it is `not_computed` and the stage still runs. The source analysis ID
 is part of the stage checkpoint fingerprint.
@@ -378,27 +368,3 @@ PYTHONPATH=src python experimental/science_fiction_analysis_trial/run_worldcon_s
 It processes both smoke stories and publishes a `heinlein_temporal` record for
 each. The fake response is a fixed placeholder, so its category and verdict say
 nothing about the stage's quality.
-
-The date-aware live validation (`WI-SF-0131`) uses
-`manifests/heinlein_temporal_validation_manifest.json`: nine canary stories with
-expectations the owner re-confirmed before the file was written, and the two
-date-aware controls as its smoke stories. A fake-backend smoke of that manifest
-with the controls' owner dates:
-
-```bash
-PYTHONPATH=src python experimental/science_fiction_analysis_trial/run_worldcon_spike.py --manifest experimental/science_fiction_analysis_trial/manifests/heinlein_temporal_validation_manifest.json --mode smoke --backend fake --include-heinlein --include-heinlein-temporal --analysis-date 2026-12-10 --composition-dates-file experimental/science_fiction_analysis_trial/heinlein_temporal_control_dates.json --output-root /tmp/lcats-wi-sf-0134-smoke
-```
-
-For the canary run, pass `heinlein_temporal_validation_dates.json` instead: it
-dates all nine stories (the seven canary stories, each cited to sources opened
-on 2026-12-11 and accepted by the owner, plus the two control entries copied
-unchanged), so no story is left unbounded. The controls file stays as the
-record of the controls' own dating. A fake-backend check of the full canary set
-with that file:
-
-```bash
-PYTHONPATH=src python experimental/science_fiction_analysis_trial/run_worldcon_spike.py --manifest experimental/science_fiction_analysis_trial/manifests/heinlein_temporal_validation_manifest.json --mode canary --backend fake --include-heinlein --include-heinlein-temporal --analysis-date 2026-12-11 --composition-dates-file experimental/science_fiction_analysis_trial/heinlein_temporal_validation_dates.json --output-root /tmp/lcats-wi-sf-0131-canary-fake
-```
-
-The run plan's `composition_dates` entry should list nine stories with dates
-and none without.
