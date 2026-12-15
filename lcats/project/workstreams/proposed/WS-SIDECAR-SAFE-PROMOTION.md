@@ -108,7 +108,6 @@ the runbook must not lose evidence sidecars. It is not driven by WorldCon timing
 - **WI-PROMOTE-0135**: measure whether a fresh `gather` reproduces the story files the
   seeded genre sidecars were assessed against, classify every difference, and set out
   options. Resolved (PR #563): a fresh gather does not reproduce them.
-
 - **WI-PROMOTE-0136**: re-measure gather reproducibility against the parser changes in
   PR #555 (preferably before it merges), then record the owner's choice among the four
   options. Proposed.
