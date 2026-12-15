@@ -2,7 +2,7 @@
 
 import unittest
 
-from lcats.gatherers.mass_quantities import parser
+from lcats.gatherers import parser
 
 
 OPENING = (

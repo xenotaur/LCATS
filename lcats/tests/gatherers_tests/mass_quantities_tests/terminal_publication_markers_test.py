@@ -2,7 +2,7 @@
 
 import unittest
 
-from lcats.gatherers.mass_quantities import parser
+from lcats.gatherers import parser
 
 
 OPENING = "A complicated machine woke in the morning while the operators waited nearby."

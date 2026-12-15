@@ -7,7 +7,7 @@ import types
 import unittest
 from unittest import mock
 
-from lcats.gatherers.mass_quantities import parser
+from lcats.gatherers import parser
 
 
 class PublicationYearWiringTest(unittest.TestCase):

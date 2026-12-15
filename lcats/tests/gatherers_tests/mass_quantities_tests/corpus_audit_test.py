@@ -7,7 +7,7 @@ import unittest
 import zipfile
 import pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 
 def _tokens(s):
@@ -20,7 +20,14 @@ def _tokens(s):
 class CorpusAuditTest(unittest.TestCase):
 
     def test_extracted_stories_match_corrected_openings(self):
-        rows = json.loads((ROOT / "ground_truth.json").read_text(encoding="utf-8"))
+        ground_truth = pathlib.Path(
+            os.environ.get(
+                "LCATS_GROUND_TRUTH_JSON", ROOT / "tests" / "ground_truth.json"
+            )
+        )
+        if not ground_truth.is_file():
+            self.skipTest("No ground-truth JSON available; set LCATS_GROUND_TRUTH_JSON")
+        rows = json.loads(ground_truth.read_text(encoding="utf-8"))
         indexed = {r["gutenberg_id"]: r for r in rows}
         filename = os.environ["LCATS_CORPUS_ZIP"]
         checked = 0

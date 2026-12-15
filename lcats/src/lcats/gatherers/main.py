@@ -138,7 +138,14 @@ def run(
                             summaries.append(f"{item.name}: {result.summary}")
                             incomplete = incomplete or result.incomplete
                     else:
-                        module.gather(offline=offline, cache_dir=cache_dir)
+                        result = module.gather(offline=offline, cache_dir=cache_dir)
+                        if (
+                            item.name == "standard_ebooks"
+                            and offline
+                            and result is not None
+                        ):
+                            summaries.append(f"{item.name}: {result.summary}")
+                            incomplete = incomplete or result.incomplete
 
             registry.export_registry(include_source=True)
         if incomplete:

@@ -1,6 +1,5 @@
 import unittest
 from lcats.gatherers.mass_quantities import structural_screen
-from lcats.gatherers.mass_quantities import gutenberg_extractor
 
 
 class StructuralScreenTest(unittest.TestCase):
@@ -10,11 +9,8 @@ class StructuralScreenTest(unittest.TestCase):
         self.assertEqual(
             structural_screen.inspect_structure(raw).reason, "contents_list"
         )
-        result = gutenberg_extractor.screen_and_clean_gutenberg_story(
-            raw, title=["STORY"], authors=["Writer"]
-        )
-        self.assertTrue(result["rejected"])
-        self.assertIsNone(result["body"])
+        result = structural_screen.inspect_structure(raw)
+        self.assertTrue(result.reject)
 
     def test_two_chapters(self):
         self.assertTrue(

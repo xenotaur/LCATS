@@ -5,7 +5,7 @@ import pathlib
 import tempfile
 import unittest
 
-from lcats.gatherers.mass_quantities import parser
+from lcats.gatherers import parser
 
 
 OPENING = "A long day passed in the observatory while the instruments warmed up."

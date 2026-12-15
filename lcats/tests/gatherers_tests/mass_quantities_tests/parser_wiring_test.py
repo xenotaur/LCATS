@@ -2,12 +2,7 @@ import ast
 import pathlib
 import unittest
 
-ROOT = (
-    pathlib.Path(__file__).resolve().parents[2]
-    / "lcats"
-    / "gatherers"
-    / "mass_quantities"
-)
+ROOT = pathlib.Path(__file__).resolve().parents[3] / "src" / "lcats" / "gatherers"
 
 
 class ParserWiringTest(unittest.TestCase):

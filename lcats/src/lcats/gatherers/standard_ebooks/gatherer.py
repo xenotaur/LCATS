@@ -54,6 +54,41 @@ def _cache_file(cache_dir, kind: str, url: str, extension: str) -> Path:
     return _metadata_cache_dir(cache_dir) / kind / f"{digest}.{extension}"
 
 
+def _read_cache_file(
+    cache_dir,
+    kind: str,
+    url: str,
+    extension: str,
+    *,
+    source_cache_dir=None,
+) -> Path:
+    """Select a cached source without writing to the optional source directory.
+
+    An explicitly supplied source directory takes precedence over the normal
+    cache. If the source copy is absent, the normal cache remains usable.
+    The returned path is only used for reads; all cache writes continue to
+    target ``cache_dir``.
+    """
+    if source_cache_dir is not None:
+        source_path = _cache_file(source_cache_dir, kind, url, extension)
+        if source_path.is_file():
+            return source_path
+    return _cache_file(cache_dir, kind, url, extension)
+
+
+def _check_source_cache_separation(cache_dir, source_cache_dir, offline: bool) -> None:
+    """Do not let an online refresh overwrite an explicitly read-only source."""
+    if source_cache_dir is None or offline:
+        return
+    writable = _metadata_cache_dir(cache_dir).resolve()
+    source = Path(source_cache_dir).resolve()
+    if writable == source:
+        raise ValueError(
+            "source_cache_dir must differ from the writable cache_dir "
+            "for online gathering"
+        )
+
+
 def _atomic_cache_write(path: Path, content: str) -> None:
     """Avoid leaving incomplete cache entries if writing is interrupted."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -86,24 +121,35 @@ def get_story_page(
     *,
     metadata_mode: str = "refresh",
     cache_dir=False,
+    offline: bool = False,
+    source_cache_dir=None,
 ) -> str:
-    """Read cached story HTML or download and cache the original page.
+    """Read cached story HTML, never using the network when offline.
 
-    In cached mode, a missing story page is downloaded and saved. This is
-    intentional: older caches contain only collection lists and TOCs, and
-    skipped or previously registered stories might not yet have HTML copies.
+    In ordinary cached mode, a missing page is downloaded and saved for
+    compatibility with older caches that contain only collection metadata.
+    In offline mode, a missing page raises FileNotFoundError instead.
     """
     _check_metadata_mode(metadata_mode)
 
-    cached_path = _cache_file(cache_dir, "stories", url, "html")
+    _check_source_cache_separation(cache_dir, source_cache_dir, offline)
+    cached_path = _read_cache_file(
+        cache_dir, "stories", url, "html", source_cache_dir=source_cache_dir
+    )
 
-    if metadata_mode == "cached" and cached_path.is_file():
-        print(f"Reading saved story: {url}")
-        return cached_path.read_text(encoding="utf-8")
+    if offline or metadata_mode == "cached":
+        if cached_path.is_file():
+            print(f"Reading saved story: {url}")
+            return cached_path.read_text(encoding="utf-8")
+        if offline:
+            raise FileNotFoundError(
+                f"Story unavailable in offline cache: {cached_path}"
+            )
 
     print(f"Downloading story: {url}")
     html = download_page(session, url)
-    _atomic_cache_write(cached_path, html)
+    # The alternate source cache is read-only, even during refresh.
+    _atomic_cache_write(_cache_file(cache_dir, "stories", url, "html"), html)
 
     return html
 
@@ -190,6 +236,7 @@ def get_collection_urls(
     *,
     metadata_mode: str = "refresh",
     cache_dir=False,
+    source_cache_dir=None,
 ) -> list[str]:
     """
     Return all collection URLs from every results page.
@@ -198,7 +245,16 @@ def get_collection_urls(
     already appeared on an earlier page.
     """
     _check_metadata_mode(metadata_mode)
-    cached_path = _cache_file(cache_dir, "collection_lists", start_url, "json")
+    _check_source_cache_separation(
+        cache_dir, source_cache_dir, offline=(metadata_mode == "cached")
+    )
+    cached_path = _read_cache_file(
+        cache_dir,
+        "collection_lists",
+        start_url,
+        "json",
+        source_cache_dir=source_cache_dir,
+    )
     if metadata_mode == "cached":
         if not cached_path.is_file():
             raise FileNotFoundError(f"No saved collection URL list: {cached_path}")
@@ -245,7 +301,7 @@ def get_collection_urls(
         raise RuntimeError(f"Reached the safety limit of {maximum_pages} pages.")
 
     _atomic_cache_write(
-        cached_path,
+        _cache_file(cache_dir, "collection_lists", start_url, "json"),
         json.dumps({"start_url": start_url, "urls": all_urls}, indent=2),
     )
     return all_urls
@@ -836,15 +892,67 @@ def get_title_from_standard_ebooks_url(url):
     return url.split("/")[5]
 
 
-def gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=False):
-    """Gather a collection with registry state bound to its selected cache."""
+@dataclass(frozen=True)
+class OfflineGatherResult:
+    """Report offline publication counts and unavailable cached sources."""
+
+    ready: int
+    unavailable: tuple[str, ...]
+
+    @property
+    def incomplete(self) -> bool:
+        """Whether any source required for offline gathering was unavailable."""
+        return bool(self.unavailable)
+
+    @property
+    def summary(self) -> str:
+        """Describe offline outcomes for the CLI summary."""
+        return f"{self.ready} ready, {len(self.unavailable)} unavailable offline"
+
+
+def gather_collection(
+    toc_url,
+    delay=5,
+    *,
+    metadata_mode="refresh",
+    cache_dir=False,
+    offline: bool = False,
+    unavailable: list[str] | None = None,
+    source_cache_dir=None,
+):
+    """Gather a collection with registry state bound to its selected cache.
+
+    Args:
+        toc_url: Collection URL whose table of contents is cached or fetched.
+        delay: Delay after a network story retrieval.
+        metadata_mode: Refresh or prefer cached source pages.
+        cache_dir: Selected cache root for Standard Ebooks source material.
+        offline: Forbid all network access and require cached source pages.
+        unavailable: Optional collector for incomplete offline results.
+        source_cache_dir: Optional read-only source cache root for cached reads.
+    """
     with registry.use_cache_dir(cache_dir):
         return _gather_collection(
-            toc_url, delay=delay, metadata_mode=metadata_mode, cache_dir=cache_dir
+            toc_url,
+            delay=delay,
+            metadata_mode=metadata_mode,
+            cache_dir=cache_dir,
+            offline=offline,
+            unavailable=unavailable,
+            source_cache_dir=source_cache_dir,
         )
 
 
-def _gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=False):
+def _gather_collection(
+    toc_url,
+    delay=5,
+    *,
+    metadata_mode="refresh",
+    cache_dir=False,
+    offline: bool = False,
+    unavailable: list[str] | None = None,
+    source_cache_dir=None,
+):
     """Run DataGatherers for one collection of stories from StandardEBooks."""
 
     full_toc_url = toc_url + "/text"
@@ -863,8 +971,17 @@ def _gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=F
     )
 
     _check_metadata_mode(metadata_mode)
-    cached_path = _cache_file(cache_dir, "tables_of_contents", full_toc_url, "html")
-    session = make_session()
+    _check_source_cache_separation(cache_dir, source_cache_dir, offline)
+    if offline:
+        metadata_mode = "cached"
+    cached_path = _read_cache_file(
+        cache_dir,
+        "tables_of_contents",
+        full_toc_url,
+        "html",
+        source_cache_dir=source_cache_dir,
+    )
+    session = None if offline else make_session()
 
     try:
         if metadata_mode == "cached":
@@ -877,7 +994,10 @@ def _gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=F
             toc_html = download_page(session, full_toc_url)
         stories = extract_story_links(toc_html, full_toc_url)
         if metadata_mode == "refresh":
-            _atomic_cache_write(cached_path, toc_html)
+            _atomic_cache_write(
+                _cache_file(cache_dir, "tables_of_contents", full_toc_url, "html"),
+                toc_html,
+            )
     except (FileNotFoundError, OSError) as error:
         # Cached mode is intentionally strict: never fall back to the network.
         if metadata_mode == "cached":
@@ -924,15 +1044,26 @@ def _gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=F
         # Cached pages need no network throttling delay.
         uses_cached_story = (
             metadata_mode == "cached"
-            and _cache_file(cache_dir, "stories", story.url, "html").is_file()
+            and _read_cache_file(
+                cache_dir,
+                "stories",
+                story.url,
+                "html",
+                source_cache_dir=source_cache_dir,
+            ).is_file()
         )
 
         try:
+            story_kwargs = {}
+            if source_cache_dir is not None:
+                story_kwargs["source_cache_dir"] = source_cache_dir
             html = get_story_page(
                 session,
                 story.url,
                 metadata_mode=metadata_mode,
                 cache_dir=cache_dir,
+                offline=offline,
+                **story_kwargs,
             )
             story_id, filename, error = gather_story(
                 gatherer,
@@ -946,15 +1077,19 @@ def _gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=F
                 gathered_stories[story_id] = filename
             if error:
                 failed_stories[story_id] = error
+                if offline and unavailable is not None:
+                    unavailable.append(f"{story.url}: {error}")
 
         except (requests.RequestException, ValueError, OSError) as error:
             failures.append((story, str(error)))
+            if offline and unavailable is not None:
+                unavailable.append(f"{story.url}: {error}")
             print(
                 f"    Failed: {error}",
                 file=sys.stderr,
             )
 
-        if not uses_cached_story and delay > 0:
+        if not offline and not uses_cached_story and delay > 0:
             sleep(delay)
 
     if failures:
@@ -972,35 +1107,77 @@ def _gather_collection(toc_url, delay=5, *, metadata_mode="refresh", cache_dir=F
     return gathered_stories
 
 
-# def gather():
-def gather(*, offline=False, cache_dir=False, metadata_mode="refresh"):
-    """Extract the StandardEBooks collections of stories.
-    ``metadata_mode="refresh"`` downloads and saves collection lists, TOCs,
-    and story pages. ``metadata_mode="cached"`` reuses cached copies; missing
-    story pages are downloaded and cached on demand, while missing lists and
-    TOCs remain errors. ``offline=True`` is unsupported because story pages
-    can still need network access.
+def gather(
+    *,
+    offline=False,
+    cache_dir=False,
+    metadata_mode="refresh",
+    source_cache_dir=None,
+):
+    """Extract Standard Ebooks collections from online or cached sources.
+
+    Refresh mode downloads collection lists, TOCs and story HTML. Cached mode
+    reuses available sources but may retrieve missing story pages. Offline mode
+    reads only cached sources and reports incomplete collections without
+    abandoning other collections. A missing collection list is an error because
+    no collection can be discovered without it.
+
+    Returns:
+        OfflineGatherResult in offline mode; None in ordinary modes for
+        compatibility with existing gathering callers.
     """
-    if offline:
-        raise ValueError("Offline story downloads are not supported by this gatherer")
     _check_metadata_mode(metadata_mode)
+    _check_source_cache_separation(cache_dir, source_cache_dir, offline)
+    if offline:
+        metadata_mode = "cached"
     print("Gathering StandardEBooks stories.")
 
     total = 0
+    unavailable: list[str] = []
+    collection_kwargs = {}
+    if source_cache_dir is not None:
+        collection_kwargs["source_cache_dir"] = source_cache_dir
     collection_urls = get_collection_urls(
         metadata_mode=metadata_mode,
         cache_dir=cache_dir,
+        **collection_kwargs,
     )
 
     for collection_url in collection_urls:
-        downloads = gather_collection(
-            collection_url,
-            metadata_mode=metadata_mode,
-            cache_dir=cache_dir,
-        )
-        total = total + len(downloads)
+        try:
+            if offline:
+                downloads = gather_collection(
+                    collection_url,
+                    metadata_mode=metadata_mode,
+                    cache_dir=cache_dir,
+                    offline=True,
+                    unavailable=unavailable,
+                    **collection_kwargs,
+                )
+            else:
+                downloads = gather_collection(
+                    collection_url,
+                    metadata_mode=metadata_mode,
+                    cache_dir=cache_dir,
+                    **collection_kwargs,
+                )
+        except (FileNotFoundError, ValueError) as error:
+            if not offline:
+                raise
+            unavailable.append(f"{collection_url}: {error}")
+            print(f"    Offline collection unavailable: {error}", file=sys.stderr)
+            continue
+        total += len(downloads)
 
     print(f" - Total stories in StandardEBooks corpus: {total}")
+    if offline:
+        result = OfflineGatherResult(total, tuple(unavailable))
+        print(f" - Offline status: {result.summary}")
+        if result.incomplete:
+            for entry in result.unavailable:
+                print(f"    Unavailable offline: {entry}", file=sys.stderr)
+        return result
+    return None
 
 
 # if __name__ == "__main__":

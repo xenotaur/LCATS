@@ -1009,13 +1009,17 @@ class TestStandardEbooksGatherer(LCATSTestCase):
 
         self.assertEqual(args[0], "standard_ebooks/author-collected-stories")
 
-    def test_gather_rejects_offline_before_any_download(self):
+    def test_gather_offline_requires_cached_collection_list_without_network(self):
+        """Offline collection discovery must not fall back to the network."""
         tmp_path = self.tmp_path
         module = self.module(tmp_path)
         no_download = Mock(side_effect=AssertionError("Unexpected network call"))
-        self.patch_attribute(module, "get_collection_urls", no_download)
-        with self.assertRaisesRegex(ValueError, "Offline story downloads"):
-            module.gather(offline=True)
+        self.patch_attribute(module, "download_page", no_download)
+        self.patch_attribute(module.requests, "Session", no_download)
+
+        with self.assertRaisesRegex(FileNotFoundError, "No saved collection URL list"):
+            module.gather(offline=True, cache_dir=tmp_path)
+
         no_download.assert_not_called()
 
     def test_gather_rejects_invalid_metadata_mode(self):
@@ -1210,6 +1214,113 @@ class TestStandardEbooksStoryCache(LCATSTestCase):
         )
 
         sleep.assert_not_called()
+
+
+class TestStandardEbooksSeparateSourceCache(LCATSTestCase):
+    """An alternate read-only cache must not affect writes or registry state."""
+
+    def setUp(self):
+        """Prepare independent source, writable cache, and output directories."""
+        super().setUp()
+        self.source = self.tmp_path / "read_only_source"
+        self.cache = self.tmp_path / "writable_cache"
+        self.source.mkdir()
+        self.cache.mkdir()
+
+    def save_source(self, kind, url, content, extension="html"):
+        """Create the input files before invoking the code under test."""
+        path = gatherer._cache_file(self.source, kind, url, extension)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        return path
+
+    def test_cached_story_reads_source_without_touching_writable_cache(self):
+        """The supplied source copy is read without refreshing either cache."""
+        source_file = self.save_source("stories", FIRST, STORY_HTML)
+        initial_bytes = source_file.read_bytes()
+        with patch.object(
+            gatherer, "download_page", side_effect=AssertionError("network")
+        ):
+            result = gatherer.get_story_page(
+                None,
+                FIRST,
+                metadata_mode="cached",
+                cache_dir=self.cache,
+                source_cache_dir=self.source,
+            )
+        self.assertEqual(result, STORY_HTML)
+        self.assertEqual(source_file.read_bytes(), initial_bytes)
+        self.assertFalse(
+            gatherer._cache_file(self.cache, "stories", FIRST, "html").exists()
+        )
+
+    def test_offline_story_falls_back_to_writable_cache(self):
+        """A missing source entry may be found in the local writable cache."""
+        cached_file = gatherer._cache_file(self.cache, "stories", FIRST, "html")
+        cached_file.parent.mkdir(parents=True, exist_ok=True)
+        cached_file.write_text(STORY_HTML, encoding="utf-8")
+        result = gatherer.get_story_page(
+            None,
+            FIRST,
+            offline=True,
+            cache_dir=self.cache,
+            source_cache_dir=self.source,
+        )
+        self.assertEqual(result, STORY_HTML)
+
+    def test_cached_metadata_reads_alternate_source(self):
+        """Collection lists are read directly from the source cache."""
+        self.save_source(
+            "collection_lists",
+            gatherer.DEFAULT_URL,
+            json.dumps({"start_url": gatherer.DEFAULT_URL, "urls": [COLLECTION]}),
+            "json",
+        )
+        with patch.object(
+            gatherer.requests, "Session", side_effect=AssertionError("network")
+        ):
+            result = gatherer.get_collection_urls(
+                metadata_mode="cached",
+                cache_dir=self.cache,
+                source_cache_dir=self.source,
+            )
+        self.assertEqual(result, [COLLECTION])
+
+    def test_refresh_writes_only_normal_cache(self):
+        """Refreshing a story never overwrites the external source copy."""
+        source_file = self.save_source("stories", FIRST, "original source bytes")
+        with patch.object(gatherer, "download_page", return_value=STORY_HTML):
+            result = gatherer.get_story_page(
+                object(),
+                FIRST,
+                cache_dir=self.cache,
+                source_cache_dir=self.source,
+            )
+        self.assertEqual(result, STORY_HTML)
+        self.assertEqual(
+            source_file.read_text(encoding="utf-8"), "original source bytes"
+        )
+        writable = gatherer._cache_file(self.cache, "stories", FIRST, "html")
+        self.assertEqual(writable.read_text(encoding="utf-8"), STORY_HTML)
+
+    def test_online_refresh_rejects_same_read_and_write_directory(self):
+        """Refuse refresh when the supposedly read-only source is writable."""
+        with self.assertRaisesRegex(ValueError, "must differ"):
+            gatherer.get_story_page(
+                None, FIRST, cache_dir=self.source, source_cache_dir=self.source
+            )
+
+    def test_no_override_preserves_existing_cached_behavior(self):
+        """The default API keeps using the original cache location."""
+        cached_file = gatherer._cache_file(self.cache, "stories", FIRST, "html")
+        cached_file.parent.mkdir(parents=True, exist_ok=True)
+        cached_file.write_text(STORY_HTML, encoding="utf-8")
+        self.assertEqual(
+            gatherer.get_story_page(
+                None, FIRST, metadata_mode="cached", cache_dir=self.cache
+            ),
+            STORY_HTML,
+        )
 
 
 if __name__ == "__main__":

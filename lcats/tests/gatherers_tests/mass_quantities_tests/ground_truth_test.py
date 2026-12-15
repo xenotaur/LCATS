@@ -1,15 +1,22 @@
 import json
 import unittest
 import pathlib
+import os
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-DATA = ROOT / "ground_truth.json"
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+DATA = pathlib.Path(
+    os.environ.get("LCATS_GROUND_TRUTH_JSON", ROOT / "tests" / "ground_truth.json")
+)
 
 
 class GroundTruthTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        if not DATA.is_file():
+            raise unittest.SkipTest(
+                "No ground-truth JSON available; set LCATS_GROUND_TRUTH_JSON"
+            )
         cls.rows = json.loads(DATA.read_text(encoding="utf-8"))
         cls.by_id = {row["gutenberg_id"]: row for row in cls.rows}
 

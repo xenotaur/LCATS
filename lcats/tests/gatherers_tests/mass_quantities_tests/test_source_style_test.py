@@ -6,7 +6,7 @@ import unittest
 import pathlib
 
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parents[3] / "tests"
 
 
 class TestSourceStyleTest(unittest.TestCase):

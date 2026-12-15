@@ -4,12 +4,10 @@ import ast
 import unittest
 import pathlib
 
-ROOT = (
-    pathlib.Path(__file__).resolve().parents[2]
-    / "lcats"
-    / "gatherers"
-    / "mass_quantities"
-)
+ROOT = pathlib.Path(__file__).resolve().parents[3] / "src" / "lcats" / "gatherers"
+
+
+ROOT = ROOT / "mass_quantities"
 
 
 class GathererWiringTest(unittest.TestCase):
@@ -45,7 +43,7 @@ class GathererWiringTest(unittest.TestCase):
         self.assertTrue({"written", "incomplete", "summary"}.issubset(props))
 
     def test_writes_in_parser_not_direct_download(self):
-        s = (ROOT / "parser.py").read_text(encoding="utf-8")
+        s = (ROOT.parent / "parser.py").read_text(encoding="utf-8")
         self.assertIn("registry.check_story(", s)
         self.assertIn("story_output.existing(", s)
         self.assertIn("story_output.publish(", s)
