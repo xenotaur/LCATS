@@ -17,6 +17,7 @@ from lcats.analysis.science_fiction import fact_table
 from lcats.analysis.science_fiction import heinlein_temporal
 from lcats.analysis.science_fiction import preparation
 from lcats.analysis.science_fiction import knight
+from lcats.analysis.science_fiction import models
 from lcats.analysis.science_fiction import novum
 from lcats.analysis.science_fiction import rendering
 from lcats.analysis.science_fiction import sidecar
@@ -2252,6 +2253,218 @@ CANARY_FIXTURES = (
 )
 
 
+TRIAL1_TEMPORAL_FIXTURES = (
+    pathlib.Path(__file__).parent
+    / "fixtures"
+    / "heinlein_temporal_trial1_responses.json"
+)
+
+_Q = heinlein_temporal.NOTE_WRAPPING_QUOTES
+_S = heinlein_temporal.NOTE_SPACING
+_NOT_IN = heinlein_temporal.REASON_NOT_IN_PARAGRAPH
+_ELLIPSIS = heinlein_temporal.REASON_ELLIPSIS
+
+
+def _padded(given, padded):
+    return heinlein_temporal.NOTE_PADDED_PARAGRAPH.format(given=given, padded=padded)
+
+
+# Per story: kept premises with their match notes, quarantined premises with
+# their reasons, and criterion adjustments as (removed ids, before, after).
+TRIAL1_EXPECTED = {
+    "anderson/bell": (
+        {},
+        {
+            "p1": "premise has unexpected keys: ['date']",
+            "p2": "premise has unexpected keys: ['date']",
+            "p3": "premise has unexpected keys: ['date']",
+        },
+        {
+            "essential": (("p1", "p2", "p3"), "present", "ambiguous"),
+            "causal": (("p1", "p2", "p3"), "present", "ambiguous"),
+        },
+    ),
+    "chesterton/blue_cross": (
+        {"p1": (_Q, _S), "p2": (_Q, _S), "p3": (_Q, _S), "p4": (_Q,)},
+        {"p5": _NOT_IN},
+        {"essential": (("p5",), "present", "present")},
+    ),
+    "london/brown_wolf": ({}, {}, {}),
+    "lovecraft/the_call_of_cthulhu": (
+        {"p1": (_Q,), "p4": (_Q, _S), "p8": (_Q,)},
+        {
+            "p2": _NOT_IN,
+            "p3": _ELLIPSIS,
+            "p5": _NOT_IN,
+            "p6": _ELLIPSIS,
+            "p7": _ELLIPSIS,
+            "p9": _ELLIPSIS,
+            "p10": _ELLIPSIS,
+        },
+        {
+            "essential": (("p2", "p3", "p7", "p9", "p10"), "present", "present"),
+            "causal": (("p2", "p3", "p7", "p9", "p10"), "present", "present"),
+        },
+    ),
+    "mass_quantities/2_b_r_0_2_b__vonnegut": (
+        {
+            "p1": (_Q, _S),
+            "p2": (_Q,),
+            "p3": (_Q, _S),
+            "p5": (_Q, _S),
+            "p7": (_S,),
+            "p8": (_Q, _S),
+        },
+        {"p4": _NOT_IN, "p6": _NOT_IN},
+        {
+            "essential": (("p4", "p6"), "present", "present"),
+            "causal": (("p4", "p6"), "present", "present"),
+        },
+    ),
+    "mass_quantities/a_bad_day_for_sales__leiber": (
+        {"p1": (_S,), "p2": (_S,)},
+        {},
+        {},
+    ),
+    "mass_quantities/a_case_of_sunburn__fontenay": (
+        {
+            "p1": (_padded("p003", "p00003"),),
+            "p2": (_padded("p032", "p00032"), _S),
+            "p3": (_padded("p063", "p00063"), _S),
+            "p4": (_padded("p029", "p00029"), _S),
+            "p6": (_padded("p056", "p00056"), _S),
+            "p7": (_padded("p016", "p00016"), _S),
+            "p8": (_padded("p063", "p00063"), _S),
+            "p9": (_padded("p047", "p00047"), _S),
+        },
+        {"p5": _NOT_IN, "p10": "premise has unexpected keys: ['timeline:']"},
+        {
+            "essential": (("p5", "p10"), "present", "present"),
+            "causal": (("p5", "p10"), "present", "present"),
+        },
+    ),
+    "mass_quantities/he_walked_around_the_horses__piper": (
+        {"p1": (_Q, _S), "p2": (_Q, _S)},
+        {"p3": _NOT_IN, "p4": _NOT_IN},
+        {
+            "essential": (("p3",), "present", "present"),
+            "causal": (("p3",), "present", "present"),
+        },
+    ),
+    "mass_quantities/the_perfect_tribute__andrews": (
+        {"p1": (_Q,)},
+        {"p2": _NOT_IN, "p3": _NOT_IN},
+        {
+            "essential": (("p2",), "present", "present"),
+            "causal": (("p2",), "present", "present"),
+        },
+    ),
+}
+
+
+class HeinleinTemporalTrial1FixtureTest(unittest.TestCase):
+    """Replay WI-SF-0131 trial 1's date-aware responses (WI-SF-0137).
+
+    Before WI-SF-0137 eight of these nine responses failed the stage. Each is
+    now built, keeping the premises that anchor in their cited paragraph and
+    quarantining the rest one by one.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        data = json.loads(TRIAL1_TEMPORAL_FIXTURES.read_text(encoding="utf-8"))
+        cls.responses = data["responses"]
+        cls.prepared = {}
+        for item in cls.responses:
+            story_file = (
+                run_worldcon_spike._repo_root() / "corpora" / item["story_path"]
+            )
+            if not story_file.is_file():
+                raise unittest.SkipTest(
+                    f"corpus story is not available: {item['story_path']}"
+                )
+            cls.prepared[item["story_id"]] = preparation.prepare_story_file(story_file)
+
+    def _build(self, item):
+        return heinlein_temporal.build_analysis(
+            analysis_id="trial-1",
+            story_hash=self.prepared[item["story_id"]].story_hash,
+            evidence_set_id="evidence-set",
+            provenance=models.ProvenanceRecord(
+                run_id="run-trial-1",
+                rubric_version=heinlein_temporal.TEMPORAL_RUBRIC_VERSION,
+                generated_at="2026-12-14T00:00:00Z",
+            ),
+            analysis_date="2026-12-14",
+            model_knowledge_cutoff=None,
+            composition=heinlein_temporal.CompositionInterval(),
+            human=heinlein_temporal.BorrowedHuman(),
+            existing_statuses={},
+            tool_result=item["tool_result"],
+            paragraphs=self.prepared[item["story_id"]].paragraphs,
+        )
+
+    def test_fixture_covers_all_nine_stories_and_holds_no_paths_or_text(self):
+        text = TRIAL1_TEMPORAL_FIXTURES.read_text(encoding="utf-8")
+
+        self.assertNotIn("/Users/", text)
+        self.assertEqual(
+            set(TRIAL1_EXPECTED), {item["story_id"] for item in self.responses}
+        )
+        self.assertEqual(
+            45, sum(len(item["tool_result"]["premises"]) for item in self.responses)
+        )
+
+    def test_each_story_keeps_and_quarantines_the_expected_premises(self):
+        for item in self.responses:
+            kept, quarantined, adjustments = TRIAL1_EXPECTED[item["story_id"]]
+            with self.subTest(story=item["story_id"]):
+                analysis = self._build(item)
+                self.assertEqual("complete", analysis.status)
+                self.assertEqual(
+                    kept,
+                    {p.premise_id: p.anchor.match_notes for p in analysis.premises},
+                )
+                self.assertEqual(
+                    quarantined,
+                    {q.premise_id: q.reason for q in analysis.premise_quarantine},
+                )
+                self.assertEqual(
+                    adjustments,
+                    {
+                        a.criterion: (
+                            a.removed_premise_ids,
+                            a.status_before,
+                            a.status_after,
+                        )
+                        for a in analysis.criterion_adjustments
+                    },
+                )
+
+    def test_every_kept_anchor_is_the_storys_own_text_at_its_offset(self):
+        for item in self.responses:
+            text = self.prepared[item["story_id"]].normalized_text
+            with self.subTest(story=item["story_id"]):
+                for premise in self._build(item).premises:
+                    anchor = premise.anchor
+                    self.assertEqual(
+                        anchor.quote,
+                        text[anchor.offset : anchor.offset + len(anchor.quote)],
+                    )
+
+    def test_totals_match_the_trial_1_classification(self):
+        kept = quarantined = 0
+        for item in self.responses:
+            analysis = self._build(item)
+            kept += len(analysis.premises)
+            quarantined += analysis.quarantined_premise_count
+            # Every built record round-trips through the validating reader.
+            rebuilt = heinlein_temporal.analysis_from_dict(analysis.to_dict())
+            self.assertEqual(analysis.to_dict(), rebuilt.to_dict())
+
+        self.assertEqual((26, 19), (kept, quarantined))
+
+
 class WorldconCanaryFixtureTest(unittest.TestCase):
     """Replay the WI-SF-0113 canary's raw responses through the real validators."""
 
@@ -3088,12 +3301,15 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
             result["verdict"] = "qualifies"
             return result
 
-        for name, override in (("derived", add_status), ("top", add_top_level)):
-            with self.subTest(name):
-                _, _, data, _ = self._run(name, _TemporalOverrideBackend(override))
-                self.assertEqual(
-                    "failed", data["analyses"]["heinlein_temporal"][0]["status"]
-                )
+        # A derived value inside one premise sets that premise aside (WI-SF-0137);
+        # an unknown key on the response as a whole still fails the stage.
+        _, _, data, _ = self._run("derived", _TemporalOverrideBackend(add_status))
+        record = data["analyses"]["heinlein_temporal"][0]
+        self.assertEqual("complete", record["status"])
+        self.assertEqual([], record["premises"])
+        self.assertIn("status_as_written", record["premise_quarantine"][0]["reason"])
+        _, _, data, _ = self._run("top", _TemporalOverrideBackend(add_top_level))
+        self.assertEqual("failed", data["analyses"]["heinlein_temporal"][0]["status"])
 
     def test_a_failed_stage_keeps_the_runs_composition_inputs(self):
         _, _, data, _ = self._run(
@@ -3206,14 +3422,48 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
         self.assertEqual("present", record["assessment"]["plausible_today"])
         self.assertTrue(sidecar.validate_sidecar(plain).valid)
 
-    def test_a_quote_not_in_the_cited_paragraph_is_rejected(self):
+    def test_a_quote_not_in_the_cited_paragraph_is_quarantined_by_itself(self):
         def wrong_quote(result):
             result["premises"][0]["quote"] = "words that are not in the story"
             return result
 
-        _, _, data, _ = self._run("quote", _TemporalOverrideBackend(wrong_quote))
+        summary, story, data, _ = self._run(
+            "quote", _TemporalOverrideBackend(wrong_quote)
+        )
 
-        self.assertEqual("failed", data["analyses"]["heinlein_temporal"][0]["status"])
+        record = data["analyses"]["heinlein_temporal"][0]
+        self.assertEqual("complete", record["status"])
+        self.assertTrue(record["analysis_id"].endswith("-heinlein-temporal-v2"))
+        self.assertTrue(sidecar.validate_sidecar(data).valid)
+        (quarantined,) = record["premise_quarantine"]
+        self.assertEqual(
+            heinlein_temporal.REASON_NOT_IN_PARAGRAPH, quarantined["reason"]
+        )
+        self.assertEqual(
+            "words that are not in the story", quarantined["premise"]["quote"]
+        )
+        self.assertEqual(
+            {"kept": 0, "quarantined": 1}, story["heinlein_temporal_premises"]
+        )
+        run_root = self.root / "quote"
+        files = list(
+            (run_root / "_quarantine").rglob(
+                f"{run_worldcon_spike.HEINLEIN_TEMPORAL_STAGE}-premises.json"
+            )
+        )
+        self.assertEqual(1, len(files))
+        persisted = json.loads(files[0].read_text("utf-8"))
+        self.assertEqual(
+            record["premise_quarantine"], persisted["quarantined_premises"]
+        )
+        log = run_root / "worldcon_spike_run_log.jsonl"
+        events = [json.loads(line) for line in log.read_text("utf-8").splitlines()]
+        self.assertEqual(
+            [1],
+            [e["quarantined"] for e in events if e["event"] == "premises_quarantined"],
+        )
+        report = (run_root / "worldcon_spike_report.md").read_text("utf-8")
+        self.assertIn("Heinlein temporal premises: `0` kept, `1` quarantined", report)
 
     def test_an_unknown_timeline_is_accepted_and_never_a_vacuous_present(self):
         def unknown(result):

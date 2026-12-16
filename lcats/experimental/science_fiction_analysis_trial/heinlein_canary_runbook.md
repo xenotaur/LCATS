@@ -253,6 +253,12 @@ For every trial, read and record:
   prompt-quality signal worth noting;
 - that Knight and Suvin results are consistent with the flag-off baseline,
   allowing for ordinary model variation;
+- for the date-aware stage: each premise's `anchor.match_notes`, every entry
+  under `premise_quarantine` and `criterion_adjustments`, the
+  `sf_heinlein_temporal-premises.json` quarantine files, and the kept and
+  quarantined premise counts per story (a high quarantine rate is a
+  prompt-quality signal, and a story whose premises were all quarantined is not
+  the same as a story with no premises);
 - `manifest_snapshot.json` is present and identical to the manifest used;
 - the detailed rendering and comparison table of the trial's sidecars, with a
   failed story showing `Unavailable` and a warning, never a verdict.
@@ -327,15 +333,18 @@ comparison finds a difference that changes the meaning of a condition and a
 the rubric text changes the Heinlein stage prompt, so earlier Heinlein
 checkpoints are not reused.
 
-## Date-aware stage (opt-in, not yet run live)
+## Date-aware stage (opt-in)
 
 `--include-heinlein-temporal` adds a separate stage, `sf_heinlein_temporal`,
 that extracts a story's material premises with their standing timelines and
 judges `essential` and `causal` in the author's frame. It is governed by
 `PROP-LCATS-HEINLEIN-TEMPORAL-REFERENCE` and implemented by `WI-SF-0127`. It
 leaves the five-criterion stage, its prompt and its checkpoints untouched, and
-it has **not been run against any model**: only the fake backend has exercised
-it. A live validation is `WI-SF-0131`.
+its live validation is `WI-SF-0131`. That validation's first trial
+(2026-12-14) failed the stage on eight of nine stories because premise quotes
+were not exact copies; `WI-SF-0137` changed premise anchoring and added
+per-premise quarantine (below), so trials run before it are not comparable
+with later ones.
 
 Inputs: `--analysis-date` (default today), `--model-knowledge-cutoff`, and an
 owner-supplied composition interval with `--composition-earliest` and
@@ -365,6 +374,24 @@ under `fact_audit`; an unmatched or negated premise is untouched. The audit neve
 changes a derived status, and a record with nothing to report has no
 `fact_audit` key. The table is a seed, not an authority, and matches on strict
 term groups because the stage does not supply a stable fact identifier.
+
+Premise anchoring (`WI-SF-0137`). A premise quote is matched only inside the
+paragraph it cites: exactly, then ignoring differences in spaces and line
+breaks, then the same after removing one pair of quotation marks wrapped around
+it. Case, quotation-mark style and dashes are never relaxed, a quote shortened
+with an ellipsis is never accepted, and a premise is never moved to another
+paragraph. A paragraph ID written with fewer digits (`p003`) is read as the
+padded ID (`p00003`) only when that paragraph exists. Each variation used is
+recorded in the anchor's `match_notes`, and the stored quote is the paragraph's
+own text at the stored offset. A premise that still fails, or has missing or
+unexpected keys or invalid values, is quarantined by itself: the record lists
+it under `premise_quarantine` with its reason, and the run writes
+`_quarantine/<run>/<story>/sf_heinlein_temporal-premises.json` and a
+`premises_quarantined` run-log event. References to a quarantined premise are
+removed from `essential` and `causal` and listed under `criterion_adjustments`;
+a `present` criterion left with no premise becomes `ambiguous`. A response that
+is malformed as a whole still fails the stage. The summary and report give each
+story's kept and quarantined premise counts.
 
 Like the Heinlein stage it is rejected on any paid-call backend, with its own
 message, because it adds a model call per story that no approved estimate covers.

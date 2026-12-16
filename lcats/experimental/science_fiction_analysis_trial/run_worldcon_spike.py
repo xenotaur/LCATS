@@ -71,7 +71,7 @@ HEINLEIN_TEMPORAL_TOOL_NAME = "record_heinlein_temporal_premises"
 HEINLEIN_PROMPT_VERSION = "worldcon-heinlein-spike-prompt-v2"
 # The optional date-aware Heinlein stage (PROP-LCATS-HEINLEIN-TEMPORAL-REFERENCE)
 # has its own prompt version for the same reason. It has not been run live.
-HEINLEIN_TEMPORAL_PROMPT_VERSION = "worldcon-heinlein-temporal-spike-prompt-v1"
+HEINLEIN_TEMPORAL_PROMPT_VERSION = "worldcon-heinlein-temporal-spike-prompt-v2"
 DEFAULT_MANIFEST = (
     pathlib.Path(__file__).resolve().parent
     / "manifests"
@@ -208,6 +208,8 @@ class StoryResult:
     heinlein_interval: dict[str, int] | None = None
     heinlein_temporal_category: str | None = None
     heinlein_temporal_verdict: str | None = None
+    # WI-SF-0137: how many premises the date-aware stage kept and quarantined.
+    heinlein_temporal_premises: dict[str, int] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         data = dataclasses.asdict(self)
@@ -219,6 +221,8 @@ class StoryResult:
         if data["heinlein_temporal_category"] is None:
             del data["heinlein_temporal_category"]
             del data["heinlein_temporal_verdict"]
+        if data["heinlein_temporal_premises"] is None:
+            del data["heinlein_temporal_premises"]
         return data
 
 
@@ -688,6 +692,14 @@ def _run_story(
             heinlein_temporal_verdict=(
                 temporal_assessment["verdict_as_written"]
                 if temporal_assessment
+                else None
+            ),
+            heinlein_temporal_premises=(
+                {
+                    "kept": len(temporal_analysis.premises),
+                    "quarantined": temporal_analysis.quarantined_premise_count,
+                }
+                if temporal_assessment and temporal_analysis is not None
                 else None
             ),
         )
@@ -2268,7 +2280,9 @@ def _run_heinlein_temporal_stage(
     reused = False
     system_prompt = _heinlein_temporal_system_prompt()
     tool_schema = _heinlein_temporal_tool_schema()
-    analysis_id = f"{_stable_slug(story.story_id)}-heinlein-temporal-v1"
+    # v2 (WI-SF-0137): the record can carry premise match notes, a premise
+    # quarantine and criterion adjustments.
+    analysis_id = f"{_stable_slug(story.story_id)}-heinlein-temporal-v2"
     analysis_date, cutoff, composition = _temporal_inputs(
         options, story.story_id, composition_dates
     )
@@ -2329,7 +2343,17 @@ def _run_heinlein_temporal_stage(
             resume=options.resume,
             validate_result=build,
         )
-        return build(response, tool_result), response, raw_path, reused
+        analysis = build(response, tool_result)
+        if analysis.premise_quarantine:
+            _record_premise_quarantine(
+                output_root=output_root,
+                story=story,
+                analysis=analysis,
+                raw_path=raw_path,
+                run_id=run_id,
+                log=log,
+            )
+        return analysis, response, raw_path, reused
     except Exception as error:
         raw_path = getattr(error, "raw_response_path", raw_path)
         response = dataclasses.replace(
@@ -2414,6 +2438,60 @@ def _record_stage_failure(
             failure_kind=type(error).__name__,
             quarantine_path=_display_path(quarantine_path),
         )
+
+
+def _record_premise_quarantine(
+    *,
+    output_root: pathlib.Path,
+    story: SpikeStory,
+    analysis: heinlein_temporal.HeinleinTemporalAnalysis,
+    raw_path: pathlib.Path | None,
+    run_id: str,
+    log: run_log.RunLog | None,
+) -> pathlib.Path:
+    """Persist the premises the date-aware stage set aside (WI-SF-0137).
+
+    The stage itself completed; this file holds each quarantined premise as the
+    model returned it, with the reason, next to the other quarantine records.
+    """
+
+    path = (
+        output_root
+        / "_quarantine"
+        / run_id
+        / _checkpoint_item_id(story)
+        / f"{HEINLEIN_TEMPORAL_STAGE}-premises.json"
+    )
+    payload = {
+        "run_id": run_id,
+        "story_id": story.story_id,
+        "story_path": story.story_path,
+        "title": story.title,
+        "stage": HEINLEIN_TEMPORAL_STAGE,
+        "analysis_id": analysis.analysis_id,
+        "raw_response_path": (
+            _display_path(raw_path) if raw_path is not None else None
+        ),
+        "kept_premise_count": len(analysis.premises),
+        "quarantined_premises": [
+            item.to_dict() for item in analysis.premise_quarantine
+        ],
+        "criterion_adjustments": [
+            item.to_dict() for item in analysis.criterion_adjustments
+        ],
+    }
+    _write_json_atomic(path, payload, output_root=output_root)
+    if log is not None:
+        log.event(
+            "premises_quarantined",
+            run_id=run_id,
+            story_id=story.story_id,
+            stage=HEINLEIN_TEMPORAL_STAGE,
+            kept=len(analysis.premises),
+            quarantined=analysis.quarantined_premise_count,
+            quarantine_path=_display_path(path),
+        )
+    return path
 
 
 def _partial_success_record(
@@ -3045,15 +3123,21 @@ any arithmetic; Python derives all of those. Do not add other keys.
 premises is a list of the story's material factual premises: claims about the
 world that the plot relies on. Each premise is an object with exactly these
 keys:
-- premise_id: a short unique ID such as "p1".
+- premise_id: a short unique ID such as "premise-1". Do not use a paragraph
+  ID as a premise_id.
 - kind: "ordinary", or "counterfactual_divergence" when the story stipulates a
   departure from the real history of the author's world (an alternate history).
   For a counterfactual_divergence the timeline describes the standing of the
   MECHANISM that would enable the divergence, never whether the divergence
   contradicts the real record, and novel_at_composition must be "true".
 - claim: the premise as one sentence.
-- paragraph_id: the ID of the story paragraph (the "[p..]" label) that grounds it.
-- quote: a short passage copied exactly from that paragraph.
+- paragraph_id: the ID of the story paragraph that grounds it, copied exactly
+  from its label without the brackets: "p" followed by five digits, such as
+  "p00001" for the paragraph labelled [p00001]. Never shorten it to "p1".
+- quote: a short passage copied character for character from that one
+  paragraph: contiguous, in the paragraph's own words. Do not add quotation
+  marks around it, do not shorten it with "..." or any ellipsis, do not join
+  text from two places, and do not quote a different paragraph.
 - materiality: "central", "substantial", or "incidental". Only central and
   substantial premises are counted.
 - novel_at_composition: "true" if the premise departed from the author's real
@@ -3085,6 +3169,12 @@ non-empty when status is present); rationale is a short string. Judge them in
 the author's frame:
 essential: {essential}
 causal: {causal}
+
+The only keys a premise may have are premise_id, kind, claim, paragraph_id,
+quote, materiality, novel_at_composition, dated_prediction and timeline. Put a
+date only inside dated_prediction or a timeline period, never as a separate
+"date" key. A premise with any other key, or whose quote is not in its cited
+paragraph, is set aside and not counted.
 
 Never invent a premise_id, a paragraph_id, or a quote. Return only the tool
 input, with no Markdown fences and no prose outside the tool call.
@@ -4236,6 +4326,16 @@ def _write_report(output_root: pathlib.Path, summary: dict[str, Any]) -> pathlib
                         f"`{item['heinlein_temporal_category']}`",
                         "- Heinlein temporal verdict as written: "
                         f"`{item['heinlein_temporal_verdict']}`",
+                        *(
+                            [
+                                "- Heinlein temporal premises: "
+                                f"`{item['heinlein_temporal_premises']['kept']}` kept, "
+                                f"`{item['heinlein_temporal_premises']['quarantined']}`"
+                                " quarantined"
+                            ]
+                            if item.get("heinlein_temporal_premises")
+                            else []
+                        ),
                     ]
                     if item.get("heinlein_temporal_category")
                     else []

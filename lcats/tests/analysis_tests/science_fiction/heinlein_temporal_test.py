@@ -1083,6 +1083,17 @@ def _evidence_reference():
     )
 
 
+def _assert_quarantined(test, tool_result, reason, **build_overrides):
+    """The bad premise is set aside by itself and the record is still built."""
+
+    analysis = _build(tool_result, **build_overrides)
+    test.assertEqual((), analysis.premises)
+    test.assertEqual(1, len(analysis.premise_quarantine))
+    test.assertIn(reason, analysis.premise_quarantine[0].reason)
+    test.assertEqual("complete", analysis.status)
+    return analysis
+
+
 class BuildAnalysisTest(unittest.TestCase):
     def test_builds_a_record_with_model_asserted_basis_and_a_found_anchor(self):
         analysis = _build(_tool_result())
@@ -1106,29 +1117,23 @@ class BuildAnalysisTest(unittest.TestCase):
             32 + PARAGRAPHS[1].text.index("red planet"), premise.anchor.offset
         )
 
-    def test_rejects_a_quote_that_is_not_in_the_cited_paragraph(self):
-        for bad in (
-            _tool_premise(quote="not in the story"),
-            _tool_premise(quote="red planet"),  # in p2, not p1
-            _tool_premise(paragraph_id="p9"),
+    def test_quarantines_a_quote_that_is_not_in_the_cited_paragraph(self):
+        for bad, reason in (
+            (_tool_premise(quote="not in the story"), "not in the cited paragraph"),
+            # In p2, not p1: a premise is never moved to another paragraph.
+            (_tool_premise(quote="red planet"), "not in the cited paragraph"),
+            (_tool_premise(paragraph_id="p9"), "not a paragraph of the story"),
         ):
             with self.subTest(bad=bad["paragraph_id"], quote=bad["quote"]):
-                with self.assertRaises(ValueError):
-                    _build(_tool_result(premises=[bad]))
+                analysis = _assert_quarantined(
+                    self, _tool_result(premises=[bad]), reason
+                )
+                self.assertEqual(bad, analysis.premise_quarantine[0].premise)
 
     def test_unknown_keys_are_rejected_at_every_level(self):
         period = dict(_tool_premise()["timeline"][0], extra=1)
-        cases = (
+        response_cases = (
             _tool_result(extra=1),
-            _tool_result(premises=[_tool_premise(extra=1)]),
-            _tool_result(premises=[_tool_premise(timeline=[period])]),
-            _tool_result(
-                premises=[
-                    _tool_premise(
-                        dated_prediction={"date": "1985", "claim": "c", "x": 1}
-                    )
-                ]
-            ),
             _tool_result(
                 essential={
                     "status": "absent",
@@ -1138,22 +1143,38 @@ class BuildAnalysisTest(unittest.TestCase):
                 }
             ),
         )
-        for index, bad in enumerate(cases):
-            with self.subTest(index=index):
+        for index, bad in enumerate(response_cases):
+            with self.subTest(response=index):
                 with self.assertRaises(ValueError):
                     _build(bad)
+        # Inside one premise, an unknown key sets that premise aside by itself.
+        premise_cases = (
+            _tool_premise(extra=1),
+            _tool_premise(timeline=[period]),
+            _tool_premise(dated_prediction={"date": "1985", "claim": "c", "x": 1}),
+        )
+        for index, bad in enumerate(premise_cases):
+            with self.subTest(premise=index):
+                _assert_quarantined(
+                    self, _tool_result(premises=[bad]), "unexpected keys"
+                )
 
     def test_a_model_supplied_derived_value_is_rejected_not_discarded(self):
         premise = _tool_premise(status_as_written="present")
 
-        with self.assertRaises(ValueError):
-            _build(_tool_result(premises=[premise]))
+        analysis = _assert_quarantined(
+            self, _tool_result(premises=[premise]), "unexpected keys"
+        )
+        self.assertIn("status_as_written", analysis.premise_quarantine[0].reason)
 
     def test_every_period_must_name_its_source(self):
         period = {"from": None, "to": None, "standing": "supported", "source": ""}
 
-        with self.assertRaises(ValueError):
-            _build(_tool_result(premises=[_tool_premise(timeline=[period])]))
+        _assert_quarantined(
+            self,
+            _tool_result(premises=[_tool_premise(timeline=[period])]),
+            "source must be a non-empty string",
+        )
 
     def test_criteria_must_cite_known_premises_and_be_present_with_support(self):
         with self.assertRaises(ValueError):
@@ -1202,8 +1223,11 @@ class BuildAnalysisTest(unittest.TestCase):
 class RequiredKeysTest(unittest.TestCase):
     def test_an_omitted_key_is_rejected_but_an_explicit_null_is_allowed(self):
         period = {"standing": "supported", "source": "A fact."}
-        with self.assertRaises(ValueError):
-            _build(_tool_result(premises=[_tool_premise(timeline=[period])]))
+        _assert_quarantined(
+            self,
+            _tool_result(premises=[_tool_premise(timeline=[period])]),
+            "missing keys",
+        )
         explicit = dict(period, **{"from": None, "to": None})
         analysis = _build(_tool_result(premises=[_tool_premise(timeline=[explicit])]))
         self.assertEqual(1, len(analysis.premises[0].timeline))
@@ -1211,14 +1235,14 @@ class RequiredKeysTest(unittest.TestCase):
     def test_every_premise_criterion_and_result_key_is_required(self):
         premise = _tool_premise()
         del premise["dated_prediction"]
-        with self.assertRaises(ValueError):
-            _build(_tool_result(premises=[premise]))
+        _assert_quarantined(self, _tool_result(premises=[premise]), "missing keys")
         for key in ("kind", "claim", "quote", "materiality", "timeline"):
             broken = _tool_premise()
             del broken[key]
             with self.subTest(key=key):
-                with self.assertRaises(ValueError):
-                    _build(_tool_result(premises=[broken]))
+                _assert_quarantined(
+                    self, _tool_result(premises=[broken]), "missing keys"
+                )
         for key in ("status", "premise_ids", "rationale"):
             criterion = {"status": "absent", "premise_ids": [], "rationale": ""}
             del criterion[key]
@@ -1231,12 +1255,11 @@ class RequiredKeysTest(unittest.TestCase):
             with self.subTest(result=key):
                 with self.assertRaises(ValueError):
                     _build(result)
-        with self.assertRaises(ValueError):
-            _build(
-                _tool_result(
-                    premises=[_tool_premise(dated_prediction={"date": "1985"})]
-                )
-            )
+        _assert_quarantined(
+            self,
+            _tool_result(premises=[_tool_premise(dated_prediction={"date": "1985"})]),
+            "missing keys",
+        )
 
 
 class BorrowHumanTest(unittest.TestCase):
@@ -1292,3 +1315,316 @@ class FailedAnalysisTest(unittest.TestCase):
         self.assertEqual("failed", analysis.status)
         self.assertEqual("not_assessable", analysis.essential.status)
         self.assertEqual("indeterminate", analysis.assessment()["verdict_as_written"])
+
+
+WRAPPED = (
+    _Paragraph("p00001", 0, "The ship\n    left in 1985 for the\nred planet."),
+    _Paragraph("p00002", 50, "Mars was a world of blue mist."),
+)
+
+
+def _wrapped_result(*premises, essential=None, causal=None):
+    return _tool_result(
+        premises=list(premises),
+        essential=essential
+        or {"status": "present", "premise_ids": ["mars"], "rationale": "E."},
+        causal=causal or {"status": "absent", "premise_ids": [], "rationale": "C."},
+    )
+
+
+class PremiseAnchoringTest(unittest.TestCase):
+    """WI-SF-0137: the three variations the owner accepted, and nothing more."""
+
+    def _anchor(self, **premise):
+        analysis = _build(_wrapped_result(_tool_premise(**premise)), paragraphs=WRAPPED)
+        self.assertEqual((), analysis.premise_quarantine)
+        return analysis.premises[0].anchor
+
+    def test_an_exact_quote_has_no_match_notes_and_serializes_as_before(self):
+        anchor = self._anchor(paragraph_id="p00002", quote="blue mist")
+
+        self.assertEqual((), anchor.match_notes)
+        self.assertEqual({"offset", "quote"}, set(anchor.to_dict()))
+
+    def test_line_breaks_and_spacing_are_accepted_and_noted(self):
+        anchor = self._anchor(
+            paragraph_id="p00001", quote="The ship left in 1985 for the red planet."
+        )
+
+        self.assertEqual((heinlein_temporal.NOTE_SPACING,), anchor.match_notes)
+        self.assertEqual(0, anchor.offset)
+        # The stored quote is the paragraph's own text, so it agrees with the offset.
+        self.assertEqual(WRAPPED[0].text, anchor.quote)
+
+    def test_one_pair_of_wrapping_quotation_marks_is_removed_and_noted(self):
+        for quote in ('"blue mist"', "“blue mist”", "'blue mist'"):
+            with self.subTest(quote=quote):
+                anchor = self._anchor(paragraph_id="p00002", quote=quote)
+                self.assertEqual(
+                    (heinlein_temporal.NOTE_WRAPPING_QUOTES,), anchor.match_notes
+                )
+                self.assertEqual("blue mist", anchor.quote)
+                self.assertEqual(50 + WRAPPED[1].text.index("blue"), anchor.offset)
+
+    def test_wrapping_quotation_marks_and_line_breaks_together(self):
+        anchor = self._anchor(paragraph_id="p00001", quote='"left in 1985 for the red"')
+
+        self.assertEqual(
+            (heinlein_temporal.NOTE_WRAPPING_QUOTES, heinlein_temporal.NOTE_SPACING),
+            anchor.match_notes,
+        )
+        self.assertEqual("left in 1985 for the\nred", anchor.quote)
+
+    def test_a_short_paragraph_id_is_padded_only_when_that_paragraph_exists(self):
+        anchor = self._anchor(paragraph_id="p2", quote="blue mist")
+
+        self.assertEqual(("read paragraph_id 'p2' as 'p00002'",), anchor.match_notes)
+        analysis = _build(
+            _wrapped_result(_tool_premise(paragraph_id="p009", quote="blue mist")),
+            paragraphs=WRAPPED,
+        )
+        self.assertEqual((), analysis.premises)
+        self.assertEqual(
+            heinlein_temporal.REASON_UNKNOWN_PARAGRAPH,
+            analysis.premise_quarantine[0].reason,
+        )
+
+    def test_case_quotation_style_and_dashes_are_not_relaxed(self):
+        for quote in ("BLUE MIST", "“blue” mist", "blue—mist"):
+            with self.subTest(quote=quote):
+                analysis = _build(
+                    _wrapped_result(_tool_premise(paragraph_id="p00002", quote=quote)),
+                    paragraphs=WRAPPED,
+                )
+                self.assertEqual((), analysis.premises)
+                self.assertEqual(
+                    heinlein_temporal.REASON_NOT_IN_PARAGRAPH,
+                    analysis.premise_quarantine[0].reason,
+                )
+
+    def test_an_ellipsis_is_never_accepted_and_has_its_own_reason(self):
+        for quote in ("Mars was ... blue mist.", "Mars was…blue mist."):
+            with self.subTest(quote=quote):
+                analysis = _build(
+                    _wrapped_result(_tool_premise(paragraph_id="p00002", quote=quote)),
+                    paragraphs=WRAPPED,
+                )
+                self.assertEqual(
+                    heinlein_temporal.REASON_ELLIPSIS,
+                    analysis.premise_quarantine[0].reason,
+                )
+
+    def test_locate_premise_quote_never_searches_another_paragraph(self):
+        with self.assertRaises(heinlein_temporal.PremiseRejected):
+            heinlein_temporal.locate_premise_quote(WRAPPED[1].text, "red planet")
+
+
+class PremiseQuarantineTest(unittest.TestCase):
+    def test_one_bad_premise_is_set_aside_and_the_others_are_kept(self):
+        good = _tool_premise(premise_id="mars", paragraph_id="p00002")
+        bad = _tool_premise(premise_id="ship", quote="not there", date="1985")
+        analysis = _build(_wrapped_result(good, bad), paragraphs=WRAPPED)
+
+        self.assertEqual(("mars",), tuple(p.premise_id for p in analysis.premises))
+        self.assertEqual(1, analysis.quarantined_premise_count)
+        self.assertIn("unexpected keys", analysis.premise_quarantine[0].reason)
+        self.assertEqual("ship", analysis.premise_quarantine[0].premise_id)
+        self.assertEqual("present", analysis.essential.status)
+        self.assertEqual((), analysis.criterion_adjustments)
+
+    def test_a_present_criterion_left_without_premises_becomes_ambiguous(self):
+        bad = _tool_premise(quote="not there")
+        analysis = _build(_wrapped_result(bad), paragraphs=WRAPPED)
+
+        self.assertEqual("ambiguous", analysis.essential.status)
+        self.assertEqual((), analysis.essential.premise_ids)
+        (adjustment,) = analysis.criterion_adjustments
+        self.assertEqual(
+            ("essential", ("mars",), "present", "ambiguous"),
+            (
+                adjustment.criterion,
+                adjustment.removed_premise_ids,
+                adjustment.status_before,
+                adjustment.status_after,
+            ),
+        )
+
+    def test_a_criterion_keeping_some_premises_keeps_its_status(self):
+        good = _tool_premise(premise_id="mars", paragraph_id="p00002")
+        bad = _tool_premise(premise_id="ship", quote="not there")
+        essential = {
+            "status": "present",
+            "premise_ids": ["mars", "ship"],
+            "rationale": "E.",
+        }
+        analysis = _build(
+            _wrapped_result(good, bad, essential=essential), paragraphs=WRAPPED
+        )
+
+        self.assertEqual("present", analysis.essential.status)
+        self.assertEqual(("mars",), analysis.essential.premise_ids)
+        (adjustment,) = analysis.criterion_adjustments
+        self.assertEqual(("ship",), adjustment.removed_premise_ids)
+        self.assertEqual("present", adjustment.status_after)
+
+    def test_a_non_present_criterion_is_never_raised(self):
+        causal = {"status": "absent", "premise_ids": ["mars"], "rationale": "C."}
+        analysis = _build(
+            _wrapped_result(
+                _tool_premise(quote="not there"),
+                essential={"status": "ambiguous", "premise_ids": [], "rationale": ""},
+                causal=causal,
+            ),
+            paragraphs=WRAPPED,
+        )
+
+        self.assertEqual("absent", analysis.causal.status)
+        self.assertEqual((), analysis.causal.premise_ids)
+
+    def test_an_invented_premise_id_still_fails_the_response(self):
+        essential = {"status": "present", "premise_ids": ["nope"], "rationale": ""}
+        with self.assertRaises(ValueError):
+            _build(
+                _wrapped_result(
+                    _tool_premise(paragraph_id="p00002"), essential=essential
+                ),
+                paragraphs=WRAPPED,
+            )
+
+    def test_a_repeated_premise_id_is_quarantined(self):
+        first = _tool_premise(paragraph_id="p00002")
+        analysis = _build(_wrapped_result(first, dict(first)), paragraphs=WRAPPED)
+
+        self.assertEqual(1, len(analysis.premises))
+        self.assertEqual(
+            heinlein_temporal.REASON_DUPLICATE_ID,
+            analysis.premise_quarantine[0].reason,
+        )
+
+    def test_a_premise_that_is_not_an_object_is_quarantined(self):
+        essential = {"status": "absent", "premise_ids": [], "rationale": ""}
+        analysis = _build(
+            _wrapped_result("not a premise", essential=essential), paragraphs=WRAPPED
+        )
+
+        self.assertIsNone(analysis.premise_quarantine[0].premise_id)
+        self.assertEqual(
+            "premise must be an object", analysis.premise_quarantine[0].reason
+        )
+
+    def test_quarantine_and_match_notes_round_trip_and_validate(self):
+        good = _tool_premise(premise_id="mars", paragraph_id="p2", quote='"blue mist"')
+        bad = _tool_premise(premise_id="ship", quote="not there")
+        essential = {"status": "present", "premise_ids": ["ship"], "rationale": "E."}
+        analysis = _build(
+            _wrapped_result(good, bad, essential=essential), paragraphs=WRAPPED
+        )
+
+        data = analysis.to_dict()
+        self.assertEqual(1, len(data["premise_quarantine"]))
+        self.assertEqual(1, len(data["criterion_adjustments"]))
+        self.assertEqual(2, len(data["premises"][0]["anchor"]["match_notes"]))
+        rebuilt = heinlein_temporal.analysis_from_dict(data)
+        self.assertEqual(data, rebuilt.to_dict())
+
+    def test_a_record_without_quarantine_omits_the_new_keys(self):
+        data = _build(_tool_result()).to_dict()
+
+        self.assertNotIn("premise_quarantine", data)
+        self.assertNotIn("criterion_adjustments", data)
+
+    def test_an_adjustment_must_agree_with_the_record(self):
+        data = _build(
+            _wrapped_result(_tool_premise(quote="not there")), paragraphs=WRAPPED
+        ).to_dict()
+        for field, value in (
+            ("status_after", "present"),
+            ("removed_premise_ids", ["other"]),
+        ):
+            broken = json.loads(json.dumps(data))
+            broken["criterion_adjustments"][0][field] = value
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    heinlein_temporal.analysis_from_dict(broken)
+
+
+class SelfReviewFollowUpTest(unittest.TestCase):
+    """Edge cases found by the pre-PR review of WI-SF-0137."""
+
+    def test_a_value_of_the_wrong_type_quarantines_only_that_premise(self):
+        period = {"from": None, "to": None, "standing": ["open"], "source": "S."}
+        for bad in (
+            _tool_premise(materiality=["central"]),
+            _tool_premise(kind={"x": 1}),
+            _tool_premise(novel_at_composition=["true"]),
+            _tool_premise(timeline=[period]),
+        ):
+            with self.subTest(bad=bad):
+                _assert_quarantined(self, _tool_result(premises=[bad]), "wrong type")
+
+    def test_only_spaces_tabs_and_line_breaks_count_as_spacing(self):
+        text = "He said hello\tthere\nworld."
+        self.assertEqual(
+            (0, len(text), (heinlein_temporal.NOTE_SPACING,)),
+            heinlein_temporal.locate_premise_quote(text, "He said hello there world."),
+        )
+        for other in (" ", "\x1c", " "):
+            with self.subTest(character=repr(other)):
+                with self.assertRaises(heinlein_temporal.PremiseRejected):
+                    heinlein_temporal.locate_premise_quote(
+                        f"hello{other}there", "hello there"
+                    )
+
+    def test_only_ids_with_fewer_digits_are_padded(self):
+        analysis = _build(
+            _wrapped_result(_tool_premise(paragraph_id="p000002", quote="blue mist")),
+            paragraphs=WRAPPED,
+        )
+
+        self.assertEqual(
+            heinlein_temporal.REASON_UNKNOWN_PARAGRAPH,
+            analysis.premise_quarantine[0].reason,
+        )
+
+    def test_spacing_dropped_outside_the_quotation_marks_is_noted(self):
+        _, _, notes = heinlein_temporal.locate_premise_quote(
+            "Mars was a world of blue mist.", '"blue mist"  '
+        )
+
+        self.assertEqual(
+            (heinlein_temporal.NOTE_WRAPPING_QUOTES, heinlein_temporal.NOTE_SPACING),
+            notes,
+        )
+
+    def test_a_spaced_ellipsis_has_the_ellipsis_reason(self):
+        with self.assertRaises(heinlein_temporal.PremiseRejected) as caught:
+            heinlein_temporal.locate_premise_quote("Mars was blue.", "Mars . . . blue")
+
+        self.assertEqual(heinlein_temporal.REASON_ELLIPSIS, str(caught.exception))
+
+    def test_the_record_rejects_adjustments_the_builder_never_makes(self):
+        good = _tool_premise(premise_id="mars", paragraph_id="p00002")
+        bad = _tool_premise(premise_id="ship", quote="not there")
+        essential = {
+            "status": "present",
+            "premise_ids": ["mars", "ship"],
+            "rationale": "E.",
+        }
+        data = _build(
+            _wrapped_result(good, bad, essential=essential), paragraphs=WRAPPED
+        ).to_dict()
+        lowered = json.loads(json.dumps(data))
+        lowered["criterion_adjustments"][0]["status_after"] = "ambiguous"
+        lowered["assessment"]["essential_as_written"]["status"] = "ambiguous"
+        removes_kept = json.loads(json.dumps(data))
+        removes_kept["premise_quarantine"].append(
+            {"reason": "r", "premise": {"premise_id": "mars"}}
+        )
+        removes_kept["criterion_adjustments"][0]["removed_premise_ids"] = [
+            "ship",
+            "mars",
+        ]
+        for name, broken in (("lowered", lowered), ("kept", removes_kept)):
+            with self.subTest(name):
+                with self.assertRaises(ValueError):
+                    heinlein_temporal.analysis_from_dict(broken)
