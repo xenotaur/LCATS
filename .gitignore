@@ -20,6 +20,11 @@ lcats/tempspace
 *.log
 *.tmp
 
+# Ignore local run logs (gather/promote write to a cwd-relative logs/<command>/,
+# so runs from the repo root and from lcats/ both create one). Anchored so that
+# committed evidence such as experiments/*/results/*/logs/ stays tracked.
+/logs/
+/lcats/logs/
 
 # Ignore output files used for debugging
 *.out

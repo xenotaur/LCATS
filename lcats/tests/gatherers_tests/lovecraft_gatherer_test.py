@@ -128,6 +128,18 @@ class TestGather(unittest.TestCase):
         self._original_cwd = os.getcwd()
         os.chdir(self._tmp.name)
 
+        # Isolate these callback tests from the persistent story registry.
+        # Each test starts with no registered stories and cannot add entries.
+        self.registry_check = self.enterContext(
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            )
+        )
+        self.registry_add = self.enterContext(
+            patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
+
     def tearDown(self):
         os.chdir(self._original_cwd)
         self._tmp.cleanup()
