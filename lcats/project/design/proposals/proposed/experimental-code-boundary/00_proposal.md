@@ -49,9 +49,20 @@ Agents wrote main tests that reach into `experimental/`. On
 - `tests/analysis_tests/text_segmenter_test.py:915` reads three
   `scenes.json` files.
 
-One durable experiment also reads experimental files while it runs:
-`experiments/03_cross_segment_relation_pilot/regression_test_fuzzy_matcher_against_real_segments.py:190`.
-Nothing in `src/` refers to `experimental/`.
+Two durable experiments also read experimental files while they run:
+
+- `experiments/03_cross_segment_relation_pilot/regression_test_fuzzy_matcher_against_real_segments.py:190`
+  reads the annotation trial's `scenes.json` files, and skips them if
+  they are missing.
+- `experiments/08_visualize_dogfood/generators/make_worldcon_sf_overlap.py:30-35`
+  defaults its science-fiction data folder to a results folder under
+  `science_fiction_analysis_trial/`, which `LCATS_SF_ROOT` can override.
+  It reads the `science-fiction.json` files there at lines 178-180.
+
+That makes seven runtime links in all. Experiment 08's figure manifest
+also names experimental paths, but only as a record of where the data
+came from, so it is not a link. Nothing in `src/` refers to
+`experimental/`.
 
 In PR #565 these links collided with an experimental update in a merge
 conflict. Part of the error seen there was misleading and cleared after
@@ -81,9 +92,10 @@ have to meet the full suite's standard.
   - Bazel `visibility` is the model for the rule. We are not adopting
     Bazel.
   - import-linter forbidden contracts and Ruff's `flake8-tidy-imports`
-    banned-api setting check only `import` statements. They would miss
-    three of the five current links, which are a `sys.path` insert and
-    file reads. At most they could complement the guard.
+    banned-api setting check only `import` statements. Only two of the
+    seven current links are imports. The rest are a `sys.path` insert
+    and four file reads, so these tools would miss them. At most they
+    could complement the guard.
 - Recommendation: Proceed.
 
 ### Demand search
@@ -107,9 +119,25 @@ Options considered:
 
 **Chosen: one way.** `src/`, `tests/`, `tools/`, `scripts/` and
 `experiments/` must not import from `lcats/experimental/`, add it to
-`sys.path`, or read files under it while running. A path written down
-only to record where data came from is allowed, for example
-`experiments/08_visualize_dogfood/figures/worldcon_sf_overlap/worldcon_sf_overlap_manifest.json`.
+`sys.path`, or read files under it while running.
+
+Two kinds of reference are not dependencies and stay allowed:
+
+- **Citations.** A path written in a docstring, a comment, or a data
+  file only to record where something came from. Examples:
+  - `experiments/08_visualize_dogfood/figures/worldcon_sf_overlap/worldcon_sf_overlap_manifest.json`
+  - the docstring at `experiments/03_cross_segment_relation_pilot/run_pilot_test.py:326-332`
+  - the comment at `experiments/03_cross_segment_relation_pilot/run_pilot.py:233`
+- **Test orchestration.** `scripts/test_experimental` and the module that
+  implements it must read each project's declaration under
+  `experimental/`, and start that project's tests in a separate process.
+  This exception is narrow:
+  - It never imports experimental code into its own process.
+  - It never reads anything except the declarations.
+  - It covers only the runner and its implementation module.
+  - It is permanent, and kept apart from the allowlist of links still
+    to be removed (Decision 4).
+
 Code or data that main needs must first move into `src/lcats/`, into
 `experiments/NN_name/` (reached through a bridge), or into fixtures under
 `lcats/tests/`.
@@ -186,12 +214,26 @@ Options considered:
 
 **Chosen: a guard test in `lcats/tests/`.**
 - It checks `src/`, `tests/`, `tools/`, `scripts/` and `experiments/`.
-- It flags imports of `experimental`, string constants equal to
-  `"experimental"` or containing `experimental/`, and `sys.path` changes
-  that use them.
-- It starts with an allowlist of exactly the six current links. The list
-  only shrinks: the guard also fails when a listed file no longer needs
-  its exemption.
+- It flags runtime uses only:
+  - `import experimental...` and `from experimental... import ...`;
+  - `sys.path` changes whose argument refers to `experimental`;
+  - string constants containing `experimental/`, or equal to
+    `"experimental"`, when they are used to build or open a path. That
+    means passed to `Path(...)`, `os.path.join` or `open`, joined with
+    `/`, or assigned to a name that is later used that way.
+- It ignores docstrings. Comments never appear in the parsed code. Any
+  other string is ignored unless it is used to build or open a path. So
+  the citations allowed by Decision 1 pass, and the guard's own tests
+  include the `run_pilot_test.py:326-332` docstring as a case that must
+  not be flagged.
+- It starts with an allowlist of exactly the seven current links. That
+  list only shrinks: the guard also fails when a listed file no longer
+  needs its exemption, so the list ends empty.
+- The test-orchestration exception from Decision 1 is a second,
+  separate list naming only the runner and its implementation module.
+  It does not count toward emptying the allowlist. Adding to it needs a
+  change to this proposal or to `STYLE.md`, not just an edit to the
+  guard.
 - The rule is written in four places:
   - `STYLE.md` §2, plus a pointer in §8;
   - `lcats/experimental/README.md`;
@@ -217,8 +259,9 @@ Options considered:
 A workstream, `WS-EXPERIMENTAL-CODE-BOUNDARY`, governs the work, in this
 order:
 
-1. Rule text and the guard test, with the shrink-only allowlist. This
-   item can start now.
+1. Rule text and the guard test, with the shrink-only allowlist of
+   seven links and the separate orchestration exception. This item can
+   start now.
 2. `scripts/test_experimental`, the declaration format, and the advisory
    workflow.
 3. Declarations for the existing experimental projects. These are Kenny
@@ -228,7 +271,8 @@ order:
 5. Moving `model_comparison_harness_test`, and the read in
    `experiments/03`.
 6. Graduating `science_fiction_analysis_trial` (`run_trial`,
-   `run_worldcon_spike`) and emptying the allowlist. This waits until
+   `run_worldcon_spike`), pointing the `experiments/08` generator at the
+   graduated results, and emptying the allowlist. This waits until
    WI-SF-0131 lands and PR #555 is resolved. WI-SF-0137, which 0131
    depends on, merged in PR #568.
 

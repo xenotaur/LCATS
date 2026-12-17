@@ -23,7 +23,7 @@ The session added `PROP-EXPERIMENTAL-CODE-BOUNDARY` at `project/design/proposals
 - dependencies point one way, out of `experimental/` only;
 - experimental tests meet a lighter standard;
 - a separate runner, `scripts/test_experimental`, runs each project in its own process and has an advisory workflow;
-- a guard test enforces the boundary, starting from a shrink-only allowlist of the six current links.
+- a guard test enforces the boundary, starting from a shrink-only allowlist of the seven current runtime links (corrected from six in review: the `experiments/08` generator was missed), plus a separate, narrow exception for the experimental test runner.
 
 The design was revised twice during the session as the owner corrected the facts. PR #565 had been a merge-conflict collision, not a dependency that Kenny's code introduced. Kenny also wanted a lighter testing standard for experimental code. The owner accepted the revised design on 2026-12-16, and the proposal was opened as PR #569. No code or tests changed.
 
