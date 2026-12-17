@@ -75,8 +75,10 @@ Google's build system forbids such dependencies, while neither our
 agents nor our CI check for them.
 
 Experimental code is also tested, but nothing runs those tests. Main
-has 36 test files across four experimental projects (20 named
-`test_*.py`, 16 named `*_test.py`), and `scripts/test:8` discovers only
+has 35 test files across four experimental projects (20 named
+`test_*.py` and 16 named `*_test.py`; one,
+`upgrade_to_lcats_standards/v1/tests/mass_quantities/test_source_style_test.py`,
+matches both), and `scripts/test:8` discovers only
 `*_test.py` under `tests/`. Kenny Moorman pointed out the tension: this
 code should be tested, but trial code that may be deleted should not
 have to meet the full suite's standard.
@@ -227,6 +229,13 @@ Options considered:
 
 **Chosen: a guard test in `lcats/tests/`.**
 - It checks `src/`, `tests/`, `tools/`, `scripts/` and `experiments/`.
+- It parses `.py` files only. The top-level `lcats/scripts/*` commands,
+  such as `scripts/test` and `scripts/smoke`, are bash, so the guard
+  adds a plain-text check for them: a shell script in `scripts/` fails
+  if it names `experimental` as a whole path segment. None does today
+  (checked on 2026-12-17). The
+  orchestration exception covers `scripts/test_experimental` under this
+  check, in whichever language it is written.
 - It flags runtime uses only:
   - `import experimental...` and `from experimental... import ...`;
   - imports by name at run time, such as
