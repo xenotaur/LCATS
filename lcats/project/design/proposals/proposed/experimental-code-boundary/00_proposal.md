@@ -23,7 +23,7 @@ Code under `lcats/experimental/` may depend on the `lcats` package, but
 nothing outside it may depend on `lcats/experimental/`. That covers
 `src/`, `tests/`, `tools/`, `scripts/` and the repository-root
 `experiments/`. Experimental code keeps its own tests at a lighter
-standard. A separate `scripts/experimental` command runs those tests, one
+standard. A separate `scripts/test_experimental` command runs those tests, one
 project at a time, outside the main test suite. A guard test in
 `lcats/tests/` enforces the boundary.
 
@@ -153,7 +153,7 @@ Options considered:
   ("unittest ONLY").
 - A separate runner, modelled on `scripts/smoke`.
 
-**Chosen: `scripts/experimental`.**
+**Chosen: `scripts/test_experimental`.**
 - It runs each declared project in a fresh Python process.
 - The working directory is the project's own folder, and the command is
   the one the project declares.
@@ -165,6 +165,16 @@ Options considered:
 - A separate GitHub Actions workflow runs the runner on pull requests
   that touch `lcats/experimental/**`, and on demand. It is advisory and
   stays separate from `tests.yml`.
+- The name puts the verb first, like `scripts/test`, so the two sort
+  together. Alternatives the owner considered (2026-12-17):
+  - `scripts/experimental` is unclear between `lcats/experimental/` and
+    the repository-root `experiments/` (`STYLE.md:77-78`), and does not
+    say it runs tests.
+  - `scripts/experimental_test` reads as "a test that is experimental".
+  - A positional `scripts/test experimental` is ruled out:
+    `scripts/test:9-11` already treats a directory argument as the place
+    to search, which would run the one-process discovery ruled out above.
+  - `scripts/smoke` keeps its name.
 
 ### Decision 4: How the boundary is enforced
 
@@ -209,7 +219,7 @@ order:
 
 1. Rule text and the guard test, with the shrink-only allowlist. This
    item can start now.
-2. `scripts/experimental`, the declaration format, and the advisory
+2. `scripts/test_experimental`, the declaration format, and the advisory
    workflow.
 3. Declarations for the existing experimental projects. These are Kenny
    Moorman's projects, so this item needs his agreement and may be his PR.
