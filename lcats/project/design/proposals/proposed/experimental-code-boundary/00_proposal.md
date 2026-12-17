@@ -116,8 +116,10 @@ Options considered:
 - One way: `experimental/` may import `lcats`, and nothing may depend on
   `experimental/`.
 - Isolation in both directions. Ruled out: experimental code needs the
-  package, for example
-  `experimental/backmatter/tests/mass_quantities/terminal_editorial_test.py:5`.
+  package. For example,
+  `experimental/improved_mass_parser/FrontMatterParser/gatherer.py:8-10`
+  imports `downloaders`, `mass_quantities.storymap` and `parser` from
+  `lcats.gatherers`, all of which exist in `src/lcats/`.
 - Keep dependencies, with documented exceptions. Ruled out: this is the
   current state, and agents keep adding links.
 
@@ -302,8 +304,18 @@ order:
 3. **Destinations.** Does `model_comparison` graduate to `experiments/`
    or keep its tests beside its code? Does the science-fiction trial go
    to `experiments/` or into `src/lcats/`?
-4. **Import shadowing, unverified.** `experimental/backmatter/` ships a
-   copy at `backmatter/lcats/gatherers/mass_quantities/parser.py`, but
-   its test imports `lcats.gatherers.mass_quantities.parser`. Under PEP
-   420, the installed regular package may take precedence over that copy.
-   Raise this with Kenny before item 3.
+4. **The backmatter test cannot import.**
+   - `experimental/backmatter/` ships its own parser at
+     `backmatter/lcats/gatherers/mass_quantities/parser.py`.
+   - Its test (`tests/mass_quantities/terminal_editorial_test.py:5`)
+     imports `lcats.gatherers.mass_quantities.parser`.
+   - `backmatter/lcats/` has no `__init__.py`, so Python's import rules
+     (PEP 420) give priority to the installed `lcats` package. That
+     package has no `mass_quantities/parser.py`, either at this
+     proposal's head or on `main`.
+   - Run from `experimental/backmatter/`, the import fails with
+     `ImportError: cannot import name 'parser'`. Checked on 2026-12-17.
+   - Before item 3 declares this project's tests, agree with Kenny how
+     the test should reach its own copy, for example with a path set-up
+     like `upgrade_to_lcats_standards/v1/tests/mass_quantities/_paths.py`.
+     Otherwise leave the project undeclared.
