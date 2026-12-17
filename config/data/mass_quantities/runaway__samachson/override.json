@@ -1,0 +1,15 @@
+{
+  "gutenberg_id": 29897,
+  "title": [
+    "Runaway"
+  ],
+  "authors": [
+    "Samachson, Joseph"
+  ],
+  "original_opening": "\n\n\n\nProduced by Greg Weeks, Stephen Blundell and the Online\nDistributed Proofreading Team at http://www.pgdp.net\n\n\n\n\n\n\n\n\n\nrunaway\n\nBy WILLIAM MORRISON\n\n\n _Heroism is merely daring and ingenuity--at\n the age of ten--experience can come later!_\n\n\nIllustrated by ASHMAN\n\n\n_A thin speck appeared in the visor plate and grew with sinister and\nterrifying speed. Bursts of flame began to play around the rocketing\nspaceship, the explosions hurtling it from side to side as it twisted\nand turned in a frantic effort to escape. Rogue Rogan, his vicious lips\ncompressed, his glittering evil eyes narrowed, heart pounding, knew that\nthis was it._\n\n_This was the day of retribution, he had so long feared...._\n\n       *       *       *       *       *\n\n\"Plato!\"\n\n",
+  "first_narrative_text": "\"Plato!\"\n\nPlato leaped to his feet and slid the book under the pillow. Then he seized a textbook at random, and opened it wide. His eyes fastened themselves to the print, seizing upon the meaningless words as if they would save him from a retribution that Rogue Rogan had never had to fear.\n\n",
+  "review_status": "verified",
+  "physical_lines_included": 40,
+  "override_datetime": "2026-11-24T19:30:18+00:00",
+  "override_reason": "Remove the two italicized editorial teaser paragraphs before the decorative separator. The reviewed story begins at the standalone dialogue line \"Plato!\". The reviewed opening is extended with the immediately following prose to meet the override matcher minimum-context safeguard."
+}

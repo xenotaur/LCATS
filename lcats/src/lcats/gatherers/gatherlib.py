@@ -1,11 +1,17 @@
 """Gathering functions for files typical of Gutenberg corpora."""
 
+import os
 import pathlib
 
 from bs4 import BeautifulSoup
 from lcats.gatherers import downloaders
+from lcats import constants
 from lcats.utils import names
 from lcats.utils import run_log
+
+from lcats.gatherers import registry
+from lcats.gatherers import story_output
+from lcats.analysis.corpus import discovery
 
 DEFAULT_DIVISION_TAGS = ["h2", "div"]
 DEFAULT_HEADING_TAGS = ["h2", "h3"]
@@ -157,52 +163,88 @@ def gather(
         )
     if verbose:
         print(f"Gathering {corpus} stories from Gutenberg...")
-    gatherer = downloaders.DataGatherer(
-        target_directory,
-        description=description,
-        license=license_text,
-        offline=offline,
-        cache=None if cache_dir is None else pathlib.Path(cache_dir) / "resources",
-    )
-    log_filename = f"{names.normalize_basename(corpus)[0]}_gather_run_log.jsonl"
-    with run_log.RunLog(
-        log_dir,
-        log_filename,
-        corpus=corpus,
-        story_count=len(headings),
-    ) as log:
-        for entry in headings:
-            raw_filename, heading, title = entry
-            filename = names.normalize_basename(raw_filename)[0]
-            url = entry_url(*entry) if entry_url is not None else gutenberg_url
-            story_name = name_source(*entry) if name_source is not None else filename
+    with registry.use_cache_dir(cache_dir):
+        gatherer = downloaders.DataGatherer(
+            target_directory,
+            description=description,
+            license=license_text,
+            offline=offline,
+            cache=None if cache_dir is None else pathlib.Path(cache_dir) / "resources",
+        )
+        log_filename = f"{names.normalize_basename(corpus)[0]}_gather_run_log.jsonl"
+        with run_log.RunLog(
+            log_dir,
+            log_filename,
+            corpus=corpus,
+            story_count=len(headings),
+        ) as log:
+            for entry in headings:
+                raw_filename, heading, title = entry
+                filename = names.normalize_basename(raw_filename)[0]
+                url = entry_url(*entry) if entry_url is not None else gutenberg_url
+                story_name = (
+                    name_source(*entry) if name_source is not None else filename
+                )
 
-            gatherer.download(
-                filename,
-                url,
-                create_download_callback(
-                    author=author,
-                    year=year,
-                    story_name=story_name,
-                    url=url,
-                    start_heading_text=heading,
-                    description=title,
-                    paragraph_finder=paragraph_finder,
-                    extraction_strategy=extraction_strategy,
-                ),
-            )
-            # download() only adds to gatherer.downloads when it actually
-            # performed a fresh download (downloaders.py:239-279) - not
-            # when the canonical file already existed and it skipped -
-            # so this distinguishes the two without needing download()
-            # itself to change its return contract (review finding, PR
-            # #404).
-            event = (
-                "story_downloaded"
-                if filename in gatherer.downloads
-                else "story_skipped"
-            )
-            log.event(event, filename=filename, corpus=corpus)
-    if verbose:
-        print(f" - Total stories in {corpus} corpus: {len(gatherer.downloads)}")
-    return gatherer.downloads
+                file_name = names.title_and_author_to_filename(
+                    filename, [author], ext=constants.FILE_SUFFIX, max_len=50
+                )
+
+                title_db = file_name.split("__")[0]
+                author_db = file_name.split("__")[1].split(".")[0]
+
+                # Check the local canonical output before the global registry.
+                # Test doubles without an actual filesystem path are handled by
+                # the mocked downloader; production DataGatherer always has one.
+                collection_path = gatherer.path
+                if isinstance(collection_path, (str, os.PathLike)):
+                    existing = (
+                        pathlib.Path(collection_path)
+                        / filename
+                        / discovery.CANONICAL_STORY_FILENAME
+                    )
+                    if story_output.existing(existing):
+                        registry.add_story(
+                            title_db,
+                            author_db,
+                            source=author + " Gutenberg mass retrieval",
+                        )
+                        log.event("story_skipped", filename=filename, corpus=corpus)
+                        continue
+
+                if registry.check_story(title_db, author_db):
+                    continue
+
+                gatherer.download(
+                    filename,
+                    url,
+                    create_download_callback(
+                        author=author,
+                        year=year,
+                        story_name=story_name,
+                        url=url,
+                        start_heading_text=heading,
+                        description=title,
+                        paragraph_finder=paragraph_finder,
+                        extraction_strategy=extraction_strategy,
+                    ),
+                )
+                # download() only adds to gatherer.downloads when it actually
+                # performed a fresh download (downloaders.py:239-279) - not
+                # when the canonical file already existed and it skipped -
+                # so this distinguishes the two without needing download()
+                # itself to change its return contract (review finding, PR
+                # #404).
+                if filename in gatherer.downloads:
+                    registry.add_story(
+                        title_db,
+                        author_db,
+                        source=author + " Gutenberg mass retrieval",
+                    )
+                    event = "story_downloaded"
+                else:
+                    event = "story_skipped"
+                log.event(event, filename=filename, corpus=corpus)
+        if verbose:
+            print(f" - Total stories in {corpus} corpus: {len(gatherer.downloads)}")
+        return gatherer.downloads
