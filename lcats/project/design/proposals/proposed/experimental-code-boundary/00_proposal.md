@@ -20,9 +20,9 @@ related_design:
 ## Summary
 
 Code under `lcats/experimental/` may depend on the `lcats` package, but
-nothing outside it may depend on `lcats/experimental/`. That covers
 `src/`, `tests/`, `tools/`, `scripts/` and the repository-root
-`experiments/`. The one exception is the experimental test runner,
+`experiments/` may not depend on `lcats/experimental/`. These are the
+folders the guard checks. The one exception is the experimental test runner,
 which may read each project's test declaration in order to run it.
 Experimental code keeps its own tests at a lighter
 standard. A separate `scripts/test_experimental` command runs those tests, one
@@ -196,6 +196,13 @@ Options considered:
   `discover -s tests -t .` (`v1/README_TESTS.md:16`). So each project
   declares its command in a small file. A project with no declaration is
   not run.
+- A declared project fails if its command exits non-zero or runs zero
+  tests. Exit status alone is not enough:
+  `python -m unittest discover -s tests -p '*_test.py'` run from
+  `experimental/backmatter/` prints "Ran 0 tests ... OK" (checked on
+  2026-12-17), because `tests/` has no `__init__.py`. That would hide the
+  import failure in Open Question 4. `scripts/smoke` likewise requires a
+  receipt as well as a zero exit (`tests/smoke/run.py:3-4`).
 - A separate GitHub Actions workflow runs the runner on pull requests
   that touch `lcats/experimental/**`, and on demand. It is advisory and
   stays separate from `tests.yml`.
@@ -222,11 +229,16 @@ Options considered:
 - It checks `src/`, `tests/`, `tools/`, `scripts/` and `experiments/`.
 - It flags runtime uses only:
   - `import experimental...` and `from experimental... import ...`;
+  - imports by name at run time, such as
+    `importlib.import_module("experimental.x")` or `__import__`, whose
+    argument starts with `experimental.`;
   - `sys.path` changes whose argument refers to `experimental`;
-  - string constants containing `experimental/`, or equal to
-    `"experimental"`, when they are used to build or open a path. That
-    means passed to `Path(...)`, `os.path.join` or `open`, joined with
-    `/`, or assigned to a name that is later used that way.
+  - string constants with `experimental` as a whole path segment, when
+    they are used to build or open a path. That covers
+    `"experimental"`, `"experimental/..."` and `"lcats/experimental"`
+    with no trailing slash. "Used to build or open a path" means passed
+    to `Path(...)`, `os.path.join` or `open`, joined with `/`, or
+    assigned to a name that is later used that way.
 - It ignores docstrings. Comments never appear in the parsed code. Any
   other string is ignored unless it is used to build or open a path. So
   the citations allowed by Decision 1 pass, and the guard's own tests
@@ -262,6 +274,10 @@ Options considered:
 - Does not decide where the science-fiction trial or `model_comparison`
   graduates to. Each migration work item decides that.
 - Does not adopt Bazel or pytest.
+- Does not cover `lcats/KMo/` or `lcats/notebooks/`, which hold live
+  code outside the installable package. Neither refers to
+  `experimental/` today (checked on 2026-12-17). A later change can add
+  them to the guard.
 
 ## Implementation Plan
 
