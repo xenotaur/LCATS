@@ -4,7 +4,7 @@ type: design_proposal
 title: "One-way boundary and a separate test tier for lcats/experimental/"
 status: proposed
 created_on: 2026-12-16
-updated_on: 2026-12-16
+updated_on: 2026-12-17
 implementation_status: not_started
 implemented_by: []
 supersedes: []
@@ -22,7 +22,9 @@ related_design:
 Code under `lcats/experimental/` may depend on the `lcats` package, but
 nothing outside it may depend on `lcats/experimental/`. That covers
 `src/`, `tests/`, `tools/`, `scripts/` and the repository-root
-`experiments/`. Experimental code keeps its own tests at a lighter
+`experiments/`. The one exception is the experimental test runner,
+which may read each project's test declaration in order to run it.
+Experimental code keeps its own tests at a lighter
 standard. A separate `scripts/test_experimental` command runs those tests, one
 project at a time, outside the main test suite. A guard test in
 `lcats/tests/` enforces the boundary.
@@ -38,7 +40,9 @@ Agents wrote main tests that reach into `experimental/`. On
 `origin/main` at `6de929c9`, five modules under `lcats/tests/` do this:
 
 - `tests/analysis_tests/science_fiction/worldcon_spike_test.py:14`
-  imports `run_worldcon_spike`.
+  imports `run_worldcon_spike`. At lines 1466-1469 it also reads
+  `manifests/contract_canary_manifest.json`, through a path relative to
+  the current directory.
 - `tests/analysis_tests/science_fiction/experiment_runner_test.py:10`
   imports `run_trial`.
 - `tests/analysis_tests/science_fiction/rendering_test.py:280` reads a
@@ -226,9 +230,12 @@ Options considered:
   the citations allowed by Decision 1 pass, and the guard's own tests
   include the `run_pilot_test.py:326-332` docstring as a case that must
   not be flagged.
-- It starts with an allowlist of exactly the seven current links. That
-  list only shrinks: the guard also fails when a listed file no longer
-  needs its exemption, so the list ends empty.
+- It starts with an allowlist of exactly the seven files above. The
+  allowlist lists files, not individual uses: an entry exempts every use
+  in that file, so `worldcon_spike_test.py` is one entry even though it
+  both imports and reads. The list only shrinks: the guard also fails
+  when a listed file no longer needs its exemption, so the list ends
+  empty.
 - The test-orchestration exception from Decision 1 is a second,
   separate list naming only the runner and its implementation module.
   It does not count toward emptying the allowlist. Adding to it needs a
