@@ -1,0 +1,951 @@
+{
+  "description": "Raw sf_heinlein_temporal tool results from WI-SF-0131 live trial 1 (2026-12-14, gpt-oss:20b through a private loopback Ollama server, analysis date 2026-12-14). Only the tool results are kept; run ids, paths, usage fields and story text are dropped. Story text is read from corpora/ at test time. Used by WI-SF-0137 to replay premise anchoring and quarantine.",
+  "responses": [
+    {
+      "story_id": "anderson/bell",
+      "story_path": "anderson/bell/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "rationale": "The human problem of searching for the source and the king’s title is created by the new condition of the mysterious bell sound.",
+          "status": "present"
+        },
+        "essential": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "rationale": "The mysterious bell sound and its source are central to the plot.",
+          "status": "present"
+        },
+        "premises": [
+          {
+            "claim": "A mysterious bell-like sound is heard in the town and forest that people cannot locate.",
+            "date": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00001",
+            "premise_id": "p1",
+            "quote": "People said “The Evening Bell is sounding, the sun is setting.” For a strange wondrous tone was heard in the narrow streets of a large town.",
+            "timeline": []
+          },
+          {
+            "claim": "The sound originates from a very large owl in a hollow tree, not an actual bell.",
+            "date": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00004",
+            "premise_id": "p2",
+            "quote": "he said that the sound proceeded from a very large owl, in a hollow tree; a sort of learned owl, that continually knocked its head against the branches.",
+            "timeline": []
+          },
+          {
+            "claim": "The king offers a title of ‘Universal Bell‑ringer’ to whoever discovers the source of the sound.",
+            "date": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00003",
+            "premise_id": "p3",
+            "quote": "The king of the country was also observant of it, and vowed that he who could discover whence the sounds proceeded, should have the title of ‘Universal Bell‑ringer,’ even if it were not really a bell.",
+            "timeline": []
+          }
+        ]
+      }
+    },
+    {
+      "story_id": "chesterton/blue_cross",
+      "story_path": "chesterton/blue_cross/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [
+            "p1",
+            "p2"
+          ],
+          "rationale": "The human problem of capturing Flambeau arises from his existence as a criminal and Father Brown's role as detective.",
+          "status": "present"
+        },
+        "essential": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p4",
+            "p5"
+          ],
+          "rationale": "These fictional characters and objects are required for the plot.",
+          "status": "present"
+        },
+        "premises": [
+          {
+            "claim": "Valentin himself is the head of the Paris police and the most famous investigator of the world.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00001",
+            "premise_id": "p1",
+            "quote": "\"Valentin himself, the head of the Paris police and the most famous investigator of the world\"",
+            "timeline": []
+          },
+          {
+            "claim": "Flambeau is a great criminal being tracked by the police across Europe.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00002",
+            "premise_id": "p2",
+            "quote": "\"Flambeau was in England. The police of three countries had tracked the great criminal at last from Ghent to Brussels, from Brussels to the Hook of Holland\"",
+            "timeline": []
+          },
+          {
+            "claim": "The story takes place during an Eucharistic Congress in London.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "unknown",
+            "paragraph_id": "p00002",
+            "premise_id": "p3",
+            "quote": "\"the unfamiliarity and confusion of the Eucharistic Congress, then taking place in London\"",
+            "timeline": []
+          },
+          {
+            "claim": "Father Brown has a silver cross with sapphires that he intends to show at the congress.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00072",
+            "premise_id": "p4",
+            "quote": "\"a silver cross with sapphires\"",
+            "timeline": []
+          },
+          {
+            "claim": "Flambeau steals the silver cross with sapphires and hides it in Westminster.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00071",
+            "premise_id": "p5",
+            "quote": "\"Flambeau had stolen the silver cross with sapphires\"",
+            "timeline": []
+          }
+        ]
+      }
+    },
+    {
+      "story_id": "london/brown_wolf",
+      "story_path": "london/brown_wolf/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [],
+          "rationale": "No premises identified",
+          "status": "absent"
+        },
+        "essential": {
+          "premise_ids": [],
+          "rationale": "No premises identified",
+          "status": "absent"
+        },
+        "premises": []
+      }
+    },
+    {
+      "story_id": "lovecraft/the_call_of_cthulhu",
+      "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p7",
+            "p8",
+            "p9",
+            "p10"
+          ],
+          "rationale": "The human problem of investigation, fear, and potential doom arises from these new conditions.",
+          "status": "present"
+        },
+        "essential": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p7",
+            "p8",
+            "p9",
+            "p10"
+          ],
+          "rationale": "These premises constitute the core supernatural and cult elements that drive the plot.",
+          "status": "present"
+        },
+        "premises": [
+          {
+            "claim": "An ancient cosmic entity named Cthulhu exists and is a Great Old One living in R'lyeh under the sea.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00017",
+            "premise_id": "p1",
+            "quote": "\"Cthulhu fhtagn\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00017)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "Cultists chant the words 'Cthulhu' and 'R'lyeh' as part of their rituals.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00018",
+            "premise_id": "p2",
+            "quote": "\"Cthulhu\" and \"R'lyeh\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00018)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "A bas-relief depicting a monstrous figure with hieroglyphic writing exists.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00012",
+            "premise_id": "p3",
+            "quote": "\"The bas-relief was a rough rectangle less than an inch thick...\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00012)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "George Gammell Angell, professor at Brown University, died in winter 1926-27.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "false",
+            "paragraph_id": "p00010",
+            "premise_id": "p4",
+            "quote": "\"My knowledge of the thing began in the winter of 1926-27 with the death of my grand-uncle, George Gammell Angell\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Historical record (p00010)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "An article titled 'MYSTERY DERELICT FOUND AT SEA' appeared in the Sydney Bulletin on April 18, 1925.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00069",
+            "premise_id": "p5",
+            "quote": "\"MYSTERY DERELICT FOUND AT SEA\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00069)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "The freighter Vigilant left Valparaiso on March 25th and was involved in an incident on April 12, 1925.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00073",
+            "premise_id": "p6",
+            "quote": "\"The Vigilant left Valparaiso March 25th...\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00073)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "Legrasse found a stone idol in the swamp near New Orleans.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00030",
+            "premise_id": "p7",
+            "quote": "\"The figure, which was finally passed slowly from man to man for close and careful study...\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00030)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "Cultists chant the phrase 'Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.'",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00035",
+            "premise_id": "p8",
+            "quote": "\" Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00035)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "The cult believes that the idol of Cthulhu is a relic from an ancient civilization and that it can awaken the Great Old Ones.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00049",
+            "premise_id": "p9",
+            "quote": "\"The carven idol was great Cthulhu...\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00049)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "The Great Old Ones can influence human dreams and are capable of awakening when stars align.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00055",
+            "premise_id": "p10",
+            "quote": "\"When the stars were right...\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Narrative claim (p00055)",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+      "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [
+            "p4",
+            "p5",
+            "p6"
+          ],
+          "rationale": "The population control law and voluntary death system create the dilemma.",
+          "status": "present"
+        },
+        "essential": {
+          "premise_ids": [
+            "p4",
+            "p5",
+            "p6",
+            "p7"
+          ],
+          "rationale": "Key world conditions that enable the plot events.",
+          "status": "present"
+        },
+        "premises": [
+          {
+            "claim": "The world has eliminated prisons, slums, insane asylums, cripples, poverty, and wars.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00002",
+            "premise_id": "p1",
+            "quote": "\"There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story world",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "All diseases and old age have been conquered.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00003",
+            "premise_id": "p2",
+            "quote": "\"All diseases were conquered. So was old age.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story world",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "The population of the United States is stabilized at forty million souls.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00005",
+            "premise_id": "p3",
+            "quote": "\"The population of the United States was stabilized at forty-million souls.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story world",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "The telephone number \"2 B R 0 2 B\" is the call center for voluntary death operated by the Federal Bureau of Termination.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00029",
+            "premise_id": "p4",
+            "quote": "\"The number was: \\\"2 B R 0 2 B.\\\"\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story world",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "A law requires that no newborn child can survive unless the parents find a volunteer to die; triplets require three volunteers.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00069",
+            "premise_id": "p5",
+            "quote": "\"The law said that no newborn child could survive unless the parents of the child could find someone who would volunteer to die.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story world",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "The Federal Bureau of Termination operates gas chambers and has many fanciful sobriquets.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00030",
+            "premise_id": "p6",
+            "quote": "\"It was the telephone number of an institution whose fanciful sobriquets included: \\\"Automat,\\\" \\\"Birdland,\\\" \\\"Cannery,\\\" \\\"Catbox,\\\" \\\"De-louser,\\\" \\\"Easy-go,\\\" \\\"Good-by, Mother,\\\" \\\"Happy Hooligan,\\\" \\\"Kiss-me-quick,\\\" \\\"Lucky Pierre,\\\" \\\"Sheepdip,\\\" \\\"Waring Blendor,\\\" \\\"Weep-no-more\\\" and \\\"Why Worry?\\\"\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story world",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "Dr. Benjamin Hitz set up the very first gas chamber in Chicago.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00056",
+            "premise_id": "p7",
+            "quote": "\"He was responsible for setting up the very first gas chamber in Chicago.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story world",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "Old age has been cured, so the average population age is one hundred and twenty-nine years.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00007",
+            "premise_id": "p8",
+            "quote": "\"Wehling was fifty-six, a mere stripling in a population whose average age was one hundred and twenty-nine.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story world",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+      "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [
+            "p2"
+          ],
+          "rationale": "Destruction caused by silver-green paint",
+          "status": "present"
+        },
+        "essential": {
+          "premise_ids": [
+            "p1",
+            "p2"
+          ],
+          "rationale": "Both mobile sales robot and silver-green paint drive plot",
+          "status": "present"
+        },
+        "premises": [
+          {
+            "claim": "Robie is a mobile sales robot that searches for customers and sells candy in Times Square.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00004",
+            "premise_id": "p1",
+            "quote": "For Robie was the logical conclusion of the development of vending machines.",
+            "timeline": [
+              {
+                "from": null,
+                "source": "fictional premise",
+                "standing": "open",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "A silver-green paint that foils radar was used to create a destructive bloom that destroyed the city.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00057",
+            "premise_id": "p2",
+            "quote": "a silver-green something, the color of a bud, plunged down at better than three miles a second.",
+            "timeline": [
+              {
+                "from": null,
+                "source": "fictional premise",
+                "standing": "open",
+                "to": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+      "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10"
+          ],
+          "rationale": "The human problem of surviving and winning the war is created by these new conditions.",
+          "status": "present"
+        },
+        "essential": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10"
+          ],
+          "rationale": "These premises are essential to the plot.",
+          "status": "present"
+        },
+        "premises": [
+          {
+            "claim": "Human settlements exist on Mars, including Mars City less than fifty miles east of the rendezvous point.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p003",
+            "premise_id": "p1",
+            "quote": "for Mars City was less than fifty miles east of them.",
+            "timeline": []
+          },
+          {
+            "claim": "Gravity-boats (G-boats) transport cargo between Earth and Mars, operating from a spaceport on Mars.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p032",
+            "premise_id": "p2",
+            "quote": "In the lighted circle of the spaceport area three stubby, two-stage gravity-boats sat upright, about a hundred yards apart.",
+            "timeline": []
+          },
+          {
+            "claim": "The Egg is an experimental laboratory/auxiliary power station orbiting Mars, capable of being captured and towed.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p063",
+            "premise_id": "p3",
+            "quote": "The spaceship slid up orbit, overtaking the shining ovoid from which antennae sprouted like pins from a pin-cushion.",
+            "timeline": []
+          },
+          {
+            "claim": "A blue mist envelops Mars, protecting the surface from solar radiation; when it dissipates during Earth-sun conjunction, inhabitants suffer severe sunburn.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p029",
+            "premise_id": "p4",
+            "quote": "There's an Earth-sun conjunction coming up. Every time the Earth swings between Mars and the sun, everybody on Mars gets a bad sunburn.",
+            "timeline": []
+          },
+          {
+            "claim": "The Earth-sun conjunction causes mass sunburn on Mars due to loss of blue mist, leading to military conflict.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p091",
+            "premise_id": "p5",
+            "quote": "There's an Earth-sun conjunction coming up. Every time the Earth swings between Mars and the sun, everybody on Mars gets a bad sunburn.",
+            "timeline": []
+          },
+          {
+            "claim": "Marschop is a corporate government that has held a monopoly on space travel between Earth and Mars since 1985.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p056",
+            "premise_id": "p6",
+            "quote": "Marscorp had held a monopoly on space travel between Earth and Mars since the first Martian colony was established at Mars City in the Earth year 1985.",
+            "timeline": []
+          },
+          {
+            "claim": "Plan Blue is the rebels' last-gasp emergency plan to capture The Egg and move it into Earthward orbit before Marscorp can intercept.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p016",
+            "premise_id": "p7",
+            "quote": "Plan Blue, our last-gasp emergency plan.",
+            "timeline": []
+          },
+          {
+            "claim": "The rebels can tow The Egg into Earthward orbit using a G-boat.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p063",
+            "premise_id": "p8",
+            "quote": "The spaceship slid up orbit, overtaking the shining ovoid from which antennae sprouted like pins from a pin-cushion.",
+            "timeline": []
+          },
+          {
+            "claim": "Marschop ships equipped with heat guns can intercept and attack rebel vessels.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p047",
+            "premise_id": "p9",
+            "quote": "A score of Marscorp soldiers were standing around the G-boat, firing up at its ports with heat-guns.",
+            "timeline": []
+          },
+          {
+            "claim": "The loss of the blue mist during Earth-sun conjunction causes widespread sunburn, crippling Marscorp forces and enabling rebel victory.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p091",
+            "premise_id": "p10",
+            "quote": "There's an Earth-sun conjunction coming up. Every time the Earth swings between Mars and the sun, everybody on Mars gets a bad sunburn.",
+            "timeline:": []
+          }
+        ]
+      }
+    },
+    {
+      "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+      "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "rationale": "Bathurst's disappearance, forged papers, and death drive the political intrigue.",
+          "status": "present"
+        },
+        "essential": {
+          "premise_ids": [
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "rationale": "These premises are central to the story’s conflict.",
+          "status": "present"
+        },
+        "premises": [
+          {
+            "claim": "In November 1809, Benjamin Bathurst vanished after stepping out of sight at an inn in Perleburg.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00001",
+            "premise_id": "p1",
+            "quote": "\"In November 1809, an Englishman named Benjamin Bathurst vanished, inexplicably and utterly.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "Bathurst was traveling as the British envoy to the court of Austria, en route from Vienna to Hamburg.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00002",
+            "premise_id": "p2",
+            "quote": "\"He was en route to Hamburg from Vienna, where he had been serving as his government's envoy to the court of what Napoleon had left of the Austrian Empire.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "The papers in Bathurst's dispatch case, including a safe‑conduct letter signed by Baron Stein, are forged.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00117",
+            "premise_id": "p3",
+            "quote": "\"When the letter was uncovered and shown to him, his surprise and horror were such as would require the pen of a Goethe or a Schiller to describe, and he denied categorically ever having seen the document before.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "The American Patriots won independence and established a republic, altering the course of European history.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00101",
+            "premise_id": "p4",
+            "quote": "\"The whole mess is the result of the victory of the rebellious colonists in North America, and their blasted republic.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "historical record",
+                "standing": "contradicted",
+                "to": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "story_id": "mass_quantities/the_perfect_tribute__andrews",
+      "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+      "tool_result": {
+        "causal": {
+          "premise_ids": [
+            "p1",
+            "p2"
+          ],
+          "rationale": "The new conditions create Lincoln's emotional conflict and the boy's legal need",
+          "status": "present"
+        },
+        "essential": {
+          "premise_ids": [
+            "p1",
+            "p2"
+          ],
+          "rationale": "Lincoln's disappointment and the boy's request drive the plot",
+          "status": "present"
+        },
+        "premises": [
+          {
+            "claim": "On November 19, 1863, Abraham Lincoln delivered the Gettysburg Address but it was poorly received and no applause followed.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00010",
+            "premise_id": "p1",
+            "quote": "\"There was no sound from the silent, vast assembly.\"",
+            "timeline": [
+              {
+                "from": null,
+                "source": "Gettysburg Address historical record, 1863-11-19",
+                "standing": "contradicted",
+                "to": "1863-11-19"
+              },
+              {
+                "from": "1863-11-19",
+                "source": "story narrative",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "After the speech, Lincoln conversed with a boy named Carter Hampton Blair who asked him to draw a will for his wounded brother.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00018",
+            "premise_id": "p2",
+            "quote": "\"I want a lawyer,\" said the boy.",
+            "timeline": [
+              {
+                "from": null,
+                "source": "historical record of Lincoln's Gettysburg visit, 1863-11-19",
+                "standing": "contradicted",
+                "to": "1863-11-19"
+              },
+              {
+                "from": "1863-11-19",
+                "source": "story narrative",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "claim": "Later that day, a Southern soldier read Lincoln's speech aloud to the boy and was deeply moved.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "paragraph_id": "p00066",
+            "premise_id": "p3",
+            "quote": "'Fourscore and seven years ago,' the fresh voice began,",
+            "timeline": [
+              {
+                "from": null,
+                "source": "historical record of Lincoln's Gettysburg visit, 1863-11-19",
+                "standing": "contradicted",
+                "to": "1863-11-19"
+              },
+              {
+                "from": "1863-11-19",
+                "source": "story narrative",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "source": "results/worldcon_spike/heinlein_temporal_validation/local/trial-1/_raw/run-2509c8e58e984bada2b2af900ab72ebe/*/sf_heinlein_temporal.json"
+}

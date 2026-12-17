@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import pathlib
 import tempfile
@@ -11,8 +12,12 @@ import unittest
 from unittest.mock import patch
 
 from experimental.science_fiction_analysis_trial import run_worldcon_spike
+from lcats.analysis.science_fiction import composition_sources
+from lcats.analysis.science_fiction import fact_table
+from lcats.analysis.science_fiction import heinlein_temporal
 from lcats.analysis.science_fiction import preparation
 from lcats.analysis.science_fiction import knight
+from lcats.analysis.science_fiction import models
 from lcats.analysis.science_fiction import novum
 from lcats.analysis.science_fiction import rendering
 from lcats.analysis.science_fiction import sidecar
@@ -2248,6 +2253,218 @@ CANARY_FIXTURES = (
 )
 
 
+TRIAL1_TEMPORAL_FIXTURES = (
+    pathlib.Path(__file__).parent
+    / "fixtures"
+    / "heinlein_temporal_trial1_responses.json"
+)
+
+_Q = heinlein_temporal.NOTE_WRAPPING_QUOTES
+_S = heinlein_temporal.NOTE_SPACING
+_NOT_IN = heinlein_temporal.REASON_NOT_IN_PARAGRAPH
+_ELLIPSIS = heinlein_temporal.REASON_ELLIPSIS
+
+
+def _padded(given, padded):
+    return heinlein_temporal.NOTE_PADDED_PARAGRAPH.format(given=given, padded=padded)
+
+
+# Per story: kept premises with their match notes, quarantined premises with
+# their reasons, and criterion adjustments as (removed ids, before, after).
+TRIAL1_EXPECTED = {
+    "anderson/bell": (
+        {},
+        {
+            "p1": "premise has unexpected keys: ['date']",
+            "p2": "premise has unexpected keys: ['date']",
+            "p3": "premise has unexpected keys: ['date']",
+        },
+        {
+            "essential": (("p1", "p2", "p3"), "present", "ambiguous"),
+            "causal": (("p1", "p2", "p3"), "present", "ambiguous"),
+        },
+    ),
+    "chesterton/blue_cross": (
+        {"p1": (_Q, _S), "p2": (_Q, _S), "p3": (_Q, _S), "p4": (_Q,)},
+        {"p5": _NOT_IN},
+        {"essential": (("p5",), "present", "present")},
+    ),
+    "london/brown_wolf": ({}, {}, {}),
+    "lovecraft/the_call_of_cthulhu": (
+        {"p1": (_Q,), "p4": (_Q, _S), "p8": (_Q,)},
+        {
+            "p2": _NOT_IN,
+            "p3": _ELLIPSIS,
+            "p5": _NOT_IN,
+            "p6": _ELLIPSIS,
+            "p7": _ELLIPSIS,
+            "p9": _ELLIPSIS,
+            "p10": _ELLIPSIS,
+        },
+        {
+            "essential": (("p2", "p3", "p7", "p9", "p10"), "present", "present"),
+            "causal": (("p2", "p3", "p7", "p9", "p10"), "present", "present"),
+        },
+    ),
+    "mass_quantities/2_b_r_0_2_b__vonnegut": (
+        {
+            "p1": (_Q, _S),
+            "p2": (_Q,),
+            "p3": (_Q, _S),
+            "p5": (_Q, _S),
+            "p7": (_S,),
+            "p8": (_Q, _S),
+        },
+        {"p4": _NOT_IN, "p6": _NOT_IN},
+        {
+            "essential": (("p4", "p6"), "present", "present"),
+            "causal": (("p4", "p6"), "present", "present"),
+        },
+    ),
+    "mass_quantities/a_bad_day_for_sales__leiber": (
+        {"p1": (_S,), "p2": (_S,)},
+        {},
+        {},
+    ),
+    "mass_quantities/a_case_of_sunburn__fontenay": (
+        {
+            "p1": (_padded("p003", "p00003"),),
+            "p2": (_padded("p032", "p00032"), _S),
+            "p3": (_padded("p063", "p00063"), _S),
+            "p4": (_padded("p029", "p00029"), _S),
+            "p6": (_padded("p056", "p00056"), _S),
+            "p7": (_padded("p016", "p00016"), _S),
+            "p8": (_padded("p063", "p00063"), _S),
+            "p9": (_padded("p047", "p00047"), _S),
+        },
+        {"p5": _NOT_IN, "p10": "premise has unexpected keys: ['timeline:']"},
+        {
+            "essential": (("p5", "p10"), "present", "present"),
+            "causal": (("p5", "p10"), "present", "present"),
+        },
+    ),
+    "mass_quantities/he_walked_around_the_horses__piper": (
+        {"p1": (_Q, _S), "p2": (_Q, _S)},
+        {"p3": _NOT_IN, "p4": _NOT_IN},
+        {
+            "essential": (("p3",), "present", "present"),
+            "causal": (("p3",), "present", "present"),
+        },
+    ),
+    "mass_quantities/the_perfect_tribute__andrews": (
+        {"p1": (_Q,)},
+        {"p2": _NOT_IN, "p3": _NOT_IN},
+        {
+            "essential": (("p2",), "present", "present"),
+            "causal": (("p2",), "present", "present"),
+        },
+    ),
+}
+
+
+class HeinleinTemporalTrial1FixtureTest(unittest.TestCase):
+    """Replay WI-SF-0131 trial 1's date-aware responses (WI-SF-0137).
+
+    Before WI-SF-0137 eight of these nine responses failed the stage. Each is
+    now built, keeping the premises that anchor in their cited paragraph and
+    quarantining the rest one by one.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        data = json.loads(TRIAL1_TEMPORAL_FIXTURES.read_text(encoding="utf-8"))
+        cls.responses = data["responses"]
+        cls.prepared = {}
+        for item in cls.responses:
+            story_file = (
+                run_worldcon_spike._repo_root() / "corpora" / item["story_path"]
+            )
+            if not story_file.is_file():
+                raise unittest.SkipTest(
+                    f"corpus story is not available: {item['story_path']}"
+                )
+            cls.prepared[item["story_id"]] = preparation.prepare_story_file(story_file)
+
+    def _build(self, item):
+        return heinlein_temporal.build_analysis(
+            analysis_id="trial-1",
+            story_hash=self.prepared[item["story_id"]].story_hash,
+            evidence_set_id="evidence-set",
+            provenance=models.ProvenanceRecord(
+                run_id="run-trial-1",
+                rubric_version=heinlein_temporal.TEMPORAL_RUBRIC_VERSION,
+                generated_at="2026-12-14T00:00:00Z",
+            ),
+            analysis_date="2026-12-14",
+            model_knowledge_cutoff=None,
+            composition=heinlein_temporal.CompositionInterval(),
+            human=heinlein_temporal.BorrowedHuman(),
+            existing_statuses={},
+            tool_result=item["tool_result"],
+            paragraphs=self.prepared[item["story_id"]].paragraphs,
+        )
+
+    def test_fixture_covers_all_nine_stories_and_holds_no_paths_or_text(self):
+        text = TRIAL1_TEMPORAL_FIXTURES.read_text(encoding="utf-8")
+
+        self.assertNotIn("/Users/", text)
+        self.assertEqual(
+            set(TRIAL1_EXPECTED), {item["story_id"] for item in self.responses}
+        )
+        self.assertEqual(
+            45, sum(len(item["tool_result"]["premises"]) for item in self.responses)
+        )
+
+    def test_each_story_keeps_and_quarantines_the_expected_premises(self):
+        for item in self.responses:
+            kept, quarantined, adjustments = TRIAL1_EXPECTED[item["story_id"]]
+            with self.subTest(story=item["story_id"]):
+                analysis = self._build(item)
+                self.assertEqual("complete", analysis.status)
+                self.assertEqual(
+                    kept,
+                    {p.premise_id: p.anchor.match_notes for p in analysis.premises},
+                )
+                self.assertEqual(
+                    quarantined,
+                    {q.premise_id: q.reason for q in analysis.premise_quarantine},
+                )
+                self.assertEqual(
+                    adjustments,
+                    {
+                        a.criterion: (
+                            a.removed_premise_ids,
+                            a.status_before,
+                            a.status_after,
+                        )
+                        for a in analysis.criterion_adjustments
+                    },
+                )
+
+    def test_every_kept_anchor_is_the_storys_own_text_at_its_offset(self):
+        for item in self.responses:
+            text = self.prepared[item["story_id"]].normalized_text
+            with self.subTest(story=item["story_id"]):
+                for premise in self._build(item).premises:
+                    anchor = premise.anchor
+                    self.assertEqual(
+                        anchor.quote,
+                        text[anchor.offset : anchor.offset + len(anchor.quote)],
+                    )
+
+    def test_totals_match_the_trial_1_classification(self):
+        kept = quarantined = 0
+        for item in self.responses:
+            analysis = self._build(item)
+            kept += len(analysis.premises)
+            quarantined += analysis.quarantined_premise_count
+            # Every built record round-trips through the validating reader.
+            rebuilt = heinlein_temporal.analysis_from_dict(analysis.to_dict())
+            self.assertEqual(analysis.to_dict(), rebuilt.to_dict())
+
+        self.assertEqual((26, 19), (kept, quarantined))
+
+
 class WorldconCanaryFixtureTest(unittest.TestCase):
     """Replay the WI-SF-0113 canary's raw responses through the real validators."""
 
@@ -3084,12 +3301,15 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
             result["verdict"] = "qualifies"
             return result
 
-        for name, override in (("derived", add_status), ("top", add_top_level)):
-            with self.subTest(name):
-                _, _, data, _ = self._run(name, _TemporalOverrideBackend(override))
-                self.assertEqual(
-                    "failed", data["analyses"]["heinlein_temporal"][0]["status"]
-                )
+        # A derived value inside one premise sets that premise aside (WI-SF-0137);
+        # an unknown key on the response as a whole still fails the stage.
+        _, _, data, _ = self._run("derived", _TemporalOverrideBackend(add_status))
+        record = data["analyses"]["heinlein_temporal"][0]
+        self.assertEqual("complete", record["status"])
+        self.assertEqual([], record["premises"])
+        self.assertIn("status_as_written", record["premise_quarantine"][0]["reason"])
+        _, _, data, _ = self._run("top", _TemporalOverrideBackend(add_top_level))
+        self.assertEqual("failed", data["analyses"]["heinlein_temporal"][0]["status"])
 
     def test_a_failed_stage_keeps_the_runs_composition_inputs(self):
         _, _, data, _ = self._run(
@@ -3202,14 +3422,48 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
         self.assertEqual("present", record["assessment"]["plausible_today"])
         self.assertTrue(sidecar.validate_sidecar(plain).valid)
 
-    def test_a_quote_not_in_the_cited_paragraph_is_rejected(self):
+    def test_a_quote_not_in_the_cited_paragraph_is_quarantined_by_itself(self):
         def wrong_quote(result):
             result["premises"][0]["quote"] = "words that are not in the story"
             return result
 
-        _, _, data, _ = self._run("quote", _TemporalOverrideBackend(wrong_quote))
+        summary, story, data, _ = self._run(
+            "quote", _TemporalOverrideBackend(wrong_quote)
+        )
 
-        self.assertEqual("failed", data["analyses"]["heinlein_temporal"][0]["status"])
+        record = data["analyses"]["heinlein_temporal"][0]
+        self.assertEqual("complete", record["status"])
+        self.assertTrue(record["analysis_id"].endswith("-heinlein-temporal-v2"))
+        self.assertTrue(sidecar.validate_sidecar(data).valid)
+        (quarantined,) = record["premise_quarantine"]
+        self.assertEqual(
+            heinlein_temporal.REASON_NOT_IN_PARAGRAPH, quarantined["reason"]
+        )
+        self.assertEqual(
+            "words that are not in the story", quarantined["premise"]["quote"]
+        )
+        self.assertEqual(
+            {"kept": 0, "quarantined": 1}, story["heinlein_temporal_premises"]
+        )
+        run_root = self.root / "quote"
+        files = list(
+            (run_root / "_quarantine").rglob(
+                f"{run_worldcon_spike.HEINLEIN_TEMPORAL_STAGE}-premises.json"
+            )
+        )
+        self.assertEqual(1, len(files))
+        persisted = json.loads(files[0].read_text("utf-8"))
+        self.assertEqual(
+            record["premise_quarantine"], persisted["quarantined_premises"]
+        )
+        log = run_root / "worldcon_spike_run_log.jsonl"
+        events = [json.loads(line) for line in log.read_text("utf-8").splitlines()]
+        self.assertEqual(
+            [1],
+            [e["quarantined"] for e in events if e["event"] == "premises_quarantined"],
+        )
+        report = (run_root / "worldcon_spike_report.md").read_text("utf-8")
+        self.assertIn("Heinlein temporal premises: `0` kept, `1` quarantined", report)
 
     def test_an_unknown_timeline_is_accepted_and_never_a_vacuous_present(self):
         def unknown(result):
@@ -3376,6 +3630,353 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
                 run_worldcon_spike._parse_args([])
             ).include_heinlein_temporal
         )
+
+
+_EXPERIMENT_DIR = run_worldcon_spike.DEFAULT_MANIFEST.parent.parent
+_VALIDATION_MANIFEST = (
+    _EXPERIMENT_DIR / "manifests" / "heinlein_temporal_validation_manifest.json"
+)
+_CONTROL_DATES = _EXPERIMENT_DIR / "heinlein_temporal_control_dates.json"
+_VALIDATION_DATES = _EXPERIMENT_DIR / "heinlein_temporal_validation_dates.json"
+_OTHER_STAGE_TOOLS = (
+    run_worldcon_spike.EVIDENCE_TOOL_NAME,
+    run_worldcon_spike.KNIGHT_TOOL_NAME,
+    run_worldcon_spike.SUVIN_TOOL_NAME,
+    run_worldcon_spike.HEINLEIN_TOOL_NAME,
+)
+
+
+def _default_smoke_ids():
+    manifest = run_worldcon_spike.load_manifest(run_worldcon_spike.DEFAULT_MANIFEST)
+    return [story.story_id for story in manifest.smoke_stories]
+
+
+def _write_dates(path, stories):
+    path.write_text(
+        json.dumps({"version": "lcats-composition-dates-v1", "stories": stories}),
+        encoding="utf-8",
+    )
+    return path
+
+
+class WorldconCompositionDatesFileTest(unittest.TestCase):
+    """--composition-dates-file gives each story its own interval (WI-SF-0134)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.tmp.name)
+        self.ids = _default_smoke_ids()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _dates(self, name="dates.json", first_latest="1958-03"):
+        return _write_dates(
+            self.root / name,
+            {
+                self.ids[0]: {
+                    "earliest": "1957",
+                    "latest": first_latest,
+                    "basis": "test basis one",
+                    "caveats": ["test caveat one"],
+                },
+                self.ids[1]: {"latest": "1931-06", "basis": "test basis two"},
+                "corpus/not_in_this_run": {"latest": "1900", "basis": "unused"},
+            },
+        )
+
+    def _run(self, name, backend=None, **updates):
+        backend = backend or _TemporalOverrideBackend()
+        options = {
+            "manifest_path": run_worldcon_spike.DEFAULT_MANIFEST,
+            "output_root": self.root / name,
+            "max_stories": 3,
+            "include_heinlein_temporal": True,
+            "analysis_date": "2026-11-10",
+        }
+        options.update(updates)
+        with patch.object(run_worldcon_spike, "_make_backend", return_value=backend):
+            summary = run_worldcon_spike.run_spike(
+                run_worldcon_spike.RunnerOptions(**options)
+            )
+        return summary, backend
+
+    @staticmethod
+    def _composition(story):
+        data = sidecar.load_json(pathlib.Path(story["sidecar_path"]))
+        return data["analyses"]["heinlein_temporal"][0]["composition"]
+
+    def test_each_story_gets_its_own_interval_from_the_file(self):
+        self.assertGreaterEqual(len(self.ids), 3)
+        summary, _ = self._run("two", composition_dates_file=self._dates())
+        stories = {story["story_id"]: story for story in summary["stories"]}
+
+        first = self._composition(stories[self.ids[0]])
+        self.assertEqual(("1957", "1958-03"), (first["earliest"], first["latest"]))
+        self.assertEqual("owner_supplied", first["sources"][0]["kind"])
+        self.assertEqual("test basis one", first["sources"][0]["basis"])
+        self.assertIn("test caveat one", first["caveats"])
+
+        second = self._composition(stories[self.ids[1]])
+        self.assertEqual((None, "1931-06"), (second["earliest"], second["latest"]))
+        self.assertEqual("test basis two", second["sources"][0]["basis"])
+
+    def test_a_story_missing_from_the_file_is_unbounded_and_listed(self):
+        summary, _ = self._run("missing", composition_dates_file=self._dates())
+        stories = {story["story_id"]: story for story in summary["stories"]}
+
+        third = self._composition(stories[self.ids[2]])
+        self.assertEqual((None, None), (third["earliest"], third["latest"]))
+        self.assertIn(composition_sources.UNBOUNDED_CAVEAT, third["caveats"])
+
+        plan = summary["plan"]["composition_dates"]
+        path = self.root / "dates.json"
+        self.assertEqual(run_worldcon_spike._display_path(path), plan["path"])
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), plan["sha256"])
+        self.assertEqual(self.ids[:2], plan["stories_with_dates"])
+        self.assertEqual([self.ids[2]], plan["stories_without_dates"])
+        self.assertEqual(["corpus/not_in_this_run"], plan["unknown_story_ids"])
+
+    def test_the_dates_file_is_read_once_per_run(self):
+        real_parse = composition_sources.parse_owner_dates
+        calls = []
+
+        def counting_parse(text):
+            calls.append(text)
+            return real_parse(text)
+
+        with patch.object(
+            composition_sources, "parse_owner_dates", side_effect=counting_parse
+        ):
+            self._run("read-once", composition_dates_file=self._dates())
+        self.assertEqual(1, len(calls))
+
+    def test_the_plan_has_no_dates_entry_without_the_flag(self):
+        summary, _ = self._run("no-flag", max_stories=1)
+        self.assertNotIn("composition_dates", summary["plan"])
+
+    def test_bad_files_and_flag_combinations_fail_before_any_model_call(self):
+        malformed = self.root / "malformed.json"
+        malformed.write_text("{not json", encoding="utf-8")
+        wrong_version = _write_dates(self.root / "unused.json", {})
+        wrong_version.write_text(
+            json.dumps({"version": "other", "stories": {}}), encoding="utf-8"
+        )
+        future = _write_dates(
+            self.root / "future.json",
+            {self.ids[0]: {"earliest": "2040", "basis": "after the analysis date"}},
+        )
+        cases = {
+            "malformed": {"composition_dates_file": malformed},
+            "wrong_version": {"composition_dates_file": wrong_version},
+            "missing_file": {"composition_dates_file": self.root / "absent.json"},
+            "after_analysis_date": {"composition_dates_file": future},
+            "with_earliest": {
+                "composition_dates_file": self._dates(),
+                "composition_earliest": "1950",
+            },
+            "with_latest": {
+                "composition_dates_file": self._dates(),
+                "composition_latest": "1960",
+            },
+            "without_the_stage": {
+                "composition_dates_file": self._dates(),
+                "include_heinlein_temporal": False,
+            },
+        }
+        for name, updates in cases.items():
+            with self.subTest(name):
+                backend = _TemporalOverrideBackend()
+                with self.assertRaises((ValueError, OSError)):
+                    self._run(f"bad-{name}", backend, **updates)
+                self.assertEqual([], backend.tools)
+
+    def test_a_changed_entry_reruns_only_that_storys_date_aware_stage(self):
+        root = "resume"
+        options = {"include_heinlein": True, "resume": True, "max_stories": 2}
+        first, backend = self._run(
+            root, composition_dates_file=self._dates(), **options
+        )
+        self.assertEqual(
+            2, backend.tools.count(run_worldcon_spike.HEINLEIN_TEMPORAL_TOOL_NAME)
+        )
+
+        _, same = self._run(root, composition_dates_file=self._dates(), **options)
+        self.assertEqual([], same.tools)
+
+        changed_file = self._dates("changed.json", first_latest="1958-04")
+        _, changed = self._run(root, composition_dates_file=changed_file, **options)
+        self.assertEqual(
+            [run_worldcon_spike.HEINLEIN_TEMPORAL_TOOL_NAME], changed.tools
+        )
+        for tool in _OTHER_STAGE_TOOLS:
+            self.assertNotIn(tool, changed.tools)
+
+    def test_the_command_line_flag_reaches_the_options(self):
+        options = run_worldcon_spike._options_from_args(
+            run_worldcon_spike._parse_args(
+                ["--include-heinlein-temporal", "--composition-dates-file", "d.json"]
+            )
+        )
+        self.assertEqual(pathlib.Path("d.json"), options.composition_dates_file)
+        self.assertIsNone(
+            run_worldcon_spike._options_from_args(
+                run_worldcon_spike._parse_args([])
+            ).composition_dates_file
+        )
+
+
+class WorldconTemporalValidationManifestTest(unittest.TestCase):
+    """The nine-story manifest for the date-aware live validation (WI-SF-0134)."""
+
+    EXPECTED_ORDER = [
+        "mass_quantities/2_b_r_0_2_b__vonnegut",
+        "anderson/bell",
+        "chesterton/blue_cross",
+        "london/brown_wolf",
+        "mass_quantities/a_case_of_sunburn__fontenay",
+        "mass_quantities/a_bad_day_for_sales__leiber",
+        "lovecraft/the_call_of_cthulhu",
+        "mass_quantities/the_perfect_tribute__andrews",
+        "mass_quantities/he_walked_around_the_horses__piper",
+    ]
+
+    def setUp(self):
+        self.manifest = run_worldcon_spike.load_manifest(_VALIDATION_MANIFEST)
+        self.stories = {
+            story.story_id: story
+            for story in run_worldcon_spike.select_stories(
+                self.manifest, run_worldcon_spike.CANARY_MODE
+            )
+        }
+
+    @staticmethod
+    def _flat(name):
+        text = (_EXPERIMENT_DIR / name).read_text(encoding="utf-8")
+        return " ".join(text.split())
+
+    def test_canary_mode_selects_the_nine_stories_in_order(self):
+        selected = run_worldcon_spike.select_stories(
+            self.manifest, run_worldcon_spike.CANARY_MODE
+        )
+        self.assertEqual(self.EXPECTED_ORDER, [story.story_id for story in selected])
+        self.assertEqual(9, self.manifest.gates["canary"].max_stories)
+        self.assertFalse(self.manifest.gates["canary"].paid_model_calls_authorized)
+        smoke = [story.story_id for story in self.manifest.smoke_stories]
+        self.assertEqual(self.EXPECTED_ORDER[7:], smoke)
+
+    def test_existing_expectations_are_copied_unchanged(self):
+        source = run_worldcon_spike.load_manifest(
+            _EXPERIMENT_DIR / "manifests" / "heinlein_canary_manifest.json"
+        )
+        for story in source.canary_stories:
+            with self.subTest(story.story_id):
+                self.assertEqual(
+                    story.expectations, self.stories[story.story_id].expectations
+                )
+
+    def test_new_expectations_quote_their_source_notes(self):
+        bell = self._flat("heinlein_canary_followup_bell_control.md")
+        controls = self._flat("heinlein_temporal_live_validation_controls.md")
+        for story_id in self.EXPECTED_ORDER[2:6]:
+            with self.subTest(story_id):
+                expectations = self.stories[story_id].expectations
+                self.assertEqual(
+                    "operational_check_not_gold_label", expectations["kind"]
+                )
+                self.assertIn(expectations["rationale"], bell)
+        for story_id in self.EXPECTED_ORDER[7:]:
+            with self.subTest(story_id):
+                expectations = self.stories[story_id].expectations
+                self.assertIn(expectations["rationale"], controls)
+        self.assertEqual(
+            ["absent"],
+            self.stories[self.EXPECTED_ORDER[7]].expectations[
+                "heinlein_temporal_different_in"
+            ],
+        )
+        horses = self.stories[self.EXPECTED_ORDER[8]].expectations
+        self.assertEqual(["present"], horses["heinlein_temporal_different_in"])
+        self.assertEqual(
+            ["counterfactual_divergence"],
+            horses["heinlein_temporal_counted_premise_kinds_required"],
+        )
+
+    def test_the_probe_carries_no_expectation(self):
+        self.assertEqual({}, self.stories["lovecraft/the_call_of_cthulhu"].expectations)
+
+    def test_every_dated_control_is_in_the_manifest(self):
+        dates = composition_sources.load_owner_dates(_CONTROL_DATES)
+        self.assertTrue(set(dates) <= set(self.stories))
+
+    def test_the_validation_dates_cover_exactly_the_nine_stories(self):
+        dates = composition_sources.load_owner_dates(_VALIDATION_DATES)
+        self.assertEqual(set(self.EXPECTED_ORDER), set(dates))
+
+    def test_the_validation_dates_copy_the_control_entries_unchanged(self):
+        def stories(path):
+            return json.loads(path.read_text(encoding="utf-8"))["stories"]
+
+        validation = stories(_VALIDATION_DATES)
+        for story_id, entry in stories(_CONTROL_DATES).items():
+            self.assertEqual(entry, validation[story_id])
+
+    def test_sunburn_is_dated_before_the_mars_flip(self):
+        dates = composition_sources.load_owner_dates(_VALIDATION_DATES)
+        sunburn = dates["mass_quantities/a_case_of_sunburn__fontenay"]
+        mars = next(
+            fact
+            for fact in fact_table.default_table().facts
+            if fact.fact_id == "mars_thick_atmosphere"
+        )
+        self.assertLess(
+            heinlein_temporal.month_range(sunburn.latest)[1],
+            heinlein_temporal.month_range(mars.change_at)[0],
+        )
+
+    def test_a_lower_bound_is_set_only_where_a_source_dates_the_writing(self):
+        dates = composition_sources.load_owner_dates(_VALIDATION_DATES)
+        for story_id, entry in dates.items():
+            with self.subTest(story_id):
+                if entry.earliest is None:
+                    self.assertTrue(
+                        any("No lower bound" in caveat for caveat in entry.caveats)
+                    )
+                else:
+                    self.assertIn("written", entry.basis)
+
+    def test_a_fake_smoke_run_dates_the_controls_and_writes_the_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / "smoke"
+            summary = run_worldcon_spike.run_spike(
+                run_worldcon_spike.RunnerOptions(
+                    manifest_path=_VALIDATION_MANIFEST,
+                    output_root=root,
+                    include_heinlein=True,
+                    include_heinlein_temporal=True,
+                    analysis_date="2026-12-10",
+                    composition_dates_file=_CONTROL_DATES,
+                )
+            )
+            self.assertEqual("complete", summary["status"])
+            self.assertTrue(
+                (root / run_worldcon_spike.MANIFEST_SNAPSHOT_FILENAME).is_file()
+            )
+            self.assertEqual(
+                [], summary["plan"]["composition_dates"]["stories_without_dates"]
+            )
+            latest = {}
+            for story in summary["stories"]:
+                data = sidecar.load_json(pathlib.Path(story["sidecar_path"]))
+                record = data["analyses"]["heinlein_temporal"][0]
+                latest[story["story_id"]] = record["composition"]["latest"]
+            self.assertEqual(
+                {
+                    "mass_quantities/the_perfect_tribute__andrews": "1906-07",
+                    "mass_quantities/he_walked_around_the_horses__piper": "1948-04",
+                },
+                latest,
+            )
 
 
 class WorldconRequestRecordTest(unittest.TestCase):

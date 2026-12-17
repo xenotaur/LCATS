@@ -1,3 +1,0 @@
-{"corpus": "Hemingway", "event": "run_start", "story_count": 14, "timestamp": "2026-12-15T19:47:15.527492Z"}
-{"corpus": "Hemingway", "event": "story_skipped", "filename": "to_day_is_friday", "timestamp": "2026-12-15T19:47:15.531715Z"}
-{"corpus": "Hemingway", "event": "run_end", "story_count": 14, "timestamp": "2026-12-15T19:47:15.532041Z"}

@@ -185,7 +185,8 @@ not committed, to respect the no-implementation boundary.
 
 ## What was not measured
 
-- **Whether a fresh `gather` reproduces the stored text.** That is the real
+- **Whether a fresh `gather` reproduces the stored text.** (Measured later, by
+  `WI-PROMOTE-0135`: it does not. See `gather-reproducibility.md`.) That is the real
   determinant of how often the check fires at release. There is no populated `data/`
   in this worktree, and running `gather` is a networked, cached, long step outside
   this investigation. The measure should be the first job of the follow-up.

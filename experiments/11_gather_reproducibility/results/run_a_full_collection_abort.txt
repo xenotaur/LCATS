@@ -1,0 +1,3 @@
+lcats gather mass_quantities --offline, first run A replay, console tail:
+  0%|          | 21/5492 [00:00<00:38, 142.49it/s]
+Gathering failed: network_denied: offline cache miss

@@ -248,6 +248,10 @@ class PremiseAnchor:
 
     offset: int
     quote: str
+    # How the model's quote was matched when it was not an exact copy (WI-SF-0137).
+    # Appended last and omitted from the serialized form when empty, so an
+    # exactly matched anchor is byte-identical to one written before it.
+    match_notes: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if (
@@ -257,9 +261,17 @@ class PremiseAnchor:
         ):
             raise ValueError("anchor offset must be a non-negative integer")
         _require_non_empty_string(self.quote, "quote")
+        if not isinstance(self.match_notes, tuple):
+            raise ValueError("match_notes must be a tuple of strings")
+        for note in self.match_notes:
+            _require_non_empty_string(note, "match note")
+        _require_unique_strings(self.match_notes, "match note")
 
     def to_dict(self) -> dict[str, Any]:
-        return {"offset": self.offset, "quote": self.quote}
+        data: dict[str, Any] = {"offset": self.offset, "quote": self.quote}
+        if self.match_notes:
+            data["match_notes"] = list(self.match_notes)
+        return data
 
 
 @dataclasses.dataclass(frozen=True)
@@ -754,6 +766,86 @@ def validate_composition_window(
             )
 
 
+# --- premise quarantine (WI-SF-0137) ------------------------------------
+
+ADJUSTABLE_CRITERIA = frozenset({"essential", "causal"})
+
+
+def _json_copy(value: Any) -> Any:
+    """Copy a JSON-shaped value so a stored record cannot be changed later."""
+
+    if isinstance(value, Mapping):
+        return {str(key): _json_copy(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_copy(item) for item in value]
+    return value
+
+
+@dataclasses.dataclass(frozen=True)
+class QuarantinedPremise:
+    """A premise set aside by itself, kept exactly as the model returned it."""
+
+    reason: str
+    premise: Any
+
+    def __post_init__(self) -> None:
+        _require_non_empty_string(self.reason, "quarantine reason")
+        object.__setattr__(self, "premise", _json_copy(self.premise))
+
+    @property
+    def premise_id(self) -> str | None:
+        """The returned premise_id when it is a usable string, else None."""
+
+        if isinstance(self.premise, Mapping):
+            value = self.premise.get("premise_id")
+            if isinstance(value, str) and value:
+                return value
+        return None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"reason": self.reason, "premise": _json_copy(self.premise)}
+
+
+@dataclasses.dataclass(frozen=True)
+class CriterionAdjustment:
+    """A change Python made to a criterion because premises were quarantined.
+
+    Python removes references to quarantined premises and, when a ``present``
+    criterion is left with no premise, lowers it to ``ambiguous``. It never
+    raises a status.
+    """
+
+    criterion: str
+    removed_premise_ids: tuple[str, ...]
+    status_before: str
+    status_after: str
+    reason: str
+
+    def __post_init__(self) -> None:
+        _require_choice(self.criterion, ADJUSTABLE_CRITERIA, "adjusted criterion")
+        if not isinstance(self.removed_premise_ids, tuple) or not (
+            self.removed_premise_ids
+        ):
+            raise ValueError("an adjustment must name the removed premise_ids")
+        _require_unique_strings(self.removed_premise_ids, "removed premise_id")
+        _require_choice(self.status_before, models.DECISION_STATES, "status_before")
+        _require_choice(self.status_after, models.DECISION_STATES, "status_after")
+        if self.status_after != self.status_before and not (
+            self.status_before == "present" and self.status_after == "ambiguous"
+        ):
+            raise ValueError("an adjustment may only lower present to ambiguous")
+        _require_non_empty_string(self.reason, "adjustment reason")
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "criterion": self.criterion,
+            "removed_premise_ids": list(self.removed_premise_ids),
+            "status_before": self.status_before,
+            "status_after": self.status_after,
+            "reason": self.reason,
+        }
+
+
 # --- the analysis record ------------------------------------------------
 
 
@@ -780,6 +872,10 @@ class HeinleinTemporalAnalysis:
     # Appended last and omitted from the serialized form when empty, so a record
     # the fact table never touched is byte-identical to one written before it.
     fact_audit: tuple[FactAudit, ...] = ()
+    # WI-SF-0137: premises set aside one by one and the criterion changes that
+    # followed. Appended last and omitted when empty, like ``fact_audit``.
+    premise_quarantine: tuple[QuarantinedPremise, ...] = ()
+    criterion_adjustments: tuple[CriterionAdjustment, ...] = ()
 
     def __post_init__(self) -> None:
         _require_non_empty_string(self.analysis_id, "analysis_id")
@@ -812,6 +908,7 @@ class HeinleinTemporalAnalysis:
             unknown = set(criterion.premise_ids) - set(premise_ids)
             if unknown:
                 raise ValueError(f"{name} cites unknown premises: {sorted(unknown)!r}")
+        self._validate_quarantine()
         existing = dict(self.existing_statuses)
         for criterion_id, value in existing.items():
             _require_choice(
@@ -821,6 +918,58 @@ class HeinleinTemporalAnalysis:
             )
             _require_choice(value, models.DECISION_STATES, "existing status")
         object.__setattr__(self, "existing_statuses", MappingProxyType(existing))
+
+    def _validate_quarantine(self) -> None:
+        if not isinstance(self.premise_quarantine, tuple) or not all(
+            isinstance(item, QuarantinedPremise) for item in self.premise_quarantine
+        ):
+            raise ValueError("premise_quarantine must be a tuple of QuarantinedPremise")
+        if not isinstance(self.criterion_adjustments, tuple) or not all(
+            isinstance(item, CriterionAdjustment) for item in self.criterion_adjustments
+        ):
+            raise ValueError(
+                "criterion_adjustments must be a tuple of CriterionAdjustment"
+            )
+        quarantined = {
+            item.premise_id
+            for item in self.premise_quarantine
+            if item.premise_id is not None
+        }
+        kept_ids = {premise.premise_id for premise in self.premises}
+        criteria = {"essential": self.essential, "causal": self.causal}
+        _require_unique_strings(
+            tuple(item.criterion for item in self.criterion_adjustments),
+            "adjusted criterion",
+        )
+        for adjustment in self.criterion_adjustments:
+            removed = set(adjustment.removed_premise_ids)
+            if not removed <= quarantined:
+                raise ValueError(
+                    f"{adjustment.criterion} adjustment removes premises that "
+                    "were not quarantined"
+                )
+            criterion = criteria[adjustment.criterion]
+            if removed & set(criterion.premise_ids):
+                raise ValueError(
+                    f"{adjustment.criterion} still cites a removed premise"
+                )
+            if removed & kept_ids:
+                raise ValueError(
+                    f"{adjustment.criterion} adjustment removes a kept premise"
+                )
+            if criterion.status != adjustment.status_after:
+                raise ValueError(
+                    f"{adjustment.criterion} status does not match its adjustment"
+                )
+            lowered = adjustment.status_before != adjustment.status_after
+            if lowered and criterion.premise_ids:
+                raise ValueError(
+                    f"{adjustment.criterion} was lowered although premises remain"
+                )
+
+    @property
+    def quarantined_premise_count(self) -> int:
+        return len(self.premise_quarantine)
 
     @property
     def counted_premises(self) -> tuple[Premise, ...]:
@@ -928,6 +1077,14 @@ class HeinleinTemporalAnalysis:
         }
         if self.fact_audit:
             data["fact_audit"] = [audit.to_dict() for audit in self.fact_audit]
+        if self.premise_quarantine:
+            data["premise_quarantine"] = [
+                item.to_dict() for item in self.premise_quarantine
+            ]
+        if self.criterion_adjustments:
+            data["criterion_adjustments"] = [
+                item.to_dict() for item in self.criterion_adjustments
+            ]
         return data
 
 
@@ -986,7 +1143,7 @@ def _premise_from_dict(data: Any) -> Premise:
         premise_id=data.get("premise_id"),
         kind=data.get("kind", "ordinary"),
         claim=data.get("claim"),
-        anchor=PremiseAnchor(offset=anchor.get("offset"), quote=anchor.get("quote")),
+        anchor=_anchor_from_dict(anchor),
         materiality=data.get("materiality"),
         novel_at_composition=data.get("novel_at_composition"),
         dated_prediction=(
@@ -1068,6 +1225,8 @@ def analysis_from_dict(data: Mapping[str, Any]) -> HeinleinTemporalAnalysis:
             "existing_statuses",
             "assessment",
             "fact_audit",
+            "premise_quarantine",
+            "criterion_adjustments",
         },
         "analysis",
     )
@@ -1122,6 +1281,56 @@ def analysis_from_dict(data: Mapping[str, Any]) -> HeinleinTemporalAnalysis:
             _fact_audit_from_dict(item)
             for item in _sequence(data.get("fact_audit", []), "fact_audit")
         ),
+        premise_quarantine=tuple(
+            _quarantined_from_dict(item)
+            for item in _sequence(
+                data.get("premise_quarantine", []), "premise_quarantine"
+            )
+        ),
+        criterion_adjustments=tuple(
+            _adjustment_from_dict(item)
+            for item in _sequence(
+                data.get("criterion_adjustments", []), "criterion_adjustments"
+            )
+        ),
+    )
+
+
+def _anchor_from_dict(anchor: Mapping[str, Any]) -> PremiseAnchor:
+    _unexpected(anchor, {"offset", "quote", "match_notes"}, "anchor")
+    return PremiseAnchor(
+        offset=anchor.get("offset"),
+        quote=anchor.get("quote"),
+        match_notes=tuple(_sequence(anchor.get("match_notes", []), "match_notes")),
+    )
+
+
+def _quarantined_from_dict(data: Any) -> QuarantinedPremise:
+    data = _mapping(data, "quarantined premise")
+    _unexpected(data, {"reason", "premise"}, "quarantined premise")
+    _require_keys(data, {"reason", "premise"}, "quarantined premise")
+    return QuarantinedPremise(reason=data.get("reason"), premise=data.get("premise"))
+
+
+def _adjustment_from_dict(data: Any) -> CriterionAdjustment:
+    data = _mapping(data, "criterion adjustment")
+    keys = {
+        "criterion",
+        "removed_premise_ids",
+        "status_before",
+        "status_after",
+        "reason",
+    }
+    _unexpected(data, keys, "criterion adjustment")
+    _require_keys(data, keys, "criterion adjustment")
+    return CriterionAdjustment(
+        criterion=data.get("criterion"),
+        removed_premise_ids=tuple(
+            _sequence(data.get("removed_premise_ids"), "removed_premise_ids")
+        ),
+        status_before=data.get("status_before"),
+        status_after=data.get("status_after"),
+        reason=data.get("reason"),
     )
 
 
@@ -1243,41 +1452,224 @@ def _tool_period(data: Any) -> StandingPeriod:
     )
 
 
+# Match notes, recorded on a premise anchor whenever the quote or paragraph ID
+# was not an exact copy. These are the only variations accepted (owner decision,
+# 2026-12-15): spacing, one pair of wrapping quotation marks, and digit padding.
+NOTE_SPACING = "matched ignoring differences in spaces and line breaks"
+NOTE_WRAPPING_QUOTES = "removed one pair of quotation marks around the quote"
+NOTE_PADDED_PARAGRAPH = "read paragraph_id {given!r} as {padded!r}"
+
+REASON_UNKNOWN_PARAGRAPH = "paragraph_id is not a paragraph of the story"
+REASON_ELLIPSIS = "quote is shortened with an ellipsis and is not in the paragraph"
+REASON_NOT_IN_PARAGRAPH = "quote is not in the cited paragraph"
+REASON_DUPLICATE_ID = "premise_id repeats an earlier premise"
+
+_WRAPPING_QUOTES = (('"', '"'), ("'", "'"), ("\u201c", "\u201d"), ("\u2018", "\u2019"))
+_SHORT_PARAGRAPH_ID = re.compile(r"p(\d{1,4})", re.ASCII)
+_ELLIPSES = ("...", ". . .", "\u2026")
+# Only spaces, tabs and line breaks count as spacing; no other whitespace.
+_SPACING = " \t\r\n"
+_SPACING_RUN = re.compile(r"[ \t\r\n]+")
+
+
+class PremiseRejected(ValueError):
+    """One premise cannot be used; the rest of the response still can."""
+
+
+def _resolve_paragraph(
+    paragraph_id: Any, paragraphs: Mapping[str, Any]
+) -> tuple[Any, str | None]:
+    """Find the cited paragraph, reading ``p3`` as ``p00003`` only if it exists."""
+
+    if not isinstance(paragraph_id, str):
+        raise PremiseRejected(REASON_UNKNOWN_PARAGRAPH)
+    paragraph = paragraphs.get(paragraph_id)
+    if paragraph is not None:
+        return paragraph, None
+    match = _SHORT_PARAGRAPH_ID.fullmatch(paragraph_id)
+    if match is not None:
+        padded = f"p{int(match.group(1)):05d}"
+        if padded != paragraph_id and padded in paragraphs:
+            note = NOTE_PADDED_PARAGRAPH.format(given=paragraph_id, padded=padded)
+            return paragraphs[padded], note
+    raise PremiseRejected(REASON_UNKNOWN_PARAGRAPH)
+
+
+def _find_spacing_only(text: str, quote: str) -> tuple[int, int] | None:
+    """Find ``quote`` treating any run of spaces and line breaks as equal.
+
+    Nothing else is relaxed: case, quotation marks and dashes must match.
+    """
+
+    words = [word for word in _SPACING_RUN.split(quote) if word]
+    if not words:
+        return None
+    pattern = _SPACING_RUN.pattern.join(re.escape(word) for word in words)
+    match = re.search(pattern, text)
+    return None if match is None else (match.start(), match.end())
+
+
+def _strip_wrapping_quotes(quote: str) -> str | None:
+    stripped = quote.strip(_SPACING)
+    for opening, closing in _WRAPPING_QUOTES:
+        if (
+            len(stripped) > len(opening) + len(closing)
+            and stripped.startswith(opening)
+            and stripped.endswith(closing)
+        ):
+            inner = stripped[len(opening) : -len(closing)]
+            return inner if inner.strip() else None
+    return None
+
+
+def locate_premise_quote(text: str, quote: str) -> tuple[int, int, tuple[str, ...]]:
+    """Locate a premise quote inside one paragraph's text (WI-SF-0137).
+
+    Tries, in order: an exact match; a spacing-only match; and both again after
+    removing one pair of quotation marks wrapped around the quote. Returns the
+    span in ``text`` and the match notes. A quote shortened with an ellipsis or
+    found only in another paragraph is not accepted.
+    """
+
+    position = text.find(quote)
+    if position >= 0:
+        return position, position + len(quote), ()
+    span = _find_spacing_only(text, quote)
+    if span is not None:
+        return span[0], span[1], (NOTE_SPACING,)
+    inner = _strip_wrapping_quotes(quote)
+    if inner is not None:
+        position = text.find(inner)
+        if position >= 0:
+            # Spacing outside the quotation marks was dropped too; say so.
+            notes = (NOTE_WRAPPING_QUOTES,)
+            if quote != quote.strip(_SPACING):
+                notes += (NOTE_SPACING,)
+            return position, position + len(inner), notes
+        span = _find_spacing_only(text, inner)
+        if span is not None:
+            return span[0], span[1], (NOTE_WRAPPING_QUOTES, NOTE_SPACING)
+    if any(mark in quote for mark in _ELLIPSES):
+        raise PremiseRejected(REASON_ELLIPSIS)
+    raise PremiseRejected(REASON_NOT_IN_PARAGRAPH)
+
+
 def _tool_premise(data: Any, paragraphs: Mapping[str, Any]) -> Premise:
-    data = _mapping(data, "premise")
-    _unexpected(data, _TOOL_PREMISE_KEYS, "premise")
-    _require_keys(data, _TOOL_PREMISE_KEYS, "premise")
-    paragraph = paragraphs.get(data.get("paragraph_id"))
-    if paragraph is None:
-        raise ValueError(
-            f"premise paragraph_id {data.get('paragraph_id')!r} is unknown"
+    """Build one premise; any problem with it raises ``PremiseRejected``."""
+
+    try:
+        data = _mapping(data, "premise")
+        _unexpected(data, _TOOL_PREMISE_KEYS, "premise")
+        _require_keys(data, _TOOL_PREMISE_KEYS, "premise")
+        paragraph, paragraph_note = _resolve_paragraph(
+            data.get("paragraph_id"), paragraphs
         )
-    quote = data.get("quote")
-    _require_non_empty_string(quote, "premise quote")
-    position = paragraph.text.find(quote)
-    if position < 0:
-        raise ValueError(
-            f"premise quote is not in paragraph {data.get('paragraph_id')!r}"
+        quote = data.get("quote")
+        _require_non_empty_string(quote, "premise quote")
+        start, end, quote_notes = locate_premise_quote(paragraph.text, quote)
+        notes = ((paragraph_note,) if paragraph_note else ()) + quote_notes
+        prediction = data.get("dated_prediction")
+        if prediction is not None:
+            prediction = _mapping(prediction, "dated_prediction")
+            _unexpected(prediction, {"date", "claim"}, "dated_prediction")
+            _require_keys(prediction, {"date", "claim"}, "dated_prediction")
+            prediction = DatedPrediction(
+                date=prediction.get("date"), claim=prediction.get("claim")
+            )
+        return Premise(
+            premise_id=data.get("premise_id"),
+            kind=data.get("kind"),
+            claim=data.get("claim"),
+            # The stored quote is the paragraph's own text, so offset and quote
+            # always agree with the story; the notes say how it was matched.
+            anchor=PremiseAnchor(
+                offset=paragraph.start_char + start,
+                quote=paragraph.text[start:end],
+                match_notes=notes,
+            ),
+            materiality=data.get("materiality"),
+            novel_at_composition=data.get("novel_at_composition"),
+            dated_prediction=prediction,
+            timeline=tuple(
+                _tool_period(item)
+                for item in _sequence(data.get("timeline"), "timeline")
+            ),
         )
-    prediction = data.get("dated_prediction")
-    if prediction is not None:
-        prediction = _mapping(prediction, "dated_prediction")
-        _unexpected(prediction, {"date", "claim"}, "dated_prediction")
-        _require_keys(prediction, {"date", "claim"}, "dated_prediction")
-        prediction = DatedPrediction(
-            date=prediction.get("date"), claim=prediction.get("claim")
+    except PremiseRejected:
+        raise
+    except TypeError as error:
+        # A value of the wrong JSON type, such as a list where a string is
+        # required, is still a problem with this premise alone.
+        raise PremiseRejected(
+            f"premise has a value of the wrong type ({error})"
+        ) from error
+    except ValueError as error:
+        raise PremiseRejected(str(error)) from error
+
+
+def _tool_premises(
+    items: list[Any], paragraphs: Mapping[str, Any]
+) -> tuple[tuple[Premise, ...], tuple[QuarantinedPremise, ...]]:
+    """Keep the usable premises and set each unusable one aside by itself."""
+
+    kept: list[Premise] = []
+    quarantined: list[QuarantinedPremise] = []
+    seen: set[str] = set()
+    for item in items:
+        try:
+            premise = _tool_premise(item, paragraphs)
+        except PremiseRejected as error:
+            quarantined.append(QuarantinedPremise(reason=str(error), premise=item))
+            continue
+        if premise.premise_id in seen:
+            quarantined.append(
+                QuarantinedPremise(reason=REASON_DUPLICATE_ID, premise=item)
+            )
+            continue
+        seen.add(premise.premise_id)
+        kept.append(premise)
+    return tuple(kept), tuple(quarantined)
+
+
+def _adjust_criterion(
+    criterion: CriterionAssessment,
+    name: str,
+    kept_ids: set[str],
+    quarantined_ids: set[str],
+) -> tuple[CriterionAssessment, CriterionAdjustment | None]:
+    """Drop references to quarantined premises; never raise a status.
+
+    A reference to an ID that was never returned at all is left in place, so
+    the record still rejects an invented premise_id as before.
+    """
+
+    removed = tuple(
+        premise_id
+        for premise_id in criterion.premise_ids
+        if premise_id in quarantined_ids and premise_id not in kept_ids
+    )
+    if not removed:
+        return criterion, None
+    remaining = tuple(
+        premise_id for premise_id in criterion.premise_ids if premise_id not in removed
+    )
+    status = criterion.status
+    reason = "removed references to quarantined premises"
+    if status == "present" and not remaining:
+        status = "ambiguous"
+        reason = (
+            "every premise this present criterion cited was quarantined, "
+            "so it is recorded as ambiguous"
         )
-    return Premise(
-        premise_id=data.get("premise_id"),
-        kind=data.get("kind"),
-        claim=data.get("claim"),
-        anchor=PremiseAnchor(offset=paragraph.start_char + position, quote=quote),
-        materiality=data.get("materiality"),
-        novel_at_composition=data.get("novel_at_composition"),
-        dated_prediction=prediction,
-        timeline=tuple(
-            _tool_period(item) for item in _sequence(data.get("timeline"), "timeline")
-        ),
+    adjusted = CriterionAssessment(
+        status=status, premise_ids=remaining, rationale=criterion.rationale
+    )
+    return adjusted, CriterionAdjustment(
+        criterion=name,
+        removed_premise_ids=removed,
+        status_before=criterion.status,
+        status_after=status,
+        reason=reason,
     )
 
 
@@ -1311,13 +1703,36 @@ def build_analysis(
     ``paragraphs`` are the prepared story paragraphs (``paragraph_id``,
     ``start_char``, ``text``). A premise anchor is the paragraph start plus the
     position of the quoted text inside it, so a quote that is not in the cited
-    paragraph is rejected instead of being given a made-up offset.
+    paragraph is never given a made-up offset.
+
+    Since WI-SF-0137 a premise that cannot be used (its quote is not in the
+    cited paragraph, its paragraph is unknown, or its keys or values are wrong)
+    is quarantined by itself and the other premises are kept. References to it
+    are removed from ``essential`` and ``causal``, and a ``present`` criterion
+    left with no premise becomes ``ambiguous``; both are recorded. A response
+    that is malformed as a whole still raises ``ValueError``.
     """
 
     result = _mapping(tool_result, "tool_result")
     _unexpected(result, _TOOL_RESULT_KEYS, "tool_result")
     _require_keys(result, _TOOL_RESULT_KEYS, "tool_result")
     by_id = {paragraph.paragraph_id: paragraph for paragraph in paragraphs}
+    premises, quarantined = _tool_premises(
+        _sequence(result.get("premises"), "premises"), by_id
+    )
+    kept_ids = {premise.premise_id for premise in premises}
+    quarantined_ids = {
+        item.premise_id for item in quarantined if item.premise_id is not None
+    }
+    adjustments = []
+    criteria = {}
+    for name in ("essential", "causal"):
+        criterion, adjustment = _adjust_criterion(
+            _tool_criterion(result.get(name), name), name, kept_ids, quarantined_ids
+        )
+        criteria[name] = criterion
+        if adjustment is not None:
+            adjustments.append(adjustment)
     return HeinleinTemporalAnalysis(
         analysis_id=analysis_id,
         story_hash=story_hash,
@@ -1326,12 +1741,11 @@ def build_analysis(
         analysis_date=analysis_date,
         model_knowledge_cutoff=model_knowledge_cutoff,
         composition=composition,
-        premises=tuple(
-            _tool_premise(item, by_id)
-            for item in _sequence(result.get("premises"), "premises")
-        ),
-        essential=_tool_criterion(result.get("essential"), "essential"),
-        causal=_tool_criterion(result.get("causal"), "causal"),
+        premises=premises,
+        essential=criteria["essential"],
+        causal=criteria["causal"],
         human=human,
         existing_statuses=existing_statuses,
+        premise_quarantine=quarantined,
+        criterion_adjustments=tuple(adjustments),
     )
