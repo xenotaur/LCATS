@@ -1,0 +1,61 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 14216,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1571,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "text": "",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.2,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "No new inventions or alternate reality introduced.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.2,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Story lacks essential new conditions.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Plot centers on human crime and detective pursuit.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-759498e0076ad1f5"
+        ]
+      },
+      {
+        "confidence": 0.2,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "No new conditions cause the human problem.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.3,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Miracles claim violates established facts, lacking plausibility.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5843,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2396,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "text": "{\"heinlein_criteria\":[{\"criterion_id\":\"different\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-bea40b4f7b3f1470\"],\"counterevidence_ids\":[],\"rationale\":\"Robie is a new mobile sales robot, unlike existing vending machines.\",\"confidence\":0.9},{\"criterion_id\":\"essential\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-bea40b4f7b3f1470\",\"sfev-2d6cc7cd05714702\"],\"counterevidence_ids\":[],\"rationale\":\"The plot centers on Robie's interactions and the catastrophe he triggers.\",\"confidence\":0.85},{\"criterion_id\":\"human\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-cbb5d5af3faed8d4\",\"sfev-8c92d797488bdf5c\"],\"counterevidence_ids\":[],\"rationale\":\"Explosion causes structural damage affecting humans; crying shows distress.\",\"confidence\":0.8},{\"criterion_id\":\"causal\",\"status\":\"not_assessable\",\"supporting_evidence_ids\":[],\"counterevidence_ids\":[],\"rationale\":\"Evidence insufficient to link new condition directly to human problem.\",\"confidence\":0.4},{\"criterion_id\":\"plausible\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-bea40b4f7b3f1470\",\"sfev-c909cb94220e57e2\",\"sfev-cbb5d5af3faed8d4\"],\"counterevidence_ids\":[],\"rationale\":\"Technology descriptions align with known physics; explosion explained by silver-green bud.\",\"confidence\":0.88}]}",
+  "title": "A Bad Day for Sales",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "Robie is a new mobile sales robot, unlike existing vending machines.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-bea40b4f7b3f1470"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "The plot centers on Robie's interactions and the catastrophe he triggers.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-bea40b4f7b3f1470",
+          "sfev-2d6cc7cd05714702"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Explosion causes structural damage affecting humans; crying shows distress.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-cbb5d5af3faed8d4",
+          "sfev-8c92d797488bdf5c"
+        ]
+      },
+      {
+        "confidence": 0.4,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "Evidence insufficient to link new condition directly to human problem.",
+        "status": "not_assessable",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.88,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Technology descriptions align with known physics; explosion explained by silver-green bud.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-bea40b4f7b3f1470",
+          "sfev-c909cb94220e57e2",
+          "sfev-cbb5d5af3faed8d4"
+        ]
+      }
+    ]
+  }
+}

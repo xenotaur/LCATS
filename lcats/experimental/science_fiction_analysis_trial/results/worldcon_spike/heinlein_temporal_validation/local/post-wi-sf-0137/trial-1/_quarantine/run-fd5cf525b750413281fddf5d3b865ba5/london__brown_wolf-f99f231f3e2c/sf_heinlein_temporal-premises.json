@@ -1,0 +1,95 @@
+{
+  "analysis_id": "london__brown_wolf-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-2"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    },
+    {
+      "criterion": "causal",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-2"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 3,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "Wolf did not bark until Skiff Miller named him 'Brown'.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-2",
+        "quote": "'Brown!' His voice rang out sharply, and at the sound the dog\u2019s ears flattened down as to a caress. He barked once, and waited.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story text",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Wolf had a homing instinct that drove him northward after being released.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-4",
+        "quote": "He always arrived back lean and hungry and savage, and always departed fresh and vigorous, cleaving his way northward in response to some prompting of his being.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story text",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Skiff Miller claimed ownership of Wolf, leading to a dispute with Walt and Madge.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-6",
+        "quote": "The Klondiker's face took on a contemptuous expression as he said finally, 'I reckon there's nothing in sight to prevent me takin' the dog right here and now.'",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story text",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/london__brown_wolf-f99f231f3e2c/sf_heinlein_temporal.json",
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "title": "London - Brown Wolf"
+}

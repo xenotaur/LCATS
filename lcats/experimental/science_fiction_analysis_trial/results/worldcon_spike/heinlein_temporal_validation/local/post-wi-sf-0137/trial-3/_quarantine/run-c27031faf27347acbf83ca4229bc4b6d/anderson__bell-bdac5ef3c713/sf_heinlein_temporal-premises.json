@@ -1,0 +1,44 @@
+{
+  "analysis_id": "anderson__bell-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-5"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 5,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "Children confirmed went out to find the bell on the day of confirmation.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00005",
+        "premise_id": "premise-5",
+        "quote": "It was the day of confirmation... The children that had been confirmed went out of the town; and from the wood was borne towards them the sounds of the unknown bell with wonderful distinctness.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is shortened with an ellipsis and is not in the paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/anderson__bell-bdac5ef3c713/sf_heinlein_temporal.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "title": "Anderson - The Bell"
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stages": {
+    "sf_evidence": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_evidence.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_evidence.json"
+    },
+    "sf_heinlein": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_heinlein.json",
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_heinlein_temporal.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_heinlein.json"
+    },
+    "sf_heinlein_temporal": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_heinlein_temporal.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_heinlein_temporal.json"
+    },
+    "sf_knight": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_knight.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_knight.json"
+    },
+    "sf_suvin_novum": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_suvin_novum.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713/sf_suvin_novum.json"
+    }
+  },
+  "story_id": "anderson/bell"
+}

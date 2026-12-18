@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5409,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1581,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_knight",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "text": "",
+  "title": "A Bad Day for Sales",
+  "tool_result": {
+    "knight_criteria": [
+      {
+        "criterion_id": "criterion_1",
+        "rationale": "The story describes a newly developed silver\u2011green paint that foils radar, indicating a scientific discovery and material invention.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-2a12aebe072c9adc"
+        ]
+      },
+      {
+        "criterion_id": "criterion_2",
+        "rationale": "The same paint is an engineered system affecting the setting by providing radar evasion.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-2a12aebe072c9adc"
+        ]
+      },
+      {
+        "criterion_id": "criterion_3",
+        "rationale": "No evidence of time travel or remote future/past displacement.",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_4",
+        "rationale": "No clear extrapolation from a premise is documented.",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_5",
+        "rationale": "No depiction of scientific method processes.",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_6",
+        "rationale": "No other planets or dimensions are mentioned.",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_7",
+        "rationale": "The blast destroys skyscrapers, constituting a large-scale catastrophe.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-54106bfad99cc087"
+        ]
+      }
+    ]
+  }
+}

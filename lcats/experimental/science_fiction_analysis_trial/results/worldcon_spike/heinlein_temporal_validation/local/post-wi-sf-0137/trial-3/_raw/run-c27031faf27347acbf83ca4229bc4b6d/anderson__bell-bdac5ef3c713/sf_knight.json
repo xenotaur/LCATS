@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 4463,
+  "model": "gpt-oss:20b",
+  "output_tokens": 945,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_knight",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "knight_criteria": [
+      {
+        "criterion_id": "criterion_1",
+        "evidence_ids": [
+          "sfev-1d85c8a7dbade031"
+        ],
+        "rationale": "The story includes a scientific explanation attributing the bell sound to an owl in a hollow tree, representing a natural process speculation.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_2",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_3",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_4",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_5",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_6",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_7",
+        "status": "absent"
+      }
+    ]
+  }
+}

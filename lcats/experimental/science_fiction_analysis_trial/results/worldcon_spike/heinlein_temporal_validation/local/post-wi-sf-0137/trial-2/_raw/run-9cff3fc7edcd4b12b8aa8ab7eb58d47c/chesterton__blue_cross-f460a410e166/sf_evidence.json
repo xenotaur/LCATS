@@ -1,0 +1,59 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13800,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1832,
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_evidence",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "text": "",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.8,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00003"
+        ],
+        "paraphrase": "Flambeau\u2019s crimes ended, bringing peace to the world.",
+        "quote": "It is many years now since this colossus of crime suddenly ceased keeping the world in a turmoil; and when he ceased, as they said after the death of Roland, there was a great quiet upon the earth.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.7,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00003"
+        ],
+        "paraphrase": "Flambeau hid messages using a microscope slide technique.",
+        "quote": "by the extraordinary trick of photographing his messages infinitesimally small upon the slides of a microscope.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00009"
+        ],
+        "paraphrase": "Valentin pursued odd clues by visiting unlikely locations.",
+        "quote": "Instead of going to the right places\u2014banks,\u201c police stations, rendezvous\u201d he systematically went to the wrong places; knocked at every empty house, turned down every cul de sac, went up every lane blocked with rubbish, went round every crescent that led him uselessly out of the way.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.7,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00012"
+        ],
+        "paraphrase": "Waiter calmly reacted after being informed about the sugar-salt swap.",
+        "quote": "The waiter straightened himself with mild but unmistakable animation.",
+        "raw_id": "e4"
+      }
+    ]
+  }
+}

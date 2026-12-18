@@ -1,0 +1,11 @@
+{
+  "failure_kind": "ValueError",
+  "failure_message": "premise quote is not in paragraph 'p00017'",
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/trial-1/_raw/run-2509c8e58e984bada2b2af900ab72ebe/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_heinlein_temporal.json",
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": null
+}

@@ -1,0 +1,67 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12559,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1210,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_knight",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "text": "",
+  "title": "A Case of Sunburn",
+  "tool_result": {
+    "criterion_1": {
+      "evidence_ids": [
+        "sfev-5dbcf3086f86b334"
+      ],
+      "rationale": "The Egg\u2019s magnetic\u2011field amplification is a speculative scientific device explained in the story.",
+      "status": "present"
+    },
+    "criterion_2": {
+      "evidence_ids": [
+        "sfev-5dbcf3086f86b334",
+        "sfev-947b51a9823e8f7f"
+      ],
+      "rationale": "The Egg and its relocation to an Earthward orbit materially affect the plot as engineered systems.",
+      "status": "present"
+    },
+    "criterion_3": {
+      "evidence_ids": [],
+      "rationale": "No temporal displacement or remote\u2011past setting is explicitly depicted.",
+      "status": "absent"
+    },
+    "criterion_4": {
+      "evidence_ids": [
+        "sfev-d4c03ca34c6b9218"
+      ],
+      "rationale": "The narrative extrapolates that the blue mist dissipates at Earth\u2013sun conjunction, causing annual sunburn.",
+      "status": "present"
+    },
+    "criterion_5": {
+      "evidence_ids": [
+        "sfev-99db8ba1601bdd36",
+        "sfev-d4c03ca34c6b9218"
+      ],
+      "rationale": "Jonner\u2019s investigation of a spy and the explanation of sunburn involve observation and hypothesis, but it is unclear if they constitute systematic scientific method.",
+      "status": "ambiguous"
+    },
+    "criterion_6": {
+      "evidence_ids": [
+        "sfev-947b51a9823e8f7f"
+      ],
+      "rationale": "The story features travel between Mars, Earth, Phobos\u2014other planetary locations.",
+      "status": "present"
+    },
+    "criterion_7": {
+      "evidence_ids": [
+        "sfev-b6c2fd57cce517af"
+      ],
+      "rationale": "Removal of the blue mist causes severe burns and incapacitation, a large\u2011scale disaster.",
+      "status": "present"
+    },
+    "rubric_id": "knight-seven-v1"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12121,
+  "model": "gpt-oss:20b",
+  "output_tokens": 733,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_suvin_novum",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "dominant_novum_id": "",
+    "novum_candidates": [
+      {
+        "candidate_id": "wolf_speed",
+        "cognitive_validation": "absent",
+        "evidence_ids": {
+          "cognitive_validation": [],
+          "narrative_hegemony": [
+            "sfev-e96c2e34c497abe4"
+          ],
+          "novelty": [
+            "sfev-e96c2e34c497abe4"
+          ]
+        },
+        "narrative_hegemony": "present",
+        "novelty": "present"
+      }
+    ]
+  }
+}

@@ -1,0 +1,683 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "lovecraft__the_call_of_cthulhu-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "The story introduces a new entity, R'lyeh and Cthulhu, not present in the real world.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1cd02d030d47e6a6",
+                "evidence_set_id": "sfes-a7b4ec0b26b57be7"
+              }
+            ]
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Angell’s reaction to Wilcox and the Cthulhu myth drive the plot, making it essential.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-4401e9dabaf423d6",
+                "evidence_set_id": "sfes-a7b4ec0b26b57be7"
+              }
+            ]
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "The narrative centers on human characters using scientific inquiry to investigate dreams and cults.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-871342f3bf663e39",
+                "evidence_set_id": "sfes-a7b4ec0b26b57be7"
+              }
+            ]
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "Cthulhu’s release causes madness, dreams, and events that affect the human protagonists.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-c1bf49136a8b75d3",
+                "evidence_set_id": "sfes-a7b4ec0b26b57be7"
+              }
+            ]
+          },
+          {
+            "confidence": 0.2,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "The existence of an ancient cosmic entity violates established physics; no plausible explanation is offered.",
+            "status": "absent",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-a7b4ec0b26b57be7",
+        "failures": [],
+        "interval": {
+          "definite_count": 4,
+          "possible_count": 4,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-a7b4ec0b26b57be7",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 19813,
+            "output": 1508
+          }
+        },
+        "status": "complete",
+        "story_hash": "1679e8e273771600a31fd2accd4c2090e64f2e67732708dfc493daa2eff396c3",
+        "verdict": "does_not_qualify"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "lovecraft__the_call_of_cthulhu-heinlein-temporal-v1",
+        "assessment": {
+          "category": "not_applicable",
+          "causal_as_written": {
+            "premise_ids": [],
+            "rationale": "Heinlein temporal adjudication did not complete.",
+            "status": "not_assessable"
+          },
+          "comparison_with_existing": [],
+          "condition": null,
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "absent",
+          "essential_as_written": {
+            "premise_ids": [],
+            "rationale": "Heinlein temporal adjudication did not complete.",
+            "status": "not_assessable"
+          },
+          "human": {
+            "source_heinlein_analysis_id": null,
+            "status": "not_computed"
+          },
+          "per_premise": [],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 0,
+              "substantial": 0
+            },
+            "counted": 0,
+            "has": false
+          },
+          "today_reason": null,
+          "verdict_as_written": "indeterminate"
+        },
+        "composition": {
+          "caveats": [
+            "Wikipedia also says the story was written in the summer of 1926. By owner decision on 2026-12-12 that is not used as a bound: a vague 'written in' does not say whether writing began or ended then, and the publication date is treated as definitive. With no publication date it could have served as a fallback.",
+            "The Gutenberg 'Produced from' note names the issue transcribed, which is consistent with, but does not prove, first appearance.",
+            "No lower bound is set; no opened source dates the start of the writing."
+          ],
+          "earliest": null,
+          "latest": "1928-02",
+          "override": true,
+          "sources": [
+            {
+              "basis": "Two opened sources agree (2026-12-11): Wikipedia, The Call of Cthulhu, first published in Weird Tales in February 1928; Project Gutenberg ebook 68283, 'Produced from Weird Tales, February 1928.' A publication month is an upper bound on composition. Accepted by the owner on 2026-12-12, who judged the Wikipedia statements correct.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1928-02"
+            }
+          ]
+        },
+        "evidence_set_id": "sfes-a7b4ec0b26b57be7",
+        "existing_statuses": {},
+        "failures": [
+          {
+            "kind": "ValueError",
+            "message": "premise quote is not in paragraph 'p00017'",
+            "recoverable": true,
+            "stage": "heinlein_temporal"
+          }
+        ],
+        "model_knowledge_cutoff": null,
+        "premises": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": null,
+            "source_run_id": null,
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-a7b4ec0b26b57be7",
+          "prompt_hash": "bcfb1f8c712a8e22faac3d2cf4dd0ede1a4af28b95a7482c377ccb32233b6ec2",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 18742,
+            "output": 3947
+          }
+        },
+        "status": "failed",
+        "story_hash": "1679e8e273771600a31fd2accd4c2090e64f2e67732708dfc493daa2eff396c3"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "lovecraft__the_call_of_cthulhu-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "The narrative references a temporal displacement involving the International Date Line, indicating time manipulation.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1a8136ec7ce1ddde",
+                "evidence_set_id": "sfes-a7b4ec0b26b57be7"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "Speculation about future event's effect demonstrates extrapolative consequence.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1a8136ec7ce1ddde",
+                "evidence_set_id": "sfes-a7b4ec0b26b57be7"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "Narrator explicitly describes using scientific method to combine knowledge.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1a8136ec7ce1ddde",
+                "evidence_set_id": "sfes-a7b4ec0b26b57be7"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "The story describes a catastrophic storm and earthquake causing widespread damage and deaths.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1a8136ec7ce1ddde",
+                "evidence_set_id": "sfes-a7b4ec0b26b57be7"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-a7b4ec0b26b57be7",
+        "failures": [],
+        "interval": {
+          "definite_count": 4,
+          "possible_count": 4,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-a7b4ec0b26b57be7",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 19669,
+            "output": 1475
+          }
+        },
+        "status": "complete",
+        "story_hash": "1679e8e273771600a31fd2accd4c2090e64f2e67732708dfc493daa2eff396c3"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "lovecraft__the_call_of_cthulhu-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "novum-1",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-1",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-2",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-2",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-a7b4ec0b26b57be7",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-a7b4ec0b26b57be7",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 19506,
+            "output": 1787
+          }
+        },
+        "status": "complete",
+        "story_hash": "1679e8e273771600a31fd2accd4c2090e64f2e67732708dfc493daa2eff396c3"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-a7b4ec0b26b57be7",
+    "heinlein_analysis_id": "lovecraft__the_call_of_cthulhu-heinlein-v1",
+    "knight_analysis_id": "lovecraft__the_call_of_cthulhu-knight-v1",
+    "suvin_novum_analysis_id": "lovecraft__the_call_of_cthulhu-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-a7b4ec0b26b57be7",
+      "quarantined": [
+        {
+          "candidate": {
+            "confidence": 0.7,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "catastrophe",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00079"
+            ],
+            "paraphrase": "Loss of life due to disaster.",
+            "quote": "six of the Emma's crew had died",
+            "raw_id": "e6",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        }
+      ],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 53302,
+            "paragraph_ids": [
+              "p00086"
+            ],
+            "start_char": 53150
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-1a8136ec7ce1ddde",
+          "evidence_type": "extrapolative_consequence",
+          "paraphrase": "Speculation about future event's effect.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e5",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "And what of this storm of April 2nd—the date on which all dreams of the dank city ceased, and Wilcox emerged unharmed from the bondage of strange fever?"
+        },
+        {
+          "anchor": {
+            "end_char": 69329,
+            "paragraph_ids": [
+              "p00113"
+            ],
+            "start_char": 69178
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-1cd02d030d47e6a6",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "The ancient city R'lyeh has sunk, indicating a change in world geography.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Cthulhu still lives, too, I suppose, again in that chasm of stone which has shielded him since the sun was young. His accursed city is sunken once more"
+        },
+        {
+          "anchor": {
+            "end_char": 10092,
+            "paragraph_ids": [
+              "p00018"
+            ],
+            "start_char": 9845
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-4401e9dabaf423d6",
+          "evidence_type": "character_reaction",
+          "paraphrase": "Professor Angell's reaction to Wilcox.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e7",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "He questioned the sculptor with scientific minuteness; and studied with almost frantic intensity the bas-relief on which the youth had found himself working, chilled and clad only in his nightclothes, when waking had stolen bewilderingly over him."
+        },
+        {
+          "anchor": {
+            "end_char": 1231,
+            "paragraph_ids": [
+              "p00008"
+            ],
+            "start_char": 1100
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-871342f3bf663e39",
+          "evidence_type": "inquiry_or_scientific_method",
+          "paraphrase": "The narrator describes scientific method of combining knowledge to reveal horror.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e3",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "the piecing together of dissociated knowledge will open up such terrifying vistas of reality, and of our frightful position therein"
+        },
+        {
+          "anchor": {
+            "end_char": 64924,
+            "paragraph_ids": [
+              "p00105"
+            ],
+            "start_char": 64839
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-c1bf49136a8b75d3",
+          "evidence_type": "scientific_or_technical_explanation",
+          "paraphrase": "Explanation of the ancient being's release after a long time.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e2",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "After vigintillions of years great Cthulhu was loose again, and ravening for delight."
+        },
+        {
+          "anchor": {
+            "end_char": 69036,
+            "paragraph_ids": [
+              "p00112"
+            ],
+            "start_char": 68881
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-ddde73bb4138d0ac",
+          "evidence_type": "reader_facing_contrast",
+          "paraphrase": "Contrast between expectation of beauty and horror.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e8",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "I have looked upon all that the universe has to hold of horror, and even the skies of spring and the flowers of summer must ever afterward be poison to me."
+        },
+        {
+          "anchor": {
+            "end_char": 52561,
+            "paragraph_ids": [
+              "p00086"
+            ],
+            "start_char": 52459
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-e10dd56d1c913bdd",
+          "evidence_type": "temporal_or_spatial_displacement",
+          "paraphrase": "Reference to date line causing temporal confusion.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "March 1st—our February 28th according to the International Date Line—the earthquake and storm had come"
+        }
+      ],
+      "story_hash": "1679e8e273771600a31fd2accd4c2090e64f2e67732708dfc493daa2eff396c3",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "lovecraft/the_call_of_cthulhu",
+  "partial_success": {
+    "completed_stages": [
+      "evidence",
+      "knight",
+      "suvin_novum",
+      "heinlein"
+    ],
+    "failed_stages": [
+      {
+        "kind": "ValueError",
+        "message": "premise quote is not in paragraph 'p00017'",
+        "recoverable": true,
+        "stage": "heinlein_temporal"
+      }
+    ]
+  },
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "1679e8e273771600a31fd2accd4c2090e64f2e67732708dfc493daa2eff396c3",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

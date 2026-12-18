@@ -1,0 +1,72 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12662,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1508,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_heinlein",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "{\"heinlein_criteria\":[{\"criterion_id\":\"different\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-0cf76149a1a68ad5\",\"sfev-8087a3119e88578d\"],\"counterevidence_ids\":[],\"rationale\":\"Wolf travels far faster than normal and songs can be transmuted into natural phenomena, creating a new condition.\",\"confidence\":0.8},{\"criterion_id\":\"essential\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-0cf76149a1a68ad5\",\"sfev-397246ae9ca6c05a\"],\"counterevidence_ids\":[],\"rationale\":\"Wolf\u2019s rapid travel and companionship are central to the plot.\",\"confidence\":0.75},{\"criterion_id\":\"human\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-397246ae9ca6c05a\"],\"counterevidence_ids\":[],\"rationale\":\"The conflict over Wolf\u2019s ownership is a human problem.\",\"confidence\":0.85},{\"criterion_id\":\"causal\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-0cf76149a1a68ad5\",\"sfev-397246ae9ca6c05a\"],\"counterevidence_ids\":[],\"rationale\":\"Wolf\u2019s unique abilities cause the human conflict.\",\"confidence\":0.8},{\"criterion_id\":\"plausible\",\"status\":\"ambiguous\",\"supporting_evidence_ids\":[\"sfev-8087a3119e88578d\"],\"counterevidence_ids\":[],\"rationale\":\"The story introduces supernatural transmutation without a clear mechanism, making plausibility uncertain.\",\"confidence\":0.5}]}",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "Wolf travels far faster than normal and songs can be transmuted into natural phenomena, creating a new condition.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-0cf76149a1a68ad5",
+          "sfev-8087a3119e88578d"
+        ]
+      },
+      {
+        "confidence": 0.75,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Wolf\u2019s rapid travel and companionship are central to the plot.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-0cf76149a1a68ad5",
+          "sfev-397246ae9ca6c05a"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "The conflict over Wolf\u2019s ownership is a human problem.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-397246ae9ca6c05a"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "Wolf\u2019s unique abilities cause the human conflict.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-0cf76149a1a68ad5",
+          "sfev-397246ae9ca6c05a"
+        ]
+      },
+      {
+        "confidence": 0.5,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "The story introduces supernatural transmutation without a clear mechanism, making plausibility uncertain.",
+        "status": "ambiguous",
+        "supporting_evidence_ids": [
+          "sfev-8087a3119e88578d"
+        ]
+      }
+    ]
+  }
+}

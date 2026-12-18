@@ -1,0 +1,70 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 18693,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1466,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "text": "{\"heinlein_criteria\":[{\"criterion_id\":\"different\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-8c54f3c47ea74142\"],\"counterevidence_ids\":[],\"rationale\":\"Cthulhu\u2019s existence in a stone chasm shows conditions differ from the present world.\",\"confidence\":0.85},{\"criterion_id\":\"essential\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-8c54f3c47ea74142\"],\"counterevidence_ids\":[],\"rationale\":\"The story revolves around Cthulhu, making it essential to the plot.\",\"confidence\":0.9},{\"criterion_id\":\"human\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-5850cfa53c6541bc\"],\"counterevidence_ids\":[],\"rationale\":\"Narrator\u2019s horror reaction indicates a human problem at the core of the story.\",\"confidence\":0.8},{\"criterion_id\":\"causal\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-8c54f3c47ea74142\",\"sfev-5850cfa53c6541bc\"],\"counterevidence_ids\":[],\"rationale\":\"Human fear is caused by Cthulhu\u2019s presence, linking the new condition to the human problem.\",\"confidence\":0.85},{\"criterion_id\":\"plausible\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-8c54f3c47ea74142\"],\"counterevidence_ids\":[],\"rationale\":\"Story is internally consistent and does not violate established facts, making the new theory plausible.\",\"confidence\":0.75}]}",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "Cthulhu\u2019s existence in a stone chasm shows conditions differ from the present world.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-8c54f3c47ea74142"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "The story revolves around Cthulhu, making it essential to the plot.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-8c54f3c47ea74142"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Narrator\u2019s horror reaction indicates a human problem at the core of the story.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-5850cfa53c6541bc"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "Human fear is caused by Cthulhu\u2019s presence, linking the new condition to the human problem.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-8c54f3c47ea74142",
+          "sfev-5850cfa53c6541bc"
+        ]
+      },
+      {
+        "confidence": 0.75,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Story is internally consistent and does not violate established facts, making the new theory plausible.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-8c54f3c47ea74142"
+        ]
+      }
+    ]
+  }
+}

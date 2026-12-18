@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12788,
+  "model": "gpt-oss:20b",
+  "output_tokens": 616,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_knight",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "knight_criteria": [
+      {
+        "criterion_id": "criterion_1",
+        "evidence_ids": [
+          "sfev-0c1cb662440672c1"
+        ],
+        "rationale": "The narrator claims his song can be transformed into physical phenomena, explicitly describing transmutation of music into wind and water sounds.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_2",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_3",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_4",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_5",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_6",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_7",
+        "status": "absent"
+      }
+    ]
+  }
+}

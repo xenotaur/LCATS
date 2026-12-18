@@ -1,0 +1,73 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 11796,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1514,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "text": "",
+  "title": "A Case of Sunburn",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "The Egg\u2019s Earthward orbit is a novel element not present in current reality.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-3b8d1c633a9bd750"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Capturing and towing The Egg drives the plot; its success determines rebellion outcome.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-3b8d1c633a9bd750",
+          "sfev-e89e4ddf3f454fbc"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Human characters suffer sunburn and make emotional decisions, making the conflict human.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-af54a97fa6b8a2b6",
+          "sfev-6b68fbee0de08022"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "The sunburn casualties are caused by the Earth\u2011sun conjunction amplified by The Egg\u2019s magnetic field.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-af54a97fa6b8a2b6",
+          "sfev-3b8d1c633a9bd750"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "The story explains sunburn via magnetic amplification, not violating known physics.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-af54a97fa6b8a2b6",
+          "sfev-3b8d1c633a9bd750"
+        ]
+      }
+    ]
+  }
+}

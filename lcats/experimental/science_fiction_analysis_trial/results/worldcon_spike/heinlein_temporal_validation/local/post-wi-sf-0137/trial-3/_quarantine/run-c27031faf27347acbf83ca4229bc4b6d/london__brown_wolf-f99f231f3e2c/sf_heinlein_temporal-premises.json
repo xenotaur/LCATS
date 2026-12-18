@@ -1,0 +1,107 @@
+{
+  "analysis_id": "london__brown_wolf-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "every premise this present criterion cited was quarantined, so it is recorded as ambiguous",
+      "removed_premise_ids": [
+        "premise-2"
+      ],
+      "status_after": "ambiguous",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 4,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "Wolf can travel as high as one hundred and fifty miles in a single day, averaging about a hundred miles per day thereafter.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-2",
+        "quote": "On the first day\u2019s run he covered as high as a hundred and fifty miles, and after that he would average a hundred miles a day until caught.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "After being released, Wolf always departs fresh and vigorous, cleaving his way northward in response to some prompting of his being.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-3",
+        "quote": "He always arrived back lean and hungry and savage, and always departed fresh and vigorous, cleaving his way northward in response to some prompting of his being.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Wolf responds to the name 'Brown' when called by a human.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-4",
+        "quote": "Skiff Miller turned to the dog. 'Brown!' His voice rang out sharply, and at the sound the dog\u2019s ears flattened down as to a caress.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Walt Irvine and Madge first encounter Wolf when he kills a rabbit under their cottage and sleeps by the spring.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-6",
+        "quote": "He had killed a rabbit under their very noses and under their very windows, and then crawled away and slept by the spring at the foot of the blackberry bushes.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Walt Irvine claims that by singing he can transmute his song into physical phenomena such as wind or water.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-8",
+        "quote": "I sing a song, and thanks to the magazine editors I transmute my song into a waft of the west wind sighing through our redwoods.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Wolf experiences an internal conflict wanting to be in two places at once, torn between his old master Walt and new master Skiff Miller.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-10",
+        "quote": "He desired ubiquity. He wanted to be in two places at the same time, with the old master and the new...",
+        "timeline": []
+      },
+      "reason": "quote is shortened with an ellipsis and is not in the paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/london__brown_wolf-f99f231f3e2c/sf_heinlein_temporal.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "title": "London - Brown Wolf"
+}

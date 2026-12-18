@@ -1,0 +1,11 @@
+{
+  "failure_kind": "TruncatedResponseError",
+  "failure_message": "OpenAI response for model 'gpt-oss:20b' was truncated at the max_tokens limit (16384) before the tool call for 'record_science_fiction_evidence' finished generating; its arguments may be incomplete or invalid JSON.",
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-2/_raw/run-9cff3fc7edcd4b12b8aa8ab7eb58d47c/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_evidence-backend-error-attempt-2.json",
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "story",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": null
+}

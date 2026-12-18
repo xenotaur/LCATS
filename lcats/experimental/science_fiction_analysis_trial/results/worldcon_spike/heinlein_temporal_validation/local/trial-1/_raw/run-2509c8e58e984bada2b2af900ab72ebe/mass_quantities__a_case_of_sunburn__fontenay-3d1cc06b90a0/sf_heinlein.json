@@ -1,0 +1,76 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12703,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1995,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "text": "",
+  "title": "A Case of Sunburn",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "The Egg and the blue mist are inventions not present in our world, making conditions different.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-5dbcf3086f86b334",
+          "sfev-81661b782f380a7a"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Plot revolves around capturing the Egg and manipulating the blue mist; they are essential to story progression.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-5dbcf3086f86b334",
+          "sfev-81661b782f380a7a",
+          "sfev-b6c2fd57cce517af"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Human conflict (spy detection, rebellion) drives the narrative.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-99db8ba1601bdd36",
+          "sfev-375cf434f50979d5"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "The Egg\u2019s magnetic amplification causes blue mist dissipation, leading to sunburn that affects human conflict.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-5dbcf3086f86b334",
+          "sfev-b6c2fd57cce517af"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "New theory does not violate established facts and explains observed sunburn phenomenon.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-5dbcf3086f86b334",
+          "sfev-81661b782f380a7a",
+          "sfev-d4c03ca34c6b9218"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "london__brown_wolf-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "Wolf travels far faster than normal and songs can be transmuted into natural phenomena, creating a new condition.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-0cf76149a1a68ad5",
+                "evidence_set_id": "sfes-0dc436fa15ab9fe7"
+              },
+              {
+                "evidence_id": "sfev-8087a3119e88578d",
+                "evidence_set_id": "sfes-0dc436fa15ab9fe7"
+              }
+            ]
+          },
+          {
+            "confidence": 0.75,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Wolf’s rapid travel and companionship are central to the plot.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-0cf76149a1a68ad5",
+                "evidence_set_id": "sfes-0dc436fa15ab9fe7"
+              },
+              {
+                "evidence_id": "sfev-397246ae9ca6c05a",
+                "evidence_set_id": "sfes-0dc436fa15ab9fe7"
+              }
+            ]
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "The conflict over Wolf’s ownership is a human problem.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-397246ae9ca6c05a",
+                "evidence_set_id": "sfes-0dc436fa15ab9fe7"
+              }
+            ]
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "Wolf’s unique abilities cause the human conflict.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-0cf76149a1a68ad5",
+                "evidence_set_id": "sfes-0dc436fa15ab9fe7"
+              },
+              {
+                "evidence_id": "sfev-397246ae9ca6c05a",
+                "evidence_set_id": "sfes-0dc436fa15ab9fe7"
+              }
+            ]
+          },
+          {
+            "confidence": 0.5,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "The story introduces supernatural transmutation without a clear mechanism, making plausibility uncertain.",
+            "status": "ambiguous",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-8087a3119e88578d",
+                "evidence_set_id": "sfes-0dc436fa15ab9fe7"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-0dc436fa15ab9fe7",
+        "failures": [],
+        "interval": {
+          "definite_count": 4,
+          "possible_count": 5,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-0dc436fa15ab9fe7",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 12662,
+            "output": 1508
+          }
+        },
+        "status": "complete",
+        "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8",
+        "verdict": "indeterminate"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "london__brown_wolf-heinlein-temporal-v2",
+        "assessment": {
+          "category": "not_applicable",
+          "causal_as_written": {
+            "premise_ids": [
+              "premise-1",
+              "premise-3"
+            ],
+            "rationale": "Ownership dispute arises from Wolf’s unique traits.",
+            "status": "present"
+          },
+          "comparison_with_existing": [
+            {
+              "criterion_id": "different",
+              "existing": "present",
+              "temporal": "absent"
+            },
+            {
+              "criterion_id": "plausible",
+              "existing": "ambiguous",
+              "temporal": "present"
+            }
+          ],
+          "condition": null,
+          "consistency": {
+            "status": "inconsistent",
+            "violations": [
+              [
+                "essential",
+                "different"
+              ],
+              [
+                "causal",
+                "different"
+              ]
+            ]
+          },
+          "different_as_written": "absent",
+          "essential_as_written": {
+            "premise_ids": [
+              "premise-1",
+              "premise-3"
+            ],
+            "rationale": "Wolf’s identity and behavior drive the plot.",
+            "status": "present"
+          },
+          "human": {
+            "source_heinlein_analysis_id": "london__brown_wolf-heinlein-v1",
+            "status": "present"
+          },
+          "per_premise": [
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-1",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-3",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-5",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            }
+          ],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 0,
+              "substantial": 0
+            },
+            "counted": 0,
+            "has": false
+          },
+          "today_reason": null,
+          "verdict_as_written": "indeterminate"
+        },
+        "composition": {
+          "caveats": [
+            "Weak source: year only, with no venue or month; two Wikipedia pages tried returned HTTP 404.",
+            "The story's own setting (about 1901) is not a lower bound on when it was written.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1906",
+          "override": true,
+          "sources": [
+            {
+              "basis": "americanliterature.com, Brown Wolf (opened 2026-12-11): 'Brown Wolf (1906)'. Project Gutenberg ebook 710, Love of Life and Other Stories (opened 2026-12-11), contains the story but gives no magazine or date for it. A publication year is an upper bound on composition. Single weak source, so recorded at year precision. Accepted by the owner on 2026-12-11.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1906"
+            }
+          ]
+        },
+        "criterion_adjustments": [
+          {
+            "criterion": "essential",
+            "reason": "removed references to quarantined premises",
+            "removed_premise_ids": [
+              "premise-2"
+            ],
+            "status_after": "present",
+            "status_before": "present"
+          },
+          {
+            "criterion": "causal",
+            "reason": "removed references to quarantined premises",
+            "removed_premise_ids": [
+              "premise-2"
+            ],
+            "status_after": "present",
+            "status_before": "present"
+          }
+        ],
+        "evidence_set_id": "sfes-0dc436fa15ab9fe7",
+        "existing_statuses": {
+          "causal": "present",
+          "different": "present",
+          "essential": "present",
+          "human": "present",
+          "plausible": "ambiguous"
+        },
+        "failures": [],
+        "model_knowledge_cutoff": null,
+        "premise_quarantine": [
+          {
+            "premise": {
+              "claim": "Wolf did not bark until Skiff Miller named him 'Brown'.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "substantial",
+              "novel_at_composition": "false",
+              "paragraph_id": "p00001",
+              "premise_id": "premise-2",
+              "quote": "'Brown!' His voice rang out sharply, and at the sound the dog’s ears flattened down as to a caress. He barked once, and waited.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "story text",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "Wolf had a homing instinct that drove him northward after being released.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "substantial",
+              "novel_at_composition": "false",
+              "paragraph_id": "p00001",
+              "premise_id": "premise-4",
+              "quote": "He always arrived back lean and hungry and savage, and always departed fresh and vigorous, cleaving his way northward in response to some prompting of his being.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "story text",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "Skiff Miller claimed ownership of Wolf, leading to a dispute with Walt and Madge.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "substantial",
+              "novel_at_composition": "false",
+              "paragraph_id": "p00001",
+              "premise_id": "premise-6",
+              "quote": "The Klondiker's face took on a contemptuous expression as he said finally, 'I reckon there's nothing in sight to prevent me takin' the dog right here and now.'",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "story text",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          }
+        ],
+        "premises": [
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 3709,
+              "quote": "He was brown, deep brown, red-brown,\nan orgy of browns."
+            },
+            "claim": "Wolf is a brown dog that looks like a wolf but is actually a domestic dog.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "false",
+            "premise_id": "premise-1",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story text",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 7395,
+              "quote": "On the first day’s\nrun he was known to cover as high as a hundred and fifty miles,\nand after that he would average a hundred miles a day until\ncaught."
+            },
+            "claim": "Wolf was capable of traveling about a hundred miles per day for many days.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "false",
+            "premise_id": "premise-3",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story text",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 8677,
+              "quote": "Mrs. Johnson, their nearest neighbor and the one who supplied\nthem with milk, proclaimed him a Klondike dog."
+            },
+            "claim": "Wolf was a Klondike dog from Alaska.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "false",
+            "premise_id": "premise-5",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story text",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-0dc436fa15ab9fe7",
+          "prompt_hash": "4673d6a9cceebadf359d0cc4075261fc250cc0a92a52046107347d99fae41aa1",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 12397,
+            "output": 4924
+          }
+        },
+        "status": "complete",
+        "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "london__brown_wolf-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-0dc436fa15ab9fe7",
+        "failures": [],
+        "interval": {
+          "definite_count": 0,
+          "possible_count": 0,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-0dc436fa15ab9fe7",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 12518,
+            "output": 829
+          }
+        },
+        "status": "complete",
+        "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "london__brown_wolf-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "novum-1",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "Wolf's extraordinary speed enabling travel of 100+ miles per day.",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-2",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "Narrator's claim of transmuting song into natural phenomena.",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-0dc436fa15ab9fe7",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-0dc436fa15ab9fe7",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 12355,
+            "output": 1771
+          }
+        },
+        "status": "complete",
+        "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-0dc436fa15ab9fe7",
+    "heinlein_analysis_id": "london__brown_wolf-heinlein-v1",
+    "heinlein_temporal_analysis_id": "london__brown_wolf-heinlein-temporal-v2",
+    "knight_analysis_id": "london__brown_wolf-knight-v1",
+    "suvin_novum_analysis_id": "london__brown_wolf-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-0dc436fa15ab9fe7",
+      "quarantined": [],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 7545,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 7418
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-0cf76149a1a68ad5",
+          "evidence_type": "temporal_or_spatial_displacement",
+          "paraphrase": "Wolf travels long distances quickly.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "He was known to cover as high as a hundred and fifty miles, and after that he would average a hundred miles a day until caught."
+        },
+        {
+          "anchor": {
+            "end_char": 4204,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 4096
+          },
+          "confidence": 0.75,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-397246ae9ca6c05a",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "Wolf becomes beloved companion after being tamed.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The man and woman loved the dog very much; perhaps this was because it had been such a task to win his love."
+        },
+        {
+          "anchor": {
+            "end_char": 16657,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 16614
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-7d21f0279985c684",
+          "evidence_type": "character_reaction",
+          "paraphrase": "The narrator observes that Wolf has barked, indicating surprise.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e3",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The miracle had happened. Wolf had barked."
+        },
+        {
+          "anchor": {
+            "end_char": 1996,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 1722
+          },
+          "confidence": 0.85,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-8087a3119e88578d",
+          "evidence_type": "scientific_or_technical_explanation",
+          "paraphrase": "The narrator claims his songs can be transformed into natural phenomena.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e2",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "I sing a song, and thanks to the magazine editors I transmute my song into a waft of the west wind sighing through our redwoods, into a murmur of waters over mossy stones that sings back to me another song than the one I sang and yet the same song wonderfully—er—transmuted."
+        }
+      ],
+      "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "london/brown_wolf",
+  "partial_success": null,
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8",
+  "story_path": "london/brown_wolf/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

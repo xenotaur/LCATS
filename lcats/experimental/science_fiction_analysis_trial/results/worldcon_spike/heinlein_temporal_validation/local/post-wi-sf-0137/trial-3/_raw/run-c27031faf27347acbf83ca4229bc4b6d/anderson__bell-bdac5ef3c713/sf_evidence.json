@@ -1,0 +1,59 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 3743,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1517,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_evidence",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00004"
+        ],
+        "paraphrase": "An explanation attributing the bell sound to an owl and a hollow tree.",
+        "quote": "he said that the sound proceeded from a very large owl, in a hollow tree; a sort of learned owl, that continually knocked its head against the branches.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00007"
+        ],
+        "paraphrase": "A character expresses disbelief about the existence of the bell.",
+        "quote": "Now we are there! In reality the bell does not exist; it is only a fancy that people have taken into their heads!",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00015"
+        ],
+        "paraphrase": "A character declares intent to travel far in pursuit of the bell.",
+        "quote": "I must and will find the bell, even if I am obliged to go to the end of the world.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00019"
+        ],
+        "paraphrase": "The setting expands to include a view of the sea.",
+        "quote": "The sea\u2014the great, the glorious sea, that dashed its long waves against the coast\u2014was stretched out before him.",
+        "raw_id": "e4"
+      }
+    ]
+  }
+}

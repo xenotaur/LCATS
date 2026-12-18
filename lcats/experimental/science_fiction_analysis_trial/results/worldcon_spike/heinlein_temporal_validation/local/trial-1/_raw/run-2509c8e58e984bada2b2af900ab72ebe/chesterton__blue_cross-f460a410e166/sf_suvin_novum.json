@@ -1,0 +1,56 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13909,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1320,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_suvin_novum",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "text": "",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": {
+    "dominant_novum_id": "sfev-759498e0076ad1f5",
+    "novum_candidates": [
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": [
+          "sfev-759498e0076ad1f5"
+        ],
+        "narrative_hegemony": "present",
+        "novelty": "present",
+        "novum_candidate_id": "sfev-759498e0076ad1f5"
+      },
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": [
+          "sfev-aaffcb94fbfc4c56"
+        ],
+        "narrative_hegemony": "absent",
+        "novelty": "absent",
+        "novum_candidate_id": "sfev-aaffcb94fbfc4c56"
+      },
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": [
+          "sfev-70cd018dce06b43e"
+        ],
+        "narrative_hegemony": "absent",
+        "novelty": "absent",
+        "novum_candidate_id": "sfev-70cd018dce06b43e"
+      },
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": [
+          "sfev-3dfdf12e35119531"
+        ],
+        "narrative_hegemony": "absent",
+        "novelty": "absent",
+        "novum_candidate_id": "sfev-3dfdf12e35119531"
+      }
+    ]
+  }
+}

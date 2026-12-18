@@ -1,0 +1,41 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12396,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1712,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_suvin_novum",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "text": "",
+  "title": "A Case of Sunburn",
+  "tool_result": {
+    "dominant_novum_id": "sfev-5dbcf3086f86b334",
+    "novum_candidates": [
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": [
+          "sfev-5dbcf3086f86b334",
+          "sfev-375cf434f50979d5",
+          "sfev-b6c2fd57cce517af"
+        ],
+        "narrative_hegemony": "present",
+        "novelty": "present",
+        "novum_id": "sfev-5dbcf3086f86b334"
+      },
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": [
+          "sfev-81661b782f380a7a",
+          "sfev-b6c2fd57cce517af"
+        ],
+        "narrative_hegemony": "present",
+        "novelty": "present",
+        "novum_id": "sfev-81661b782f380a7a"
+      }
+    ]
+  }
+}

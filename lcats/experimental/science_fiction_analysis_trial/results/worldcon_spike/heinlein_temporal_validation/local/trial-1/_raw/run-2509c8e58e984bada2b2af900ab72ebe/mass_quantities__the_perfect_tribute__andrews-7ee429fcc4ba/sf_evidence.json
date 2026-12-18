@@ -1,0 +1,71 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 9789,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2141,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "{\"evidence\":[{\"raw_id\":\"e1\",\"evidence_type\":\"character_reaction\",\"quote\":\"A quivering silence settled down and every eye was wide to watch this strange, disappointing appearance, every ear alert to catch the first sound of his voice. Suddenly the voice came, in a queer, squeaking falsetto.\",\"paragraph_ids\":[\"p00007\"],\"paraphrase\":\"The audience reacted with silence and attention to Lincoln\u2019s unexpected voice.\",\"confidence\":0.9},{\"raw_id\":\"e2\",\"evidence_type\":\"character_reaction\",\"quote\":\"There was no sound from the silent, vast assembly. The President's large figure stood before them... Not a hand was lifted in applause.\",\"paragraph_ids\":[\"p00010\"],\"paraphrase\":\"The crowd did not applaud Lincoln\u2019s speech.\",\"confidence\":0.9},{\"raw_id\":\"e3\",\"evidence_type\":\"temporal_or_spatial_displacement\",\"quote\":\"The special train which left Gettysburg immediately after the solemnities on the battle-field cemetery brought the President's party into Washington during the night.\",\"paragraph_ids\":[\"p00015\",\"p00016\"],\"paraphrase\":\"Lincoln\u2019s party moved from Gettysburg to Washington by train.\",\"confidence\":0.95},{\"raw_id\":\"e4\",\"evidence_type\":\"extrapolative_consequence\",\"quote\":\"It will live, that speech. Fifty years from now American schoolboys will be learning it as part of their education.\",\"paragraph_ids\":[\"p00062\",\"p00063\"],\"paraphrase\":\"Future generations will study Lincoln\u2019s speech.\",\"confidence\":0.9},{\"raw_id\":\"e5\",\"evidence_type\":\"catastrophe\",\"quote\":\"The door of death had opened wide and a stormy wind was carrying the bright, conquered spirit into that larger atmosphere...\",\"paragraph_ids\":[\"p00070\"],\"paraphrase\":\"The dying soldier\u2019s death is described as catastrophic.\",\"confidence\":0.85}]}",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00007"
+        ],
+        "paraphrase": "The audience reacted with silence and attention to Lincoln\u2019s unexpected voice.",
+        "quote": "A quivering silence settled down and every eye was wide to watch this strange, disappointing appearance, every ear alert to catch the first sound of his voice. Suddenly the voice came, in a queer, squeaking falsetto.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00010"
+        ],
+        "paraphrase": "The crowd did not applaud Lincoln\u2019s speech.",
+        "quote": "There was no sound from the silent, vast assembly. The President's large figure stood before them... Not a hand was lifted in applause.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00015",
+          "p00016"
+        ],
+        "paraphrase": "Lincoln\u2019s party moved from Gettysburg to Washington by train.",
+        "quote": "The special train which left Gettysburg immediately after the solemnities on the battle-field cemetery brought the President's party into Washington during the night.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00062",
+          "p00063"
+        ],
+        "paraphrase": "Future generations will study Lincoln\u2019s speech.",
+        "quote": "It will live, that speech. Fifty years from now American schoolboys will be learning it as part of their education.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00070"
+        ],
+        "paraphrase": "The dying soldier\u2019s death is described as catastrophic.",
+        "quote": "The door of death had opened wide and a stormy wind was carrying the bright, conquered spirit into that larger atmosphere...",
+        "raw_id": "e5"
+      }
+    ]
+  }
+}

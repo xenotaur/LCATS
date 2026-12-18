@@ -1,0 +1,122 @@
+{
+  "analysis_id": "chesterton__blue_cross-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    },
+    {
+      "criterion": "causal",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 1,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "Flambeau is a notorious criminal who has escaped many times.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "premise-2",
+        "quote": "the police of three countries had tracked the great criminal at last from Ghent to Brussels, from Brussels to the Hook of Holland;",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Father Brown is a priest from Essex carrying a silver cross with sapphires.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00071",
+        "premise_id": "premise-3",
+        "quote": "Father Brown from Essex was bringing up a silver cross with sapphires, a relic of considerable value, to show some of the foreign priests at the congress.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "An Eucharistic Congress is taking place in London where priests gather.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "premise-4",
+        "quote": "the unfamiliarity and confusion of the Eucharistic Congress, then taking place in London;",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Flambeau stole the silver cross from Father Brown.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00107",
+        "premise_id": "premise-5",
+        "quote": "Flambeau tore a brown\u2011paper parcel out of his inner pocket and rent it in pieces.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-2/_raw/run-9cff3fc7edcd4b12b8aa8ab7eb58d47c/chesterton__blue_cross-f460a410e166/sf_heinlein_temporal.json",
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "title": "Chesterton - The Blue Cross"
+}

@@ -1,0 +1,11 @@
+{
+  "failure_kind": "ValueError",
+  "failure_message": "sf_heinlein tool_result must contain a 'heinlein_criteria' list; got keys ['confidence', 'counterevidence_ids', 'criterion_id', 'rationale', 'status', 'supporting_evidence_ids']",
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/mass_quantities__he_walked_around_the_horses__piper-06b6f288cb23/sf_heinlein.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "title": "He Walked Around the Horses",
+  "tool_result": null
+}

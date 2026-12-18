@@ -1,0 +1,59 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 3743,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2237,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_evidence",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00004"
+        ],
+        "paraphrase": "He offered an explanation attributing the bell sound to an owl.",
+        "quote": "However, he said that the sound proceeded from a very large owl, in a hollow tree; a sort of learned owl, that continually knocked its head against the branches.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00007"
+        ],
+        "paraphrase": "The children expressed disbelief that the bell was real.",
+        "quote": "Now we are there! In reality the bell does not exist; it is only a fancy that people have taken into their heads!",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00012"
+        ],
+        "paraphrase": "The narrator described a heightened auditory experience.",
+        "quote": "the deep sound of the bell rose louder; it was almost as if an organ were accompanying it, and the tones came from the left hand, the side where the heart is placed.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00014"
+        ],
+        "paraphrase": "The poor boy suffered injuries from thorns.",
+        "quote": "the poor boy ... scratched his face and hands and feet till they bled.",
+        "raw_id": "e4"
+      }
+    ]
+  }
+}

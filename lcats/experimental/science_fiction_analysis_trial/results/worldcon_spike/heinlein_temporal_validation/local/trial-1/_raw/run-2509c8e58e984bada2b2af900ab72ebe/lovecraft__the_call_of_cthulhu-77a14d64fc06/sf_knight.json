@@ -1,0 +1,64 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 19669,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1475,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_knight",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "text": "",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": {
+    "knight_criteria": [
+      {
+        "criterion_id": "criterion_1",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_2",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_3",
+        "evidence_ids": [
+          "sfev-e10dd56d1c913bdd"
+        ],
+        "rationale": "The narrative references a temporal displacement involving the International Date Line, indicating time manipulation.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_4",
+        "evidence_ids": [
+          "sfev-1a8136ec7ce1ddde"
+        ],
+        "rationale": "Speculation about future event's effect demonstrates extrapolative consequence.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_5",
+        "evidence_ids": [
+          "sfev-871342f3bf663e39"
+        ],
+        "rationale": "Narrator explicitly describes using scientific method to combine knowledge.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_6",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_7",
+        "evidence_ids": [
+          "sfev-1a8136ec7ce1ddde",
+          "sfev-e10dd56d1c913bdd"
+        ],
+        "rationale": "The story describes a catastrophic storm and earthquake causing widespread damage and deaths.",
+        "status": "present"
+      }
+    ]
+  }
+}

@@ -1,0 +1,570 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "london__brown_wolf-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "Wolf travels far beyond normal limits, a new condition.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-e96c2e34c497abe4",
+                "evidence_set_id": "sfes-df4e44e4cc7208b5"
+              }
+            ]
+          },
+          {
+            "confidence": 0.7,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "The plot revolves around Wolf’s extraordinary speed and its consequences.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-e96c2e34c497abe4",
+                "evidence_set_id": "sfes-df4e44e4cc7208b5"
+              }
+            ]
+          },
+          {
+            "confidence": 0.6,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "Wolf’s speed causes a human ownership dispute between Walt and Skiff Miller.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-e96c2e34c497abe4",
+                "evidence_set_id": "sfes-df4e44e4cc7208b5"
+              }
+            ]
+          },
+          {
+            "confidence": 0.7,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "The new condition directly creates the human conflict over Wolf’s ownership.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-e96c2e34c497abe4",
+                "evidence_set_id": "sfes-df4e44e4cc7208b5"
+              }
+            ]
+          },
+          {
+            "confidence": 0.4,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "Wolf’s speed violates known biology and no explanation is provided, so plausibility fails.",
+            "status": "absent",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-df4e44e4cc7208b5",
+        "failures": [],
+        "interval": {
+          "definite_count": 4,
+          "possible_count": 4,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-df4e44e4cc7208b5",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 12428,
+            "output": 1880
+          }
+        },
+        "status": "complete",
+        "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8",
+        "verdict": "does_not_qualify"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "london__brown_wolf-heinlein-temporal-v1",
+        "assessment": {
+          "category": "not_applicable",
+          "causal_as_written": {
+            "premise_ids": [],
+            "rationale": "No premises identified",
+            "status": "absent"
+          },
+          "comparison_with_existing": [
+            {
+              "criterion_id": "different",
+              "existing": "present",
+              "temporal": "absent"
+            },
+            {
+              "criterion_id": "essential",
+              "existing": "present",
+              "temporal": "absent"
+            },
+            {
+              "criterion_id": "causal",
+              "existing": "present",
+              "temporal": "absent"
+            },
+            {
+              "criterion_id": "plausible",
+              "existing": "absent",
+              "temporal": "present"
+            }
+          ],
+          "condition": null,
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "absent",
+          "essential_as_written": {
+            "premise_ids": [],
+            "rationale": "No premises identified",
+            "status": "absent"
+          },
+          "human": {
+            "source_heinlein_analysis_id": "london__brown_wolf-heinlein-v1",
+            "status": "present"
+          },
+          "per_premise": [],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 0,
+              "substantial": 0
+            },
+            "counted": 0,
+            "has": false
+          },
+          "today_reason": null,
+          "verdict_as_written": "does_not_qualify"
+        },
+        "composition": {
+          "caveats": [
+            "Weak source: year only, with no venue or month; two Wikipedia pages tried returned HTTP 404.",
+            "The story's own setting (about 1901) is not a lower bound on when it was written.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1906",
+          "override": true,
+          "sources": [
+            {
+              "basis": "americanliterature.com, Brown Wolf (opened 2026-12-11): 'Brown Wolf (1906)'. Project Gutenberg ebook 710, Love of Life and Other Stories (opened 2026-12-11), contains the story but gives no magazine or date for it. A publication year is an upper bound on composition. Single weak source, so recorded at year precision. Accepted by the owner on 2026-12-11.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1906"
+            }
+          ]
+        },
+        "evidence_set_id": "sfes-df4e44e4cc7208b5",
+        "existing_statuses": {
+          "causal": "present",
+          "different": "present",
+          "essential": "present",
+          "human": "present",
+          "plausible": "absent"
+        },
+        "failures": [],
+        "model_knowledge_cutoff": null,
+        "premises": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-df4e44e4cc7208b5",
+          "prompt_hash": "bcfb1f8c712a8e22faac3d2cf4dd0ede1a4af28b95a7482c377ccb32233b6ec2",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 12212,
+            "output": 1837
+          }
+        },
+        "status": "complete",
+        "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "london__brown_wolf-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-df4e44e4cc7208b5",
+        "failures": [],
+        "interval": {
+          "definite_count": 0,
+          "possible_count": 0,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-df4e44e4cc7208b5",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 12284,
+            "output": 804
+          }
+        },
+        "status": "complete",
+        "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "london__brown_wolf-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "wolf_speed",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "wolf_speed",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-df4e44e4cc7208b5",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-df4e44e4cc7208b5",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 12121,
+            "output": 733
+          }
+        },
+        "status": "complete",
+        "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-df4e44e4cc7208b5",
+    "heinlein_analysis_id": "london__brown_wolf-heinlein-v1",
+    "heinlein_temporal_analysis_id": "london__brown_wolf-heinlein-temporal-v1",
+    "knight_analysis_id": "london__brown_wolf-knight-v1",
+    "suvin_novum_analysis_id": "london__brown_wolf-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-df4e44e4cc7208b5",
+      "quarantined": [
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "temporal_or_spatial_displacement",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "paraphrase": "The wolf moves across multiple states over a short period.",
+            "quote": "Another time the brown wanderer succeeded in traversing half the length of California, all of Oregon, and most of Washington, before he was picked up and returned 'Collect.'",
+            "raw_id": "e2",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        },
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "character_reaction",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "paraphrase": "The dog emits a bark in response to human presence.",
+            "quote": "Wolf barked.",
+            "raw_id": "e3",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        },
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "reader_facing_contrast",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "paraphrase": "The wolf's unexpected bark contrasts with typical wolf behavior.",
+            "quote": "He was not known to bark until that moment.",
+            "raw_id": "e6",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        }
+      ],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 27797,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 27662
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-350967c092ebb371",
+          "evidence_type": "extrapolative_consequence",
+          "paraphrase": "The wolf’s internal conflict leads to indecision about allegiance.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e5",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "He wanted to be in two places at the same time, with the old master and the new, and steadily the distance between them was increasing."
+        },
+        {
+          "anchor": {
+            "end_char": 29852,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 29772
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-39a5f3dfc011c0f3",
+          "evidence_type": "character_reaction",
+          "paraphrase": "The wolf feels sadness due to human indifference.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "He was depressed by the coldness of these humans who had never been cold before."
+        },
+        {
+          "anchor": {
+            "end_char": 7545,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 7395
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-e96c2e34c497abe4",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "The wolf travels unusually fast over long distances.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "On the first day’s run he was known to cover as high as a hundred and fifty miles, and after that he would average a hundred miles a day until caught."
+        }
+      ],
+      "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "london/brown_wolf",
+  "partial_success": null,
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "b133e4dd40b604b3bf0cb13d36140d3e7a096813da495f4720346854ffdd88a8",
+  "story_path": "london/brown_wolf/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

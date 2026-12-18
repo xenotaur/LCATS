@@ -1,0 +1,69 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13712,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2021,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.95,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "Benjamin Bathurst disappears from the world.",
+        "quote": "_In November 1809, an Englishman named Benjamin Bathurst vanished,_ inexplicably and utterly._",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00008"
+        ],
+        "paraphrase": "The investigator interviewed Bathurst and examined his documents.",
+        "quote": "After interviewing this person and examining his papers, I am, I must confess, in much the same position.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00100"
+        ],
+        "paraphrase": "Bathurst predicts that American independence causes European turmoil.",
+        "quote": "\"In my belief,\" says this Englishman, \"the whole mess is the result of the victory of the rebellious colonists in North America, and their blasted republic.\"",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00130"
+        ],
+        "paraphrase": "Bathurst is shot dead in custody.",
+        "quote": "The man calling himself Benjamin Bathurst was shot and killed by a sentry at the Ministry of Police, while attempting to escape from custody.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00012"
+        ],
+        "paraphrase": "Krutz expresses anxious anticipation of advice.",
+        "quote": "I am, most anxiously awaiting your advice, et cetera, et cetera,",
+        "raw_id": "e5"
+      }
+    ]
+  }
+}

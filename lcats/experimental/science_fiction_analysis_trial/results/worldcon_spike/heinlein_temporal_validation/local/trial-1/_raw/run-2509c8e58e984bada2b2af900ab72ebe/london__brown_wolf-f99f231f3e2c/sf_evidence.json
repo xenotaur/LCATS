@@ -1,0 +1,79 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 11467,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4939,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_evidence",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "{\"evidence\":[{\"raw_id\":\"e1\",\"evidence_type\":\"storyworld_change\",\"quote\":\"On the first day\u2019s run he was known to cover as high as a hundred and fifty miles, and after that he would average a hundred miles a day until caught.\",\"paragraph_ids\":[\"p00001\"],\"paraphrase\":\"The wolf travels unusually fast over long distances.\",\"confidence\":0.9},{\"raw_id\":\"e2\",\"evidence_type\":\"temporal_or_spatial_displacement\",\"quote\":\"Another time the brown wanderer succeeded in traversing half the length of California, all of Oregon, and most of Washington, before he was picked up and returned 'Collect.'\",\"paragraph_ids\":[\"p00001\"],\"paraphrase\":\"The wolf moves across multiple states over a short period.\",\"confidence\":0.9},{\"raw_id\":\"e3\",\"evidence_type\":\"character_reaction\",\"quote\":\"Wolf barked.\",\"paragraph_ids\":[\"p00001\"],\"paraphrase\":\"The dog emits a bark in response to human presence.\",\"confidence\":0.9},{\"raw_id\":\"e4\",\"evidence_type\":\"character_reaction\",\"quote\":\"He was depressed by the coldness of these humans who had never been cold before.\",\"paragraph_ids\":[\"p00001\"],\"paraphrase\":\"The wolf feels sadness due to human indifference.\",\"confidence\":0.9},{\"raw_id\":\"e5\",\"evidence_type\":\"extrapolative_consequence\",\"quote\":\"He wanted to be in two places at the same time, with the old master and the new, and steadily the distance between them was increasing.\",\"paragraph_ids\":[\"p00001\"],\"paraphrase\":\"The wolf\u2019s internal conflict leads to indecision about allegiance.\",\"confidence\":0.9},{\"raw_id\":\"e6\",\"evidence_type\":\"reader_facing_contrast\",\"quote\":\"He was not known to bark until that moment.\",\"paragraph_ids\":[\"p00001\"],\"paraphrase\":\"The wolf's unexpected bark contrasts with typical wolf behavior.\",\"confidence\":0.9}]}",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "The wolf travels unusually fast over long distances.",
+        "quote": "On the first day\u2019s run he was known to cover as high as a hundred and fifty miles, and after that he would average a hundred miles a day until caught.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "The wolf moves across multiple states over a short period.",
+        "quote": "Another time the brown wanderer succeeded in traversing half the length of California, all of Oregon, and most of Washington, before he was picked up and returned 'Collect.'",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "The dog emits a bark in response to human presence.",
+        "quote": "Wolf barked.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "The wolf feels sadness due to human indifference.",
+        "quote": "He was depressed by the coldness of these humans who had never been cold before.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "The wolf\u2019s internal conflict leads to indecision about allegiance.",
+        "quote": "He wanted to be in two places at the same time, with the old master and the new, and steadily the distance between them was increasing.",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "The wolf's unexpected bark contrasts with typical wolf behavior.",
+        "quote": "He was not known to bark until that moment.",
+        "raw_id": "e6"
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "analysis_id": "lovecraft__the_call_of_cthulhu-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-2",
+        "premise-5"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    },
+    {
+      "criterion": "causal",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-2",
+        "premise-5"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 4,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "There is an ancient cult devoted to Cthulhu, possessing artifacts such as the bas-relief and stone idol.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00014",
+        "premise_id": "premise-2",
+        "quote": "head ' CTHULHU CULT'",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Wilcox had a dream of Cthulhu after seeing the bas-relief.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00015",
+        "premise_id": "premise-5",
+        "quote": "I made it last night in a dream of strange cities",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_heinlein_temporal.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "title": "The Call of Cthulhu by H. P. Lovecraft"
+}

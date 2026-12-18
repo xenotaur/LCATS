@@ -1,0 +1,922 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "chesterton__blue_cross-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.6,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "The story takes place in contemporary London and uses existing technology (microfilm, salt/sugar swap) rather than introducing a novel invention that fundamentally alters reality.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.6,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "No new conditions are essential to the plot; the detective’s pursuit relies on ordinary investigative methods.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "The narrative centers on human conflict between detective Valentin and criminal Flambeau, with movements across Europe and investigative pursuits.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-c1fe7232a405ed2d",
+                "evidence_set_id": "sfes-56e3947f4c4e183f"
+              },
+              {
+                "evidence_id": "sfev-e39b3a6fd837f8ba",
+                "evidence_set_id": "sfes-56e3947f4c4e183f"
+              },
+              {
+                "evidence_id": "sfev-f60f280c207121da",
+                "evidence_set_id": "sfes-56e3947f4c4e183f"
+              }
+            ]
+          },
+          {
+            "confidence": 0.6,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "Since different is absent, causal cannot be present per Heinlein’s dependency rule.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "The story employs plausible technology (microfilm) and realistic tricks (salt/sugar swap), with no violation of established facts.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-fb29bef8a89d39b2",
+                "evidence_set_id": "sfes-56e3947f4c4e183f"
+              },
+              {
+                "evidence_id": "sfev-d69d2432e9b2fcdf",
+                "evidence_set_id": "sfes-56e3947f4c4e183f"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-56e3947f4c4e183f",
+        "failures": [],
+        "interval": {
+          "definite_count": 2,
+          "possible_count": 2,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-56e3947f4c4e183f",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 14660,
+            "output": 2795
+          }
+        },
+        "status": "complete",
+        "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b",
+        "verdict": "does_not_qualify"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "chesterton__blue_cross-heinlein-temporal-v2",
+        "assessment": {
+          "category": "evergreen",
+          "causal_as_written": {
+            "premise_ids": [
+              "premise-1",
+              "premise-2",
+              "premise-3",
+              "premise-4"
+            ],
+            "rationale": "The theft of the silver cross and the ensuing chase are caused by these premises.",
+            "status": "present"
+          },
+          "comparison_with_existing": [
+            {
+              "criterion_id": "different",
+              "existing": "absent",
+              "temporal": "present"
+            },
+            {
+              "criterion_id": "essential",
+              "existing": "absent",
+              "temporal": "present"
+            },
+            {
+              "criterion_id": "causal",
+              "existing": "absent",
+              "temporal": "present"
+            }
+          ],
+          "condition": null,
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "present",
+          "essential_as_written": {
+            "premise_ids": [
+              "premise-1",
+              "premise-2",
+              "premise-3",
+              "premise-4"
+            ],
+            "rationale": "These premises are necessary for the plot: Valentin's role, Flambeau's height, the congress setting, the cross, and Father Brown's identity.",
+            "status": "present"
+          },
+          "human": {
+            "source_heinlein_analysis_id": "chesterton__blue_cross-heinlein-v1",
+            "status": "present"
+          },
+          "per_premise": [
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-1",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-2",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-3",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-4",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            }
+          ],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 3,
+              "substantial": 0
+            },
+            "counted": 3,
+            "has": true
+          },
+          "today_reason": null,
+          "verdict_as_written": "qualifies"
+        },
+        "composition": {
+          "caveats": [
+            "Moderate independence: both sources are Wikipedia pages.",
+            "A search-result summary (not opened) gave June 1910 for the same appearance; it is not relied on.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1910-07",
+          "override": true,
+          "sources": [
+            {
+              "basis": "Two opened sources agree (2026-12-11): Wikipedia, The Blue Cross (short story), and Wikipedia, Father Brown: first published as 'Valentin Follows a Curious Trail' in The Saturday Evening Post, 23 July 1910, then as 'The Blue Cross' in The Story-Teller, September 1910. A publication month is an upper bound on composition. Accepted by the owner on 2026-12-11.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1910-07"
+            }
+          ]
+        },
+        "criterion_adjustments": [
+          {
+            "criterion": "essential",
+            "reason": "removed references to quarantined premises",
+            "removed_premise_ids": [
+              "premise-6"
+            ],
+            "status_after": "present",
+            "status_before": "present"
+          }
+        ],
+        "evidence_set_id": "sfes-56e3947f4c4e183f",
+        "existing_statuses": {
+          "causal": "absent",
+          "different": "absent",
+          "essential": "absent",
+          "human": "present",
+          "plausible": "present"
+        },
+        "failures": [],
+        "model_knowledge_cutoff": null,
+        "premise_quarantine": [
+          {
+            "premise": {
+              "claim": "Flambeau invented a portable pillar-box that he used to collect postal orders.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "incidental",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00003",
+              "premise_id": "premise-5",
+              "quote": "It was he who invented a portable pillar-box, which he put up at corners in quiet suburbs on the chance of strangers dropping postal orders into it.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "Author's creation",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "Father Brown is a Roman Catholic priest from Essex who carries several brown paper parcels.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00005",
+              "premise_id": "premise-6",
+              "quote": "There was a very short Roman Catholic priest going up from a small Essex village, and he had several brown paper parcels, which he was quite incapable of collecting.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "Author's creation",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          }
+        ],
+        "premises": [
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 960,
+              "quote": "For this was Valentin himself, the\n      head of the Paris police and the most famous investigator of the world;\n      and he was coming from Brussels to London to make the greatest arrest of\n      the century."
+            },
+            "claim": "Valentin is the head of the Paris police and travels from Brussels to London to arrest Flambeau.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-1",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "Author's creation",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 4165,
+              "quote": "There was one thing which Flambeau, with all his dexterity of disguise,\n      could not cover, and that was his singular height."
+            },
+            "claim": "Flambeau cannot disguise his height, which is greater than six feet.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-2",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "Author's creation",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 1179,
+              "quote": "Flambeau was in England. The police of three countries had tracked the\n      great criminal at last from Ghent to Brussels, from Brussels to the Hook\n      of Holland; and it was conjectured that he would take some advantage of\n      the unfamiliarity and confusion of the Eucharistic Congress, then taking\n      place in London."
+            },
+            "claim": "An Eucharistic Congress is taking place in London during the story.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "false",
+            "premise_id": "premise-3",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "Historical record",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 30509,
+              "quote": "Valentin had learned by his inquiries that morning that a Father\n      Brown from Essex was bringing up a silver cross with sapphires, a relic of\n      considerable value, to show some of the foreign priests at the congress."
+            },
+            "claim": "Father Brown possesses a silver cross with sapphires that he intends to show at the congress.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-4",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "Author's creation",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-56e3947f4c4e183f",
+          "prompt_hash": "4673d6a9cceebadf359d0cc4075261fc250cc0a92a52046107347d99fae41aa1",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 13972,
+            "output": 4619
+          }
+        },
+        "status": "complete",
+        "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "chesterton__blue_cross-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "Knight adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "Knight adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "Knight adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "Knight adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "Knight adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "Knight adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "Knight adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-56e3947f4c4e183f",
+        "failures": [
+          {
+            "kind": "InternalServerError",
+            "message": "Error code: 500 - {'error': {'message': 'error parsing tool call: raw=\\'{\"rubric_id\":\"knight-seven-v1\",\"knight_criteria\":[{\"criterion_id\":\"criterion_1\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_2\",\"status\":\"present\",\"evidence_ids\":[\"sfev-fb29bef8a89d39b2\"],\"rationale\":\"Microscopic photography of messages is a technological invention materially affecting plot.\"},{\"criterion_id\":\"criterion_3\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_4\",\"status\":\"present\",\"evidence_ids\":[\"sfev-c1fe7232a405ed2d\"],\"rationale\":\"Detective extrapolates that criminal will exploit chaos of upcoming event.\"},{\"criterion_id\":\"criterion_5\",\"status\":\"present\",\"evidence_ids\":[\"sfev-f60f280c207121da\"],\"rationale\":\"Detective uses height observation as systematic inference.\"},{\"criterion_id\":\"criterion_6\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_7\",\"status\":\"absent\"}]}}\\', err=invalid character \\'}\\' after top-level value', 'type': 'api_error', 'param': None, 'code': None}}",
+            "recoverable": true,
+            "stage": "knight"
+          }
+        ],
+        "interval": {
+          "definite_count": 0,
+          "possible_count": 0,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": null,
+            "source_run_id": null,
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-56e3947f4c4e183f",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 0,
+            "output": 0
+          }
+        },
+        "status": "failed",
+        "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "chesterton__blue_cross-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "novum-1",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-1",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-2",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-2",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-3",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-3",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-4",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-4",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-56e3947f4c4e183f",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-56e3947f4c4e183f",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 14353,
+            "output": 1809
+          }
+        },
+        "status": "complete",
+        "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-56e3947f4c4e183f",
+    "heinlein_analysis_id": "chesterton__blue_cross-heinlein-v1",
+    "heinlein_temporal_analysis_id": "chesterton__blue_cross-heinlein-temporal-v2",
+    "knight_analysis_id": null,
+    "suvin_novum_analysis_id": "chesterton__blue_cross-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-56e3947f4c4e183f",
+      "quarantined": [
+        {
+          "candidate": {
+            "confidence": 0.8,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "inquiry_or_scientific_method",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00009"
+            ],
+            "paraphrase": "The detective follows unusual clues.",
+            "quote": "He had already decided that in the universal darkness of his mind he could only follow the first odd finger that pointed; and this finger was odd enough.",
+            "raw_id": "e3",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        }
+      ],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 13796,
+            "paragraph_ids": [
+              "p00014"
+            ],
+            "start_char": 13627
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-262fb1940cd86da8",
+          "evidence_type": "character_reaction",
+          "paraphrase": "The waiter expresses surprise and denies intent.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e6",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "the waiter, when this irony grew clearer, stammeringly assured him that the establishment had certainly no such intention; it must be a most curious mistake."
+        },
+        {
+          "anchor": {
+            "end_char": 1508,
+            "paragraph_ids": [
+              "p00002"
+            ],
+            "start_char": 1351
+          },
+          "confidence": 0.85,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-c1fe7232a405ed2d",
+          "evidence_type": "extrapolative_consequence",
+          "paraphrase": "It is predicted that the criminal will exploit the chaos of an upcoming event.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e5",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "it was conjectured that he would take some advantage of the unfamiliarity and confusion of the Eucharistic Congress, then taking place in London."
+        },
+        {
+          "anchor": {
+            "end_char": 12420,
+            "paragraph_ids": [
+              "p00011"
+            ],
+            "start_char": 12244
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-d69d2432e9b2fcdf",
+          "evidence_type": "reader_facing_contrast",
+          "paraphrase": "The detective notices that a container labeled for sugar actually contains salt.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e7",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "he looked at the vessel from which the silvery powder had come; it was certainly a sugar-basin; as unmistakably meant for sugar as a champagne-bottle for champagne."
+        },
+        {
+          "anchor": {
+            "end_char": 1346,
+            "paragraph_ids": [
+              "p00002"
+            ],
+            "start_char": 1204
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-e39b3a6fd837f8ba",
+          "evidence_type": "temporal_or_spatial_displacement",
+          "paraphrase": "The criminal has moved across multiple European locations.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The police of three countries had tracked the great criminal at last from Ghent to Brussels, from Brussels to the Hook of Holland;"
+        },
+        {
+          "anchor": {
+            "end_char": 4293,
+            "paragraph_ids": [
+              "p00005"
+            ],
+            "start_char": 4165
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-f60f280c207121da",
+          "evidence_type": "inquiry_or_scientific_method",
+          "paraphrase": "The detective uses the criminal's height as a clue.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e2",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "There was one thing which Flambeau, with all his dexterity of disguise, could not cover, and that was his singular height."
+        },
+        {
+          "anchor": {
+            "end_char": 3348,
+            "paragraph_ids": [
+              "p00003"
+            ],
+            "start_char": 3231
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-fb29bef8a89d39b2",
+          "evidence_type": "scientific_or_technical_explanation",
+          "paraphrase": "The criminal hides messages using microscopic photography.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "by the extraordinary trick of photographing his messages infinitesimally small upon the slides of a microscope."
+        }
+      ],
+      "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "chesterton/blue_cross",
+  "partial_success": {
+    "completed_stages": [
+      "evidence",
+      "suvin_novum",
+      "heinlein",
+      "heinlein_temporal"
+    ],
+    "failed_stages": [
+      {
+        "kind": "InternalServerError",
+        "message": "Error code: 500 - {'error': {'message': 'error parsing tool call: raw=\\'{\"rubric_id\":\"knight-seven-v1\",\"knight_criteria\":[{\"criterion_id\":\"criterion_1\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_2\",\"status\":\"present\",\"evidence_ids\":[\"sfev-fb29bef8a89d39b2\"],\"rationale\":\"Microscopic photography of messages is a technological invention materially affecting plot.\"},{\"criterion_id\":\"criterion_3\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_4\",\"status\":\"present\",\"evidence_ids\":[\"sfev-c1fe7232a405ed2d\"],\"rationale\":\"Detective extrapolates that criminal will exploit chaos of upcoming event.\"},{\"criterion_id\":\"criterion_5\",\"status\":\"present\",\"evidence_ids\":[\"sfev-f60f280c207121da\"],\"rationale\":\"Detective uses height observation as systematic inference.\"},{\"criterion_id\":\"criterion_6\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_7\",\"status\":\"absent\"}]}}\\', err=invalid character \\'}\\' after top-level value', 'type': 'api_error', 'param': None, 'code': None}}",
+        "recoverable": true,
+        "stage": "knight"
+      }
+    ]
+  },
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b",
+  "story_path": "chesterton/blue_cross/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 11467,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2222,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_evidence",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "Wolf travels long distances quickly.",
+        "quote": "He was known to cover as high as a hundred and fifty miles, and after that he would average a hundred miles a day until caught.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "The narrator claims his songs can be transformed into natural phenomena.",
+        "quote": "I sing a song, and thanks to the magazine editors I transmute my song into a waft of the west wind sighing through our redwoods, into a murmur of waters over mossy stones that sings back to me another song than the one I sang and yet the same song wonderfully\u2014er\u2014transmuted.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "The narrator observes that Wolf has barked, indicating surprise.",
+        "quote": "The miracle had happened. Wolf had barked.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.75,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "Wolf becomes beloved companion after being tamed.",
+        "quote": "The man and woman loved the dog very much; perhaps this was because it had been such a task to win his love.",
+        "raw_id": "e4"
+      }
+    ]
+  }
+}
