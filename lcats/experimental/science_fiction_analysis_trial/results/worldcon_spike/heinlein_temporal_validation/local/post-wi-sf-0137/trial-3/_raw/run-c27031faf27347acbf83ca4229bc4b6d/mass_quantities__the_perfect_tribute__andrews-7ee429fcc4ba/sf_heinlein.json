@@ -1,0 +1,61 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 9865,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2527,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Lincoln's disappointment shows a human emotional problem.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-109b24a9dce60233"
+        ]
+      },
+      {
+        "confidence": 0.95,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "No new condition introduced; story set in real history.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Unclear if any new condition is essential to the plot.",
+        "status": "not_assessable",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "Causal link unclear without a new condition.",
+        "status": "ambiguous",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Violates established fact of applause; no new theory provided.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      }
+    ]
+  }
+}

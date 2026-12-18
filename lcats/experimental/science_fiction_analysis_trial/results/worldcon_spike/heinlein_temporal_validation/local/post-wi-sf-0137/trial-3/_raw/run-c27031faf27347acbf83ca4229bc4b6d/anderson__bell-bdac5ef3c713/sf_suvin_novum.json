@@ -1,0 +1,41 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 4300,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1364,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_suvin_novum",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "{\n  \"dominant_novum_id\": null,\n  \"novum_candidates\": [\n    {\n      \"id\": \"novum-bell-nonexistence\",\n      \"novelty\": \"absent\",\n      \"cognitive_validation\": \"absent\",\n      \"narrative_hegemony\": \"absent\",\n      \"rationale\": \"The disbelief that the bell does not exist (sfev-030eff0780f8d1b6) is a character reaction but offers no world\u2011altering change, no coherent explanatory system, and does not drive plot.\"\n    },\n    {\n      \"id\": \"novum-owl-explanation\",\n      \"novelty\": \"absent\",\n      \"cognitive_validation\": \"present\",\n      \"narrative_hegemony\": \"absent\",\n      \"rationale\": \"The owl explanation (sfev-1d85c8a7dbade031) provides a naturalistic model but is not world\u2011altering and does not influence narrative structure.\"\n    },\n    {\n      \"id\": \"novum-sea-view-expansion\",\n      \"novelty\": \"present\",\n      \"cognitive_validation\": \"absent\",\n      \"narrative_hegemony\": \"absent\",\n      \"rationale\": \"The sea view (sfev-d0e559f5719391b7) expands the setting but lacks a coherent system and does not alter core plot logic.\"\n    }\n  ]\n}",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "dominant_novum_id": null,
+    "novum_candidates": [
+      {
+        "cognitive_validation": "absent",
+        "id": "novum-bell-nonexistence",
+        "narrative_hegemony": "absent",
+        "novelty": "absent",
+        "rationale": "The disbelief that the bell does not exist (sfev-030eff0780f8d1b6) is a character reaction but offers no world\u2011altering change, no coherent explanatory system, and does not drive plot."
+      },
+      {
+        "cognitive_validation": "present",
+        "id": "novum-owl-explanation",
+        "narrative_hegemony": "absent",
+        "novelty": "absent",
+        "rationale": "The owl explanation (sfev-1d85c8a7dbade031) provides a naturalistic model but is not world\u2011altering and does not influence narrative structure."
+      },
+      {
+        "cognitive_validation": "absent",
+        "id": "novum-sea-view-expansion",
+        "narrative_hegemony": "absent",
+        "novelty": "present",
+        "rationale": "The sea view (sfev-d0e559f5719391b7) expands the setting but lacks a coherent system and does not alter core plot logic."
+      }
+    ]
+  }
+}

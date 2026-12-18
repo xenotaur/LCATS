@@ -1,0 +1,137 @@
+{
+  "analysis_id": "mass_quantities__a_bad_day_for_sales__leiber-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-3"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    },
+    {
+      "criterion": "causal",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-3"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 7,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "A newly developed silver\u2011green paint can foil radar.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00057",
+        "premise_id": "premise-3",
+        "quote": "(But way, way up, where the crowd could not see, the sky was darker still. Purple\u2011dark, with stars showing. And in that purple\u2011dark, a silver\u2011green something, the color of a bud, plunged down at better than three miles a second. The silver\u2011green was a newly developed paint that foiled radar.)",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Author's speculation, 1953-07",
+            "standing": "open",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Robie sells an intoxicating drink called Poppy Pop to adults.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00058",
+        "premise_id": "premise-5",
+        "quote": "Just give me a quarter or\u2014 in the case of adults, one dollar and a quarter; I'm licensed to dispense intoxicating liquors\u2014",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Author's speculation, 1953-07",
+            "standing": "open",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Robie can weigh customers.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00085",
+        "premise_id": "premise-8",
+        "quote": "Your weight, Robie said, is fifty\u2011four and one\u2011half pounds.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Author's speculation, 1953-07",
+            "standing": "open",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Robie scans for low obstructions and warns when moving.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00064",
+        "premise_id": "premise-11",
+        "quote": "He slowly scanned a full circle. There was nothing anywhere to interest his reference silhouettes. Yet whenever he tried to move, his under\u2011scanners warned him of low obstructions.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Author's speculation, 1953-07",
+            "standing": "open",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Robie sells polly\u2011lop candy.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00022",
+        "premise_id": "premise-12",
+        "quote": "The boy gingerly took the red polly\u2011lop from the neatly fashioned blunt metal claws, and began to unwrap it.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Author's speculation, 1953-07",
+            "standing": "open",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-2/_raw/run-9cff3fc7edcd4b12b8aa8ab7eb58d47c/mass_quantities__a_bad_day_for_sales__leiber-85ba265ca415/sf_heinlein_temporal.json",
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "title": "A Bad Day for Sales"
+}

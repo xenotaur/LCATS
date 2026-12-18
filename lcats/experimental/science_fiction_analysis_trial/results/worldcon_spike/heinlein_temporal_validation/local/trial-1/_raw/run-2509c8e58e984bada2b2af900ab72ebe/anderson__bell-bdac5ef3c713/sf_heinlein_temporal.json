@@ -1,0 +1,70 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 4423,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2132,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "rationale": "The human problem of searching for the source and the king\u2019s title is created by the new condition of the mysterious bell sound.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "rationale": "The mysterious bell sound and its source are central to the plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "A mysterious bell-like sound is heard in the town and forest that people cannot locate.",
+        "date": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "p1",
+        "quote": "People said \u201cThe Evening Bell is sounding, the sun is setting.\u201d For a strange wondrous tone was heard in the narrow streets of a large town.",
+        "timeline": []
+      },
+      {
+        "claim": "The sound originates from a very large owl in a hollow tree, not an actual bell.",
+        "date": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00004",
+        "premise_id": "p2",
+        "quote": "he said that the sound proceeded from a very large owl, in a hollow tree; a sort of learned owl, that continually knocked its head against the branches.",
+        "timeline": []
+      },
+      {
+        "claim": "The king offers a title of \u2018Universal Bell\u2011ringer\u2019 to whoever discovers the source of the sound.",
+        "date": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00003",
+        "premise_id": "p3",
+        "quote": "The king of the country was also observant of it, and vowed that he who could discover whence the sounds proceeded, should have the title of \u2018Universal Bell\u2011ringer,\u2019 even if it were not really a bell.",
+        "timeline": []
+      }
+    ]
+  }
+}

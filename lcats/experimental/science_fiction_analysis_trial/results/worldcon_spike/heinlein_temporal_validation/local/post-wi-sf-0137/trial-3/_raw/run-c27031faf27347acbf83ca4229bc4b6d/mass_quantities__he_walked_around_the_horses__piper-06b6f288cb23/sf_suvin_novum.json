@@ -1,0 +1,34 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13443,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1928,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_suvin_novum",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "dominant_novum_id": "",
+    "novum_candidates": [
+      {
+        "candidate_id": "c1",
+        "cognitive_validation": "not_assessable",
+        "description": "Bathurst's disappearance and reappearance (possible time slip)",
+        "narrative_hegemony": "not_assessable",
+        "novelty": "not_assessable"
+      },
+      {
+        "candidate_id": "c2",
+        "cognitive_validation": "absent",
+        "description": "Bathurst's alternate history claim that American independence succeeded and caused European turmoil",
+        "narrative_hegemony": "absent",
+        "novelty": "absent"
+      }
+    ]
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 18742,
+  "model": "gpt-oss:20b",
+  "output_tokens": 3947,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "text": "",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p3",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "rationale": "The human problem of investigation, fear, and potential doom arises from these new conditions.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p3",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "rationale": "These premises constitute the core supernatural and cult elements that drive the plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "An ancient cosmic entity named Cthulhu exists and is a Great Old One living in R'lyeh under the sea.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00017",
+        "premise_id": "p1",
+        "quote": "\"Cthulhu fhtagn\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00017)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Cultists chant the words 'Cthulhu' and 'R'lyeh' as part of their rituals.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00018",
+        "premise_id": "p2",
+        "quote": "\"Cthulhu\" and \"R'lyeh\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00018)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "A bas-relief depicting a monstrous figure with hieroglyphic writing exists.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00012",
+        "premise_id": "p3",
+        "quote": "\"The bas-relief was a rough rectangle less than an inch thick...\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00012)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "George Gammell Angell, professor at Brown University, died in winter 1926-27.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00010",
+        "premise_id": "p4",
+        "quote": "\"My knowledge of the thing began in the winter of 1926-27 with the death of my grand-uncle, George Gammell Angell\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Historical record (p00010)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "An article titled 'MYSTERY DERELICT FOUND AT SEA' appeared in the Sydney Bulletin on April 18, 1925.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00069",
+        "premise_id": "p5",
+        "quote": "\"MYSTERY DERELICT FOUND AT SEA\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00069)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The freighter Vigilant left Valparaiso on March 25th and was involved in an incident on April 12, 1925.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00073",
+        "premise_id": "p6",
+        "quote": "\"The Vigilant left Valparaiso March 25th...\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00073)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Legrasse found a stone idol in the swamp near New Orleans.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00030",
+        "premise_id": "p7",
+        "quote": "\"The figure, which was finally passed slowly from man to man for close and careful study...\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00030)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Cultists chant the phrase 'Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.'",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00035",
+        "premise_id": "p8",
+        "quote": "\" Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00035)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The cult believes that the idol of Cthulhu is a relic from an ancient civilization and that it can awaken the Great Old Ones.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00049",
+        "premise_id": "p9",
+        "quote": "\"The carven idol was great Cthulhu...\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00049)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The Great Old Ones can influence human dreams and are capable of awakening when stars align.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00055",
+        "premise_id": "p10",
+        "quote": "\"When the stars were right...\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Narrative claim (p00055)",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "attempt": 1,
+  "effective_max_tokens": 8192,
+  "outcome": "text_fallback",
+  "request": {
+    "max_tokens": 8192,
+    "model": "gpt-oss:20b",
+    "temperature": 0.0,
+    "tool_choice": {
+      "function": {
+        "name": "record_knight_adjudication"
+      },
+      "type": "function"
+    },
+    "tools": [
+      {
+        "function": {
+          "description": "Record seven independent Knight criterion decisions.",
+          "name": "record_knight_adjudication",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "knight_criteria": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "confidence": {
+                      "type": "number"
+                    },
+                    "counterevidence_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "criterion_id": {
+                      "enum": [
+                        "criterion_1",
+                        "criterion_2",
+                        "criterion_3",
+                        "criterion_4",
+                        "criterion_5",
+                        "criterion_6",
+                        "criterion_7"
+                      ],
+                      "type": "string"
+                    },
+                    "materiality": {
+                      "enum": [
+                        "central",
+                        "substantial",
+                        "incidental",
+                        "none"
+                      ],
+                      "type": "string"
+                    },
+                    "rationale": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "present",
+                        "ambiguous",
+                        "absent",
+                        "not_assessable"
+                      ],
+                      "type": "string"
+                    },
+                    "supporting_evidence_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "criterion_id",
+                    "status",
+                    "materiality",
+                    "supporting_evidence_ids",
+                    "counterevidence_ids",
+                    "rationale",
+                    "confidence"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "knight_criteria"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "request_source": "provider",
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_knight",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "version": "worldcon-spike-request-record-v1"
+}

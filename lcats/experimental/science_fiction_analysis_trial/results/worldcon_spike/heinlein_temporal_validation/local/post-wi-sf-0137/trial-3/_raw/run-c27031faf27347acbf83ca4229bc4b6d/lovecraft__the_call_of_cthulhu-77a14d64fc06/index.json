@@ -1,0 +1,37 @@
+{
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stages": {
+    "sf_evidence": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_evidence.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_evidence.json"
+    },
+    "sf_heinlein": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_heinlein.json",
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_heinlein_temporal.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_heinlein.json"
+    },
+    "sf_heinlein_temporal": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_heinlein_temporal.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_heinlein_temporal.json"
+    },
+    "sf_knight": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_knight.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_knight.json"
+    },
+    "sf_suvin_novum": {
+      "attempts": [
+        "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_suvin_novum.json"
+      ],
+      "selected": "/Users/centaur/Tempspace/Projects/LCATS/LCATS/.claude/worktrees/distracted-engelbart-270773/lcats/experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_suvin_novum.json"
+    }
+  },
+  "story_id": "lovecraft/the_call_of_cthulhu"
+}

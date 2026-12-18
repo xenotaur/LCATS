@@ -1,0 +1,69 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13800,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2949,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_evidence",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "text": "{\"evidence\":[{\"raw_id\":\"e1\",\"evidence_type\":\"storyworld_change\",\"quote\":\"It is many years now since this colossus of crime suddenly ceased keeping the world in a turmoil; and when he ceased, as they said after the death of Roland, there was a great quiet upon the earth.\",\"paragraph_ids\":[\"p00003\"],\"paraphrase\":\"The world becomes calm after Flambeau stops his crimes.\",\"confidence\":0.9},{\"raw_id\":\"e2\",\"evidence_type\":\"inquiry_or_scientific_method\",\"quote\":\"Instead of going to the right places\\u2014banks,\\u2014police stations,\\u2014rendezvous\\u2014he systematically went to the wrong places; knocked at every empty house, turned down every cul de sac, went up every lane blocked with rubbish, went round every crescent that led him uselessly out of the way.\",\"paragraph_ids\":[\"p00009\"],\"paraphrase\":\"The detective uses an unconventional search strategy by exploring wrong places.\",\"confidence\":0.85},{\"raw_id\":\"e3\",\"evidence_type\":\"character_reaction\",\"quote\":\"The waiter, when this irony grew clearer, stammeringly assured him that the establishment had certainly no such intention; it must be a most curious mistake.\",\"paragraph_ids\":[\"p00014\"],\"paraphrase\":\"The waiter reacts with confusion and denies any joke.\",\"confidence\":0.8},{\"raw_id\":\"e4\",\"evidence_type\":\"reader_facing_contrast\",\"quote\":\"The most incredible thing about miracles is that they happen.\",\"paragraph_ids\":[\"p00007\"],\"paraphrase\":\"Narrator contrasts miracles with expectation by stating they occur.\",\"confidence\":0.7},{\"raw_id\":\"e5\",\"evidence_type\":\"temporal_or_spatial_displacement\",\"quote\":\"The street they threaded was so narrow and shut in by shadows that when they came out unexpectedly into the void common and vast sky they were startled to find the evening still so light and clear.\",\"paragraph_ids\":[\"p00070\"],\"paraphrase\":\"Characters move from a narrow street to an open sky area.\",\"confidence\":0.8}]}",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00003"
+        ],
+        "paraphrase": "The world becomes calm after Flambeau stops his crimes.",
+        "quote": "It is many years now since this colossus of crime suddenly ceased keeping the world in a turmoil; and when he ceased, as they said after the death of Roland, there was a great quiet upon the earth.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00009"
+        ],
+        "paraphrase": "The detective uses an unconventional search strategy by exploring wrong places.",
+        "quote": "Instead of going to the right places\u2014banks,\u2014police stations,\u2014rendezvous\u2014he systematically went to the wrong places; knocked at every empty house, turned down every cul de sac, went up every lane blocked with rubbish, went round every crescent that led him uselessly out of the way.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00014"
+        ],
+        "paraphrase": "The waiter reacts with confusion and denies any joke.",
+        "quote": "The waiter, when this irony grew clearer, stammeringly assured him that the establishment had certainly no such intention; it must be a most curious mistake.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.7,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00007"
+        ],
+        "paraphrase": "Narrator contrasts miracles with expectation by stating they occur.",
+        "quote": "The most incredible thing about miracles is that they happen.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00070"
+        ],
+        "paraphrase": "Characters move from a narrow street to an open sky area.",
+        "quote": "The street they threaded was so narrow and shut in by shadows that when they came out unexpectedly into the void common and vast sky they were startled to find the evening still so light and clear.",
+        "raw_id": "e5"
+      }
+    ]
+  }
+}

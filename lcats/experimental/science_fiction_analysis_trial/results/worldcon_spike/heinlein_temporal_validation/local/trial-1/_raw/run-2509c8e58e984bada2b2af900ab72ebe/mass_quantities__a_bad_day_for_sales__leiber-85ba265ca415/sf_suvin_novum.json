@@ -1,0 +1,70 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5536,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1925,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_suvin_novum",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "text": "",
+  "title": "A Bad Day for Sales",
+  "tool_result": {
+    "dominant_novum_id": "Robie_mobile_sales_robot",
+    "novum_candidates": [
+      {
+        "cognitive_validation": {
+          "evidence_ids": [
+            "sfev-c909cb94220e57e2",
+            "sfev-2d6cc7cd05714702"
+          ],
+          "status": "present"
+        },
+        "estrangement_evidence": [
+          "sfev-bea40b4f7b3f1470",
+          "sfev-2d6cc7cd05714702",
+          "sfev-cbb5d5af3faed8d4"
+        ],
+        "narrative_hegemony": {
+          "evidence_ids": [
+            "sfev-bea40b4f7b3f1470",
+            "sfev-8c92d797488bdf5c"
+          ],
+          "status": "present"
+        },
+        "novelty": {
+          "evidence_ids": [
+            "sfev-bea40b4f7b3f1470"
+          ],
+          "status": "present"
+        },
+        "novum_id": "Robie_mobile_sales_robot"
+      },
+      {
+        "cognitive_validation": {
+          "evidence_ids": [],
+          "status": "absent"
+        },
+        "estrangement_evidence": [
+          "sfev-cbb5d5af3faed8d4"
+        ],
+        "narrative_hegemony": {
+          "evidence_ids": [
+            "sfev-cbb5d5af3faed8d4"
+          ],
+          "status": "present"
+        },
+        "novelty": {
+          "evidence_ids": [
+            "sfev-cbb5d5af3faed8d4"
+          ],
+          "status": "present"
+        },
+        "novum_id": "Silver_green_bud_explosion"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "failure_kind": "ValueError",
+  "failure_message": "premise paragraph_id 'p003' is unknown",
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/trial-1/_raw/run-2509c8e58e984bada2b2af900ab72ebe/mass_quantities__a_case_of_sunburn__fontenay-3d1cc06b90a0/sf_heinlein_temporal.json",
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "title": "A Case of Sunburn",
+  "tool_result": null
+}

@@ -1,0 +1,88 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 14353,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1809,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_suvin_novum",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "text": "",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": {
+    "dominant_novum_id": "",
+    "novum_candidates": [
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": {
+          "cognitive_validation": [
+            "sfev-fb29bef8a89d39b2"
+          ],
+          "narrative_hegemony": [
+            "sfev-fb29bef8a89d39b2"
+          ],
+          "novelty": [
+            "sfev-fb29bef8a89d39b2"
+          ]
+        },
+        "id": "microscopic-photos",
+        "narrative_hegemony": "absent",
+        "novelty": "absent"
+      },
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": {
+          "cognitive_validation": [
+            "sfev-262fb1940cd86da8"
+          ],
+          "narrative_hegemony": [
+            "sfev-262fb1940cd86da8"
+          ],
+          "novelty": [
+            "sfev-262fb1940cd86da8"
+          ]
+        },
+        "id": "salt-in-coffee",
+        "narrative_hegemony": "absent",
+        "novelty": "absent"
+      },
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": {
+          "cognitive_validation": [
+            "sfev-f60f280c207121da"
+          ],
+          "narrative_hegemony": [
+            "sfev-f60f280c207121da"
+          ],
+          "novelty": [
+            "sfev-f60f280c207121da"
+          ]
+        },
+        "id": "height-clue",
+        "narrative_hegemony": "absent",
+        "novelty": "absent"
+      },
+      {
+        "cognitive_validation": "present",
+        "evidence_ids": {
+          "cognitive_validation": [
+            "sfev-e39b3a6fd837f8ba"
+          ],
+          "narrative_hegemony": [
+            "sfev-e39b3a6fd837f8ba"
+          ],
+          "novelty": [
+            "sfev-e39b3a6fd837f8ba"
+          ]
+        },
+        "id": "temporal-displacement",
+        "narrative_hegemony": "absent",
+        "novelty": "absent"
+      }
+    ]
+  }
+}

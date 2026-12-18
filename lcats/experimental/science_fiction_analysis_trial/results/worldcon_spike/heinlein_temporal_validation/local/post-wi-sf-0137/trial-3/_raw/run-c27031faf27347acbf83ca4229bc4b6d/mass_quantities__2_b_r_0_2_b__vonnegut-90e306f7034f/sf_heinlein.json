@@ -1,0 +1,70 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 6239,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1769,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "text": "",
+  "title": "2 B R 0 2 B",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "Story introduces disease/aging elimination and absence of prisons, slums etc., showing conditions different from here-and-now.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-450dba40c35e7641",
+          "sfev-d77c824c254bde46"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "These new conditions are central to plot (population control, father\u2019s decision).",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-450dba40c35e7641",
+          "sfev-d77c824c254bde46"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Father\u2019s act of killing doctor and others is a human problem.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-8aa882020429cfa8"
+        ]
+      },
+      {
+        "confidence": 0.4,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "No supplied evidence directly links new conditions to the human problem.",
+        "status": "not_assessable",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Elimination of disease/aging and societal changes are plausible within speculative framework.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-450dba40c35e7641",
+          "sfev-d77c824c254bde46"
+        ]
+      }
+    ]
+  }
+}

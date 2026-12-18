@@ -1,0 +1,109 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13561,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2183,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "rationale": "Bathurst's disappearance, forged papers, and death drive the political intrigue.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "rationale": "These premises are central to the story\u2019s conflict.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "In November 1809, Benjamin Bathurst vanished after stepping out of sight at an inn in Perleburg.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "p1",
+        "quote": "\"In November 1809, an Englishman named Benjamin Bathurst vanished, inexplicably and utterly.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Bathurst was traveling as the British envoy to the court of Austria, en route from Vienna to Hamburg.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "p2",
+        "quote": "\"He was en route to Hamburg from Vienna, where he had been serving as his government's envoy to the court of what Napoleon had left of the Austrian Empire.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The papers in Bathurst's dispatch case, including a safe\u2011conduct letter signed by Baron Stein, are forged.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00117",
+        "premise_id": "p3",
+        "quote": "\"When the letter was uncovered and shown to him, his surprise and horror were such as would require the pen of a Goethe or a Schiller to describe, and he denied categorically ever having seen the document before.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The American Patriots won independence and established a republic, altering the course of European history.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00101",
+        "premise_id": "p4",
+        "quote": "\"The whole mess is the result of the victory of the rebellious colonists in North America, and their blasted republic.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "historical record",
+            "standing": "contradicted",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5028,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1806,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "text": "",
+  "title": "A Bad Day for Sales",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00004"
+        ],
+        "paraphrase": "Robie represents an evolution from stationary vending machines to mobile sales robots.",
+        "quote": "For Robie was the logical conclusion of the development of vending machines.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00057"
+        ],
+        "paraphrase": "The silver\u2011green bud uses paint designed to evade radar detection.",
+        "quote": "The silver-green was a newly developed paint that foiled radar.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00060"
+        ],
+        "paraphrase": "An explosion causes people\u2019s clothing to combust and turn into flames.",
+        "quote": "The crowd around Robie bloomed, too. Their clothes puffed into petals of flame.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00020"
+        ],
+        "paraphrase": "The boy reacts with a physical recoil when approached by Robie.",
+        "quote": "The boy jerked back.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.7,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00056"
+        ],
+        "paraphrase": "The narrative contrasts a vibrant cityscape with an unusually dark sky.",
+        "quote": "It was wonderful to be alive and watching Robie on such an exciting day. Alive and amused in the fresh, weather-controlled air between the lines of bright skyscrapers with their winking windows and under a sky so blue you could almost call it dark.",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00006"
+        ],
+        "paraphrase": "Robie uses radar to assess crowd density before proceeding.",
+        "quote": "Robie radared the crowd, found that it surrounded him solidly, and stopped.",
+        "raw_id": "e6"
+      }
+    ]
+  }
+}

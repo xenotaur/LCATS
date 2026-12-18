@@ -1,0 +1,135 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 11743,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4030,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "text": "",
+  "title": "A Case of Sunburn",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5",
+        "premise-6",
+        "premise-7",
+        "premise-8"
+      ],
+      "rationale": "New conditions create the conflict and drive actions.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5",
+        "premise-6",
+        "premise-7",
+        "premise-8"
+      ],
+      "rationale": "These premises are essential to the story\u2019s setting and plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "Marscorp had held a monopoly on space travel between Earth and Mars since the first Martian colony was established at Mars City in the Earth year 1985.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00056",
+        "premise_id": "premise-1",
+        "quote": "Marscorp had held a monopoly on space travel between Earth and Mars since the first Martian colony was established at Mars City in the Earth year 1985.",
+        "timeline": []
+      },
+      {
+        "claim": "G-boats are heavy duty rockets that can travel to Phobos, Mars' inner moon and back to Earth.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00032",
+        "premise_id": "premise-2",
+        "quote": "In the lighted circle of the spaceport area three stubby, two-stage gravity-boats sat upright, about a hundred yards apart. These were the heavy duty rockets that plied back and forth to Phobos, Mars' inner moon and Marscorp's natural space station, entering the planetary atmosphere of Mars where spaceships could not go.",
+        "timeline": []
+      },
+      {
+        "claim": "The Egg is an experimental laboratory and auxiliary power station orbiting Mars.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00021",
+        "premise_id": "premise-3",
+        "quote": "It's an experimental laboratory and an auxiliary power station, and they've been experimenting with it as an auxiliary power station.",
+        "timeline": []
+      },
+      {
+        "claim": "During Earth-sun conjunctions, the blue mist of Mars dissipates, causing severe sunburn for those on surface.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00029",
+        "premise_id": "premise-4",
+        "quote": "There's an Earth-sun conjunction coming up. Every time the Earth swings between Mars and the sun, everybody on Mars gets a bad sunburn.",
+        "timeline": []
+      },
+      {
+        "claim": "Marscorp is the Official Government of Mars, controlling space travel.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00056",
+        "premise_id": "premise-5",
+        "quote": "Marscorp also was the OGM\u2014 the Official Government of Mars, or, as the colonists read the initials, 'Old Greedy Marscorp'.",
+        "timeline": []
+      },
+      {
+        "claim": "The Charax Rebels are a rebellion against Marscorp.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00057",
+        "premise_id": "premise-6",
+        "quote": "Gradually, the Rebels had invested much of the Hadriacum Lowland with its dome-farms and had captured Regina, another of the planet's six dome-cities.",
+        "timeline": []
+      },
+      {
+        "claim": "Plan Blue involves capturing The Egg and towing it into Earthward orbit.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00020",
+        "premise_id": "premise-7",
+        "quote": "Our job is to capture a Marscorp G-boat, get to that spaceship, capture The Egg and tow it into an Earthward orbit.",
+        "timeline": []
+      },
+      {
+        "claim": "Groundcars are used for transport on Mars.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-8",
+        "quote": "another groundcar appeared among the dunes to the south and approached the little group of men.",
+        "timeline": []
+      }
+    ]
+  }
+}

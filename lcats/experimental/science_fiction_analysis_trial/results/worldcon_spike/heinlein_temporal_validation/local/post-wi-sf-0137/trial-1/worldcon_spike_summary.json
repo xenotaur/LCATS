@@ -1,0 +1,364 @@
+{
+  "backend_kind": "openai-compatible",
+  "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+  "decision": "proceed_with_limitations",
+  "manifest_path": "experimental/science_fiction_analysis_trial/manifests/heinlein_temporal_validation_manifest.json",
+  "mode": "canary",
+  "model": "gpt-oss:20b",
+  "output_root": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1",
+  "plan": {
+    "approve_full_sample": false,
+    "approve_paid": false,
+    "backend_kind": "openai-compatible",
+    "base_url": "http://localhost:11435/v1",
+    "budget_usd": 0.0,
+    "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+    "composition_dates": {
+      "path": "experimental/science_fiction_analysis_trial/heinlein_temporal_validation_dates.json",
+      "sha256": "3c862e4643affe9ede1eb7b7119029b05a41e476f7d6ab6e395ebfe01704b2b8",
+      "stories_with_dates": [
+        "mass_quantities/2_b_r_0_2_b__vonnegut",
+        "anderson/bell",
+        "chesterton/blue_cross",
+        "london/brown_wolf",
+        "mass_quantities/a_case_of_sunburn__fontenay",
+        "mass_quantities/a_bad_day_for_sales__leiber",
+        "lovecraft/the_call_of_cthulhu",
+        "mass_quantities/the_perfect_tribute__andrews",
+        "mass_quantities/he_walked_around_the_horses__piper"
+      ],
+      "stories_without_dates": [],
+      "unknown_story_ids": []
+    },
+    "cumulative_budget_usd": 0.0,
+    "estimated_cost_usd": 0.0,
+    "estimated_story_cost_usd": 0.0,
+    "include_heinlein": true,
+    "include_heinlein_temporal": true,
+    "manifest_fingerprint": "7d994ce7fb2d6984b96c7ddb560ee1b272fdaf1e638fc911e5e33bf7b63f570b",
+    "max_stories": 9,
+    "max_tokens": 8192,
+    "mode": "canary",
+    "model": "gpt-oss:20b",
+    "output_root": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1",
+    "paid_model_calls_authorized": false,
+    "prior_spend_usd": 0.0,
+    "resume": false,
+    "retry_policy": {
+      "backoff": "bounded_exponential_0.25_to_2.0_seconds",
+      "content_filter": "never",
+      "deterministic_validation": "never",
+      "transient_provider_or_network": "once",
+      "truncation": "once_with_doubled_max_tokens"
+    },
+    "story_count": 9,
+    "story_ids": [
+      "mass_quantities/2_b_r_0_2_b__vonnegut",
+      "anderson/bell",
+      "chesterton/blue_cross",
+      "london/brown_wolf",
+      "mass_quantities/a_case_of_sunburn__fontenay",
+      "mass_quantities/a_bad_day_for_sales__leiber",
+      "lovecraft/the_call_of_cthulhu",
+      "mass_quantities/the_perfect_tribute__andrews",
+      "mass_quantities/he_walked_around_the_horses__piper"
+    ],
+    "temperature": 0.0
+  },
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "source_worldcon_manifest": "experiments/05_metadata_genre_prefilter/results/full_scan/genre_balanced_manifest.jsonl",
+  "status": "failed",
+  "stories": [
+    {
+      "dominant_novum_id": null,
+      "failure_kind": null,
+      "failure_message": null,
+      "heinlein_temporal_category": "evergreen",
+      "heinlein_temporal_premises": {
+        "kept": 9,
+        "quarantined": 5
+      },
+      "heinlein_temporal_verdict": "indeterminate",
+      "input_tokens": 33571,
+      "knight_interval": {
+        "definite_count": 5,
+        "possible_count": 5,
+        "total_count": 7
+      },
+      "latency_seconds": 575.914,
+      "output_tokens": 14099,
+      "qualified_novum_count": 0,
+      "quarantine_path": null,
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/mass_quantities__2_b_r_0_2_b__vonnegut-90e306f7034f",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/mass_quantities/2_b_r_0_2_b__vonnegut/science-fiction.json",
+      "status": "complete",
+      "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+      "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+      "title": "2 B R 0 2 B"
+    },
+    {
+      "dominant_novum_id": null,
+      "failure_kind": null,
+      "failure_message": null,
+      "heinlein_interval": {
+        "definite_count": 2,
+        "possible_count": 2,
+        "total_count": 5
+      },
+      "heinlein_temporal_category": "not_applicable",
+      "heinlein_temporal_premises": {
+        "kept": 0,
+        "quarantined": 6
+      },
+      "heinlein_temporal_verdict": "does_not_qualify",
+      "heinlein_verdict": "does_not_qualify",
+      "input_tokens": 21736,
+      "knight_interval": {
+        "definite_count": 0,
+        "possible_count": 1,
+        "total_count": 7
+      },
+      "latency_seconds": 323.589,
+      "output_tokens": 8736,
+      "qualified_novum_count": 0,
+      "quarantine_path": null,
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/anderson__bell-bdac5ef3c713",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/anderson/bell/science-fiction.json",
+      "status": "complete",
+      "story_id": "anderson/bell",
+      "story_path": "anderson/bell/story.json",
+      "title": "Anderson - The Bell"
+    },
+    {
+      "dominant_novum_id": null,
+      "failure_kind": null,
+      "failure_message": null,
+      "heinlein_temporal_category": "evergreen",
+      "heinlein_temporal_premises": {
+        "kept": 1,
+        "quarantined": 4
+      },
+      "heinlein_temporal_verdict": "indeterminate",
+      "input_tokens": 68718,
+      "knight_interval": {
+        "definite_count": 3,
+        "possible_count": 3,
+        "total_count": 7
+      },
+      "latency_seconds": 476.753,
+      "output_tokens": 7451,
+      "qualified_novum_count": 0,
+      "quarantine_path": null,
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/chesterton__blue_cross-f460a410e166",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/chesterton/blue_cross/science-fiction.json",
+      "status": "complete",
+      "story_id": "chesterton/blue_cross",
+      "story_path": "chesterton/blue_cross/story.json",
+      "title": "Chesterton - The Blue Cross"
+    },
+    {
+      "dominant_novum_id": null,
+      "failure_kind": null,
+      "failure_message": null,
+      "heinlein_interval": {
+        "definite_count": 4,
+        "possible_count": 5,
+        "total_count": 5
+      },
+      "heinlein_temporal_category": "not_applicable",
+      "heinlein_temporal_premises": {
+        "kept": 3,
+        "quarantined": 3
+      },
+      "heinlein_temporal_verdict": "indeterminate",
+      "heinlein_verdict": "indeterminate",
+      "input_tokens": 61399,
+      "knight_interval": {
+        "definite_count": 0,
+        "possible_count": 0,
+        "total_count": 7
+      },
+      "latency_seconds": 572.604,
+      "output_tokens": 11254,
+      "qualified_novum_count": 0,
+      "quarantine_path": null,
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/london__brown_wolf-f99f231f3e2c",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/london/brown_wolf/science-fiction.json",
+      "status": "complete",
+      "story_id": "london/brown_wolf",
+      "story_path": "london/brown_wolf/story.json",
+      "title": "London - Brown Wolf"
+    },
+    {
+      "dominant_novum_id": null,
+      "failure_kind": "TruncatedResponseError",
+      "failure_message": "OpenAI response for model 'gpt-oss:20b' was truncated at the max_tokens limit (16384) before the tool call for 'record_science_fiction_evidence' finished generating; its arguments may be incomplete or invalid JSON.",
+      "input_tokens": 23704,
+      "knight_interval": null,
+      "latency_seconds": 2065.775,
+      "output_tokens": 24576,
+      "qualified_novum_count": null,
+      "quarantine_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_quarantine/run-fd5cf525b750413281fddf5d3b865ba5/mass_quantities__a_case_of_sunburn__fontenay-3d1cc06b90a0/story.json",
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/mass_quantities__a_case_of_sunburn__fontenay-3d1cc06b90a0/sf_evidence-backend-error-attempt-2.json",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": null,
+      "status": "failed",
+      "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+      "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+      "title": "A Case of Sunburn"
+    },
+    {
+      "dominant_novum_id": null,
+      "failure_kind": null,
+      "failure_message": null,
+      "heinlein_interval": {
+        "definite_count": 5,
+        "possible_count": 5,
+        "total_count": 5
+      },
+      "heinlein_temporal_category": "evergreen",
+      "heinlein_temporal_premises": {
+        "kept": 7,
+        "quarantined": 5
+      },
+      "heinlein_temporal_verdict": "qualifies",
+      "heinlein_verdict": "qualifies",
+      "input_tokens": 28208,
+      "knight_interval": {
+        "definite_count": 5,
+        "possible_count": 5,
+        "total_count": 7
+      },
+      "latency_seconds": 479.717,
+      "output_tokens": 14121,
+      "qualified_novum_count": 0,
+      "quarantine_path": null,
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/mass_quantities__a_bad_day_for_sales__leiber-85ba265ca415",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/mass_quantities/a_bad_day_for_sales__leiber/science-fiction.json",
+      "status": "complete",
+      "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+      "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+      "title": "A Bad Day for Sales"
+    },
+    {
+      "dominant_novum_id": null,
+      "failure_kind": "TruncatedResponseError",
+      "failure_message": "OpenAI response for model 'gpt-oss:20b' was truncated at the max_tokens limit (16384) before the tool call for 'record_science_fiction_evidence' finished generating; its arguments may be incomplete or invalid JSON.",
+      "input_tokens": 37248,
+      "knight_interval": null,
+      "latency_seconds": 797.448,
+      "output_tokens": 22336,
+      "qualified_novum_count": null,
+      "quarantine_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_quarantine/run-fd5cf525b750413281fddf5d3b865ba5/lovecraft__the_call_of_cthulhu-77a14d64fc06/story.json",
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/lovecraft__the_call_of_cthulhu-77a14d64fc06/sf_evidence-backend-error-attempt-2.json",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": null,
+      "status": "failed",
+      "story_id": "lovecraft/the_call_of_cthulhu",
+      "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+      "title": "The Call of Cthulhu by H. P. Lovecraft"
+    },
+    {
+      "dominant_novum_id": null,
+      "failure_kind": null,
+      "failure_message": null,
+      "heinlein_interval": {
+        "definite_count": 2,
+        "possible_count": 2,
+        "total_count": 5
+      },
+      "heinlein_temporal_category": "undetermined",
+      "heinlein_temporal_premises": {
+        "kept": 6,
+        "quarantined": 2
+      },
+      "heinlein_temporal_verdict": "indeterminate",
+      "heinlein_verdict": "does_not_qualify",
+      "input_tokens": 50492,
+      "knight_interval": {
+        "definite_count": 0,
+        "possible_count": 0,
+        "total_count": 7
+      },
+      "latency_seconds": 460.188,
+      "output_tokens": 11279,
+      "qualified_novum_count": 0,
+      "quarantine_path": null,
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/mass_quantities__the_perfect_tribute__andrews-7ee429fcc4ba",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/mass_quantities/the_perfect_tribute__andrews/science-fiction.json",
+      "status": "complete",
+      "story_id": "mass_quantities/the_perfect_tribute__andrews",
+      "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+      "title": "The Perfect Tribute"
+    },
+    {
+      "dominant_novum_id": null,
+      "failure_kind": null,
+      "failure_message": null,
+      "heinlein_interval": {
+        "definite_count": 4,
+        "possible_count": 5,
+        "total_count": 5
+      },
+      "heinlein_temporal_category": "undetermined",
+      "heinlein_temporal_premises": {
+        "kept": 3,
+        "quarantined": 4
+      },
+      "heinlein_temporal_verdict": "indeterminate",
+      "heinlein_verdict": "indeterminate",
+      "input_tokens": 70879,
+      "knight_interval": {
+        "definite_count": 3,
+        "possible_count": 3,
+        "total_count": 7
+      },
+      "latency_seconds": 671.251,
+      "output_tokens": 15712,
+      "qualified_novum_count": 0,
+      "quarantine_path": null,
+      "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/mass_quantities__he_walked_around_the_horses__piper-06b6f288cb23",
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "sidecar_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/mass_quantities/he_walked_around_the_horses__piper/science-fiction.json",
+      "status": "complete",
+      "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+      "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+      "title": "He Walked Around the Horses"
+    }
+  ],
+  "totals": {
+    "complete": 7,
+    "cumulative_estimated_cost_usd": 0.0,
+    "estimated_cost_usd": 0.0,
+    "failed": 2,
+    "heinlein_temporal_categories": {
+      "evergreen": 3,
+      "fails_when_written": 0,
+      "not_applicable": 2,
+      "overtaken": 0,
+      "plausible_only_in_retrospect": 0,
+      "plausible_when_written_today_undetermined": 0,
+      "unavailable": 2,
+      "undetermined": 2
+    },
+    "heinlein_verdicts": {
+      "does_not_qualify": 2,
+      "indeterminate": 2,
+      "qualifies": 1,
+      "unavailable": 4
+    },
+    "input_tokens": 395955,
+    "latency_seconds": 6423.239,
+    "output_tokens": 129564,
+    "prior_spend_usd": 0.0,
+    "stories": 9
+  },
+  "version": "worldcon-knight-novum-spike-summary-v1",
+  "work_item": "WI-SF-0131"
+}

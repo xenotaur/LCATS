@@ -1,0 +1,628 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "anderson__bell-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 1.0,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "No new invention or condition introduced.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 1.0,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Story lacks any new essential condition.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "Children's disbelief shows human curiosity.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-a6ef963f81c7d829",
+                "evidence_set_id": "sfes-13d3a24a29e8627a"
+              }
+            ]
+          },
+          {
+            "confidence": 1.0,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "No new condition to cause problem.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "Owl explanation aligns with natural facts.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-e5f8c6f27dae15a7",
+                "evidence_set_id": "sfes-13d3a24a29e8627a"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-13d3a24a29e8627a",
+        "failures": [],
+        "interval": {
+          "definite_count": 2,
+          "possible_count": 2,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-13d3a24a29e8627a",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 4611,
+            "output": 1299
+          }
+        },
+        "status": "complete",
+        "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea",
+        "verdict": "does_not_qualify"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "anderson__bell-heinlein-temporal-v2",
+        "assessment": {
+          "category": "not_applicable",
+          "causal_as_written": {
+            "premise_ids": [],
+            "rationale": "The mysterious bell sound creates the human problem of searching for its source and motivates the king’s offer.",
+            "status": "ambiguous"
+          },
+          "comparison_with_existing": [
+            {
+              "criterion_id": "essential",
+              "existing": "absent",
+              "temporal": "ambiguous"
+            },
+            {
+              "criterion_id": "causal",
+              "existing": "absent",
+              "temporal": "ambiguous"
+            }
+          ],
+          "condition": null,
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "absent",
+          "essential_as_written": {
+            "premise_ids": [],
+            "rationale": "The existence of a strange bell-like tone heard in the town and forest is an essential new condition that drives the plot.",
+            "status": "ambiguous"
+          },
+          "human": {
+            "source_heinlein_analysis_id": "anderson__bell-heinlein-v1",
+            "status": "present"
+          },
+          "per_premise": [],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 0,
+              "substantial": 0
+            },
+            "counted": 0,
+            "has": false
+          },
+          "today_reason": null,
+          "verdict_as_written": "does_not_qualify"
+        },
+        "composition": {
+          "caveats": [
+            "The date is for the Danish original, Klokken; the corpus text is an English translation inside a collection (Gutenberg 1597) with no translation date.",
+            "Later editions (1849, 1863) are not the first publication.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1845-05",
+          "override": true,
+          "sources": [
+            {
+              "basis": "Two opened sources agree (2026-12-11): the H.C. Andersen Centre register entry for The Bell (andersen.sdu.dk), printed in Maanedsskrift for Børn, volume 1, issue 3, pages 100-107, 'Udkom Maj' (appeared in May) 1845; Wikipedia, Hans Christian Andersen bibliography, 'The Bell | Klokken | May 1845', where the year is that of the first Danish edition. A publication month is an upper bound on composition. Accepted by the owner on 2026-12-11.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1845-05"
+            }
+          ]
+        },
+        "criterion_adjustments": [
+          {
+            "criterion": "essential",
+            "reason": "every premise this present criterion cited was quarantined, so it is recorded as ambiguous",
+            "removed_premise_ids": [
+              "premise-1"
+            ],
+            "status_after": "ambiguous",
+            "status_before": "present"
+          },
+          {
+            "criterion": "causal",
+            "reason": "every premise this present criterion cited was quarantined, so it is recorded as ambiguous",
+            "removed_premise_ids": [
+              "premise-1"
+            ],
+            "status_after": "ambiguous",
+            "status_before": "present"
+          }
+        ],
+        "evidence_set_id": "sfes-13d3a24a29e8627a",
+        "existing_statuses": {
+          "causal": "absent",
+          "different": "absent",
+          "essential": "absent",
+          "human": "present",
+          "plausible": "present"
+        },
+        "failures": [],
+        "model_knowledge_cutoff": null,
+        "premise_quarantine": [
+          {
+            "premise": {
+              "claim": "A strange wondrous tone was heard in the narrow streets of a large town, like the sound of a church-bell.",
+              "date": null,
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00001",
+              "premise_id": "premise-1",
+              "quote": "A strange wondrous tone was heard in the narrow streets of a large town, like the sound of a church-bell.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "Andersen's story, 1845",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "premise has unexpected keys: ['date']"
+          },
+          {
+            "premise": {
+              "claim": "It was as if the tones came from a church in the still forest.",
+              "date": null,
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00002",
+              "premise_id": "premise-2",
+              "quote": "It was as if the tones came from a church in the still forest;",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "Andersen's story, 1845",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "premise has unexpected keys: ['date']"
+          },
+          {
+            "premise": {
+              "claim": "The sound proceeded from a very large owl, in a hollow tree.",
+              "date": null,
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "substantial",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00004",
+              "premise_id": "premise-3",
+              "quote": "The sound proceeded from a very large owl, in a hollow tree;",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "Andersen's story, 1845",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "premise has unexpected keys: ['date']"
+          },
+          {
+            "premise": {
+              "claim": "From the wood was borne towards them the sounds of the unknown bell with wonderful distinctness.",
+              "date": null,
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00005",
+              "premise_id": "premise-4",
+              "quote": "From the wood was borne towards them the sounds of the unknown bell with wonderful distinctness.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "Andersen's story, 1845",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "premise has unexpected keys: ['date']"
+          },
+          {
+            "premise": {
+              "claim": "In reality the bell does not exist; it is only a fancy that people have taken into their heads!",
+              "date": null,
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "substantial",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00007",
+              "premise_id": "premise-5",
+              "quote": "In reality the bell does not exist; it is only a fancy that people have taken into their heads!",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "Andersen's story, 1845",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "premise has unexpected keys: ['date']"
+          },
+          {
+            "premise": {
+              "claim": "There hung a small bell on the little house made of branches.",
+              "date": null,
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00010",
+              "premise_id": "premise-6",
+              "quote": "There hung a small bell.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "Andersen's story, 1845",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "premise has unexpected keys: ['date']"
+          }
+        ],
+        "premises": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-13d3a24a29e8627a",
+          "prompt_hash": "4673d6a9cceebadf359d0cc4075261fc250cc0a92a52046107347d99fae41aa1",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 4611,
+            "output": 2972
+          }
+        },
+        "status": "complete",
+        "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "anderson__bell-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "The narrative includes an inquiry where a character proposes that the bell sound originates from a large owl. This suggests a hypothesis but lacks systematic observation, testing, or measurement typical of scientific method.",
+            "status": "ambiguous",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-13d3a24a29e8627a",
+        "failures": [],
+        "interval": {
+          "definite_count": 0,
+          "possible_count": 1,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-13d3a24a29e8627a",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 4467,
+            "output": 1441
+          }
+        },
+        "status": "complete",
+        "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "anderson__bell-suvin-v1",
+        "candidates": [],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-13d3a24a29e8627a",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-13d3a24a29e8627a",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 4304,
+            "output": 787
+          }
+        },
+        "status": "complete",
+        "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-13d3a24a29e8627a",
+    "heinlein_analysis_id": "anderson__bell-heinlein-v1",
+    "heinlein_temporal_analysis_id": "anderson__bell-heinlein-temporal-v2",
+    "knight_analysis_id": "anderson__bell-knight-v1",
+    "suvin_novum_analysis_id": "anderson__bell-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-13d3a24a29e8627a",
+      "quarantined": [
+        {
+          "candidate": {
+            "confidence": 0.8,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "character_reaction",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00014"
+            ],
+            "paraphrase": "The poor boy suffered injuries from thorns.",
+            "quote": "the poor boy ... scratched his face and hands and feet till they bled.",
+            "raw_id": "e4",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        }
+      ],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 4886,
+            "paragraph_ids": [
+              "p00007"
+            ],
+            "start_char": 4767
+          },
+          "confidence": 0.85,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-a6ef963f81c7d829",
+          "evidence_type": "character_reaction",
+          "paraphrase": "The children expressed disbelief that the bell was real.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e2",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Now we are there! In reality the bell does not exist; it is only a fancy that people have taken into their heads!"
+        },
+        {
+          "anchor": {
+            "end_char": 7031,
+            "paragraph_ids": [
+              "p00012"
+            ],
+            "start_char": 6854
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-d0ef4bdf70da2b64",
+          "evidence_type": "character_reaction",
+          "paraphrase": "The narrator described a heightened auditory experience.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e3",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "the deep sound of the bell rose louder; it was almost as if an organ were accompanying it, and the tones came from the left hand, the side where the heart is placed."
+        },
+        {
+          "anchor": {
+            "end_char": 2666,
+            "paragraph_ids": [
+              "p00004"
+            ],
+            "start_char": 2493
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-e5f8c6f27dae15a7",
+          "evidence_type": "inquiry_or_scientific_method",
+          "paraphrase": "He offered an explanation attributing the bell sound to an owl.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "However, he said that the sound proceeded from a very large owl, in a hollow tree; a sort of learned owl, that continually knocked its head against the branches."
+        }
+      ],
+      "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "anderson/bell",
+  "partial_success": null,
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea",
+  "story_path": "anderson/bell/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12212,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1837,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [],
+      "rationale": "No premises identified",
+      "status": "absent"
+    },
+    "essential": {
+      "premise_ids": [],
+      "rationale": "No premises identified",
+      "status": "absent"
+    },
+    "premises": []
+  }
+}

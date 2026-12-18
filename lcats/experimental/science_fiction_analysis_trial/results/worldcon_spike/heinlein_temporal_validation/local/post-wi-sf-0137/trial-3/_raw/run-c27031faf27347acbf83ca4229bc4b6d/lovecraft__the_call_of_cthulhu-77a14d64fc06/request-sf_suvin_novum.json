@@ -1,0 +1,218 @@
+{
+  "attempt": 1,
+  "effective_max_tokens": 8192,
+  "outcome": "tool_call",
+  "request": {
+    "max_tokens": 8192,
+    "model": "gpt-oss:20b",
+    "temperature": 0.0,
+    "tool_choice": {
+      "function": {
+        "name": "record_suvin_novum_adjudication"
+      },
+      "type": "function"
+    },
+    "tools": [
+      {
+        "function": {
+          "description": "Record independent candidate-based Suvin Novum decisions.",
+          "name": "record_suvin_novum_adjudication",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "dominant_novum_id": {
+                "type": "string"
+              },
+              "novum_candidates": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "candidate_id": {
+                      "type": "string"
+                    },
+                    "character_reaction_evidence_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "cognitive_validation": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "confidence": {
+                          "type": "number"
+                        },
+                        "counterevidence_ids": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "rationale": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "enum": [
+                            "present",
+                            "ambiguous",
+                            "absent",
+                            "not_assessable"
+                          ],
+                          "type": "string"
+                        },
+                        "supporting_evidence_ids": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "supporting_evidence_ids",
+                        "counterevidence_ids",
+                        "rationale",
+                        "confidence"
+                      ],
+                      "type": "object"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "estrangement_rationale": {
+                      "type": "string"
+                    },
+                    "evidence_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "narrative_hegemony": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "confidence": {
+                          "type": "number"
+                        },
+                        "counterevidence_ids": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "rationale": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "enum": [
+                            "present",
+                            "ambiguous",
+                            "absent",
+                            "not_assessable"
+                          ],
+                          "type": "string"
+                        },
+                        "supporting_evidence_ids": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "supporting_evidence_ids",
+                        "counterevidence_ids",
+                        "rationale",
+                        "confidence"
+                      ],
+                      "type": "object"
+                    },
+                    "novelty": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "confidence": {
+                          "type": "number"
+                        },
+                        "counterevidence_ids": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "rationale": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "enum": [
+                            "present",
+                            "ambiguous",
+                            "absent",
+                            "not_assessable"
+                          ],
+                          "type": "string"
+                        },
+                        "supporting_evidence_ids": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "supporting_evidence_ids",
+                        "counterevidence_ids",
+                        "rationale",
+                        "confidence"
+                      ],
+                      "type": "object"
+                    },
+                    "reader_facing_evidence_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "storyworld_consequence_evidence_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "candidate_id",
+                    "description",
+                    "novelty",
+                    "cognitive_validation",
+                    "narrative_hegemony",
+                    "reader_facing_evidence_ids",
+                    "storyworld_consequence_evidence_ids",
+                    "character_reaction_evidence_ids",
+                    "estrangement_rationale",
+                    "evidence_ids"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "novum_candidates",
+              "dominant_novum_id"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "request_source": "provider",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_suvin_novum",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "version": "worldcon-spike-request-record-v1"
+}

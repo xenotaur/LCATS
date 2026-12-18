@@ -1,0 +1,595 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "anderson__bell-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "No new invention or setting change beyond ordinary world.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Story lacks a distinct new condition that is essential to the plot.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "Plot centers on human characters’ belief and actions regarding the bell.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-e93774a30b01ee1e",
+                "evidence_set_id": "sfes-43fe61e9b16234c4"
+              },
+              {
+                "evidence_id": "sfev-b7ee51a01e72761f",
+                "evidence_set_id": "sfes-43fe61e9b16234c4"
+              }
+            ]
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "No new condition introduced, so cannot cause the human problem.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "Story’s premise does not violate known facts; owl sound plausible.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1ec0bbe1431472a7",
+                "evidence_set_id": "sfes-43fe61e9b16234c4"
+              },
+              {
+                "evidence_id": "sfev-2ca0a37056788467",
+                "evidence_set_id": "sfes-43fe61e9b16234c4"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-43fe61e9b16234c4",
+        "failures": [],
+        "interval": {
+          "definite_count": 2,
+          "possible_count": 2,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-43fe61e9b16234c4",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 4969,
+            "output": 1170
+          }
+        },
+        "status": "complete",
+        "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea",
+        "verdict": "does_not_qualify"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "anderson__bell-heinlein-temporal-v1",
+        "assessment": {
+          "category": "not_applicable",
+          "causal_as_written": {
+            "premise_ids": [],
+            "rationale": "Heinlein temporal adjudication did not complete.",
+            "status": "not_assessable"
+          },
+          "comparison_with_existing": [],
+          "condition": null,
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "absent",
+          "essential_as_written": {
+            "premise_ids": [],
+            "rationale": "Heinlein temporal adjudication did not complete.",
+            "status": "not_assessable"
+          },
+          "human": {
+            "source_heinlein_analysis_id": null,
+            "status": "not_computed"
+          },
+          "per_premise": [],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 0,
+              "substantial": 0
+            },
+            "counted": 0,
+            "has": false
+          },
+          "today_reason": null,
+          "verdict_as_written": "indeterminate"
+        },
+        "composition": {
+          "caveats": [
+            "The date is for the Danish original, Klokken; the corpus text is an English translation inside a collection (Gutenberg 1597) with no translation date.",
+            "Later editions (1849, 1863) are not the first publication.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1845-05",
+          "override": true,
+          "sources": [
+            {
+              "basis": "Two opened sources agree (2026-12-11): the H.C. Andersen Centre register entry for The Bell (andersen.sdu.dk), printed in Maanedsskrift for Børn, volume 1, issue 3, pages 100-107, 'Udkom Maj' (appeared in May) 1845; Wikipedia, Hans Christian Andersen bibliography, 'The Bell | Klokken | May 1845', where the year is that of the first Danish edition. A publication month is an upper bound on composition. Accepted by the owner on 2026-12-11.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1845-05"
+            }
+          ]
+        },
+        "evidence_set_id": "sfes-43fe61e9b16234c4",
+        "existing_statuses": {},
+        "failures": [
+          {
+            "kind": "ValueError",
+            "message": "premise has unexpected keys: ['date']",
+            "recoverable": true,
+            "stage": "heinlein_temporal"
+          }
+        ],
+        "model_knowledge_cutoff": null,
+        "premises": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": null,
+            "source_run_id": null,
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-43fe61e9b16234c4",
+          "prompt_hash": "bcfb1f8c712a8e22faac3d2cf4dd0ede1a4af28b95a7482c377ccb32233b6ec2",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 4423,
+            "output": 2132
+          }
+        },
+        "status": "failed",
+        "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "anderson__bell-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "The story includes a speculative scientific explanation that the bell sound originates from an owl in a hollow tree.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1ec0bbe1431472a7",
+                "evidence_set_id": "sfes-43fe61e9b16234c4"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "A physical bell is found and hung on a house, materially affecting the setting as the source of the mysterious sound.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1ec0bbe1431472a7",
+                "evidence_set_id": "sfes-43fe61e9b16234c4"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "Character plans to climb a rock, an extrapolative consequence derived from earlier events.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-1ec0bbe1431472a7",
+                "evidence_set_id": "sfes-43fe61e9b16234c4"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-43fe61e9b16234c4",
+        "failures": [],
+        "interval": {
+          "definite_count": 3,
+          "possible_count": 3,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-43fe61e9b16234c4",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 4825,
+            "output": 1565
+          }
+        },
+        "status": "complete",
+        "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "anderson__bell-suvin-v1",
+        "candidates": [],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-43fe61e9b16234c4",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-43fe61e9b16234c4",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 4662,
+            "output": 882
+          }
+        },
+        "status": "complete",
+        "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-43fe61e9b16234c4",
+    "heinlein_analysis_id": "anderson__bell-heinlein-v1",
+    "knight_analysis_id": "anderson__bell-knight-v1",
+    "suvin_novum_analysis_id": "anderson__bell-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-43fe61e9b16234c4",
+      "quarantined": [
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "inquiry_or_scientific_method",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00004"
+            ],
+            "paraphrase": "The person publishes a treatise after claiming title.",
+            "quote": "he got the place of 'Universal Bell-ringer', and wrote yearly a short treatise 'On the Owl'.",
+            "raw_id": "e3",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        },
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "temporal_or_spatial_displacement",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00015"
+            ],
+            "paraphrase": "The character intends to travel far beyond usual limits.",
+            "quote": "I must and will find the bell, even if I am obliged to go to the end of the world.",
+            "raw_id": "e4",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        },
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "reader_facing_contrast",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00003"
+            ],
+            "paraphrase": "People compare the forest experience to a picnic as contrasting.",
+            "quote": "It was very romantic, and that it was quite a different sort of thing to a pic-nic or tea-party.",
+            "raw_id": "e8",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        }
+      ],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 6067,
+            "paragraph_ids": [
+              "p00010"
+            ],
+            "start_char": 5989
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-1ec0bbe1431472a7",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "A physical bell is found in a forest house.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The long stems twined round the gable, on which there hung a small bell."
+        },
+        {
+          "anchor": {
+            "end_char": 2666,
+            "paragraph_ids": [
+              "p00004"
+            ],
+            "start_char": 2502
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-2ca0a37056788467",
+          "evidence_type": "scientific_or_technical_explanation",
+          "paraphrase": "The sound is explained as coming from an owl in a hollow tree.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e2",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "he said that the sound proceeded from a very large owl, in a hollow tree; a sort of learned owl, that continually knocked its head against the branches."
+        },
+        {
+          "anchor": {
+            "end_char": 10108,
+            "paragraph_ids": [
+              "p00018"
+            ],
+            "start_char": 10074
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-527a7dea6fcb6d8d",
+          "evidence_type": "extrapolative_consequence",
+          "paraphrase": "The character plans a future action of climbing a rock.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e5",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "I will climb up yonder rock."
+        },
+        {
+          "anchor": {
+            "end_char": 8693,
+            "paragraph_ids": [
+              "p00016"
+            ],
+            "start_char": 8648
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-b7ee51a01e72761f",
+          "evidence_type": "catastrophe",
+          "paraphrase": "Apes threaten to attack the character.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e6",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Shall we thrash him? He is the son of a king!"
+        },
+        {
+          "anchor": {
+            "end_char": 5679,
+            "paragraph_ids": [
+              "p00009"
+            ],
+            "start_char": 5588
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-e93774a30b01ee1e",
+          "evidence_type": "character_reaction",
+          "paraphrase": "A child expresses disbelief about the bell's existence.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e7",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "“That surely cannot be the bell,” said one of the children, lying down and listening."
+        }
+      ],
+      "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "anderson/bell",
+  "partial_success": {
+    "completed_stages": [
+      "evidence",
+      "knight",
+      "suvin_novum",
+      "heinlein"
+    ],
+    "failed_stages": [
+      {
+        "kind": "ValueError",
+        "message": "premise has unexpected keys: ['date']",
+        "recoverable": true,
+        "stage": "heinlein_temporal"
+      }
+    ]
+  },
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea",
+  "story_path": "anderson/bell/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

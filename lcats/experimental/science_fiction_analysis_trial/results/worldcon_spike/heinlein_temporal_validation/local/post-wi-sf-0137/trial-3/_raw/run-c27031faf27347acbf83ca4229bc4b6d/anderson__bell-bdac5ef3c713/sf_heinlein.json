@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 4607,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1483,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.6,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "No new invention or condition introduced that changes the problem.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.6,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Story does not treat any new condition as essential part of plot.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Characters react to bell sound and seek its source; human curiosity drives plot.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-030eff0780f8d1b6"
+        ]
+      },
+      {
+        "confidence": 0.6,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "Because different is absent, causal cannot be present.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Explanation via owl or small bell does not violate known facts.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-1d85c8a7dbade031"
+        ]
+      }
+    ]
+  }
+}

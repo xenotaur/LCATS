@@ -1,0 +1,122 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13730,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4410,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5",
+        "premise-6",
+        "premise-7"
+      ],
+      "rationale": "These premises create and sustain the human problem of Bathurst\u2019s disappearance and investigation.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5",
+        "premise-6",
+        "premise-7"
+      ],
+      "rationale": "All central premises form the core plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "In November 1809, Benjamin Bathurst vanished inexplicably and utterly.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-1",
+        "quote": "In November 1809, an Englishman named Benjamin Bathurst vanished,inexplicably and utterly.",
+        "timeline": []
+      },
+      {
+        "claim": "Benjamin Bathurst was an envoy of Britain to Vienna, traveling to Hamburg from Vienna.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00025",
+        "premise_id": "premise-2",
+        "quote": "My name is Benjamin Bathurst, and I am Envoy Extraordinary and Minister Plenipotentiary of the government of His Britannic Majesty to the court of His Majesty Franz I, Emperor of Austria, or, at least, I was until the events following the Austrian surrender made necessary my return to London.",
+        "timeline": []
+      },
+      {
+        "claim": "Bathurst had a dispatch case with papers that were extraordinary, including a safe\u2011conduction signed by Prussian chancellor Baron Stein.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00019",
+        "premise_id": "premise-3",
+        "quote": "He produced from his dispatch case sundry papers. One of these was a letter of safe-conduct, issued by the Prussian Chancellery, in which he was named and described as Benjamin Bathurst.",
+        "timeline": []
+      },
+      {
+        "claim": "The safe\u2011conduction was signed by Baron Stein, who was Minister of Agriculture, not Chancellor.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00116",
+        "premise_id": "premise-4",
+        "quote": "the letter was signed, as Chancellor of Prussia, with a signature indistinguishable from that of the Baron Stein, who is the present Prussian Minister of Agriculture.",
+        "timeline": []
+      },
+      {
+        "claim": "Bathurst was captured at Perleburg and detained on technical charges of causing disorder in a public place.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00008",
+        "premise_id": "premise-5",
+        "quote": "We are holding, here at the Ministry of Police, a person giving his name as Benjamin Bathurst, who claims to be a British diplomat. This person was taken into custody by the police at Perleburg yesterday, as a result of a disturbance at an inn there; he is being detained on technical charges of causing disorder in a public place, and of being a suspicious person.",
+        "timeline": []
+      },
+      {
+        "claim": "The papers in Bathurst's dispatch case are forgeries.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00121",
+        "premise_id": "premise-6",
+        "quote": "Madmen have been known to fabricate evidence to support their delusions, it is true, but I shudder to think of a madman having at his disposal the resources to manufacture the papers you will find in this dispatch case.",
+        "timeline": []
+      },
+      {
+        "claim": "Benjamin Bathurst was shot and killed by a sentry at the Ministry of Police while attempting to escape from custody.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00130",
+        "premise_id": "premise-7",
+        "quote": "the man calling himself Benjamin Bathurst was shot and killed by a sentry at the Ministry of Police, while attempting to escape from custody.",
+        "timeline": []
+      }
+    ]
+  }
+}

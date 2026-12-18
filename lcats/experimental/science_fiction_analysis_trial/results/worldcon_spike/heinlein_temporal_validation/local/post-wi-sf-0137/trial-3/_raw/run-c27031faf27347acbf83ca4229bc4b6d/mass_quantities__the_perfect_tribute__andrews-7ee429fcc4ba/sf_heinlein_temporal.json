@@ -1,0 +1,128 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 10308,
+  "model": "gpt-oss:20b",
+  "output_tokens": 3551,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-3",
+        "premise-4"
+      ],
+      "rationale": "The boy's wounded status and Lincoln's agreement create the need for a will",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5"
+      ],
+      "rationale": "All premises are essential to the plot of the story",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "On the morning of November 18, 1863, a special train drew out from Washington, carrying a distinguished company.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-1",
+        "quote": "On the morning of November 18, 1863, a special train drew out from Washington, carrying a distinguished company.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Historical record",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Lincoln wrote the Gettysburg Address on the train using a broken pencil and brown paper.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00003",
+        "premise_id": "premise-2",
+        "quote": "But Lincoln, with few words, had his way, and soon the untidy stump of a pencil was at work",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Historical record",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "A young Confederate soldier named Carter Hampton Blair was wounded at Gettysburg and later met Abraham Lincoln in a prison hospital.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00027",
+        "premise_id": "premise-3",
+        "quote": "\"He's in the prison hospital there--in that big building,\" he pointed down the street. \"He was wounded at Gettysburg.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Fictional narrative",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Lincoln agreed to draw a will for Carter Hampton Blair.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00028",
+        "premise_id": "premise-4",
+        "quote": "\"I think I can manage your job, my boy,\" he said. \"I used to practise law in a small way myself, and I'll be glad to draw the will for you.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Fictional narrative",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Lincoln read the Gettysburg Address to Carter Hampton Blair in the prison hospital.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00064",
+        "premise_id": "premise-5",
+        "quote": "\"The giant figure which had crouched, elbows on knees, in the shadows by the narrow hospital cot, heaved itself slowly upward till it loomed at its full height in air. Lincoln turned his face toward the boy standing under the flickering gas-jet and reading with soft, sliding inflections the words which had for twenty-four hours been gall and wormwood to his memory.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Fictional narrative",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

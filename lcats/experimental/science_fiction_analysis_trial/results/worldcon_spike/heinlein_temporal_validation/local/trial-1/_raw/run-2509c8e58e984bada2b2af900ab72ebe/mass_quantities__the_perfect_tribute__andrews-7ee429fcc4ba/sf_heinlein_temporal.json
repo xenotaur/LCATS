@@ -1,0 +1,107 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 10121,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2634,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "p1",
+        "p2"
+      ],
+      "rationale": "The new conditions create Lincoln's emotional conflict and the boy's legal need",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "p1",
+        "p2"
+      ],
+      "rationale": "Lincoln's disappointment and the boy's request drive the plot",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "On November 19, 1863, Abraham Lincoln delivered the Gettysburg Address but it was poorly received and no applause followed.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00010",
+        "premise_id": "p1",
+        "quote": "\"There was no sound from the silent, vast assembly.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Gettysburg Address historical record, 1863-11-19",
+            "standing": "contradicted",
+            "to": "1863-11-19"
+          },
+          {
+            "from": "1863-11-19",
+            "source": "story narrative",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "After the speech, Lincoln conversed with a boy named Carter Hampton Blair who asked him to draw a will for his wounded brother.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00018",
+        "premise_id": "p2",
+        "quote": "\"I want a lawyer,\" said the boy.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "historical record of Lincoln's Gettysburg visit, 1863-11-19",
+            "standing": "contradicted",
+            "to": "1863-11-19"
+          },
+          {
+            "from": "1863-11-19",
+            "source": "story narrative",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Later that day, a Southern soldier read Lincoln's speech aloud to the boy and was deeply moved.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00066",
+        "premise_id": "p3",
+        "quote": "'Fourscore and seven years ago,' the fresh voice began,",
+        "timeline": [
+          {
+            "from": null,
+            "source": "historical record of Lincoln's Gettysburg visit, 1863-11-19",
+            "standing": "contradicted",
+            "to": "1863-11-19"
+          },
+          {
+            "from": "1863-11-19",
+            "source": "story narrative",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

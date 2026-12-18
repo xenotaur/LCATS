@@ -1,0 +1,11 @@
+{
+  "failure_kind": "InternalServerError",
+  "failure_message": "Error code: 500 - {'error': {'message': 'error parsing tool call: raw=\\'{\"rubric_id\":\"knight-seven-v1\",\"knight_criteria\":[{\"criterion_id\":\"criterion_1\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_2\",\"status\":\"present\",\"evidence_ids\":[\"sfev-fb29bef8a89d39b2\"],\"rationale\":\"Microscopic photography of messages is a technological invention materially affecting plot.\"},{\"criterion_id\":\"criterion_3\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_4\",\"status\":\"present\",\"evidence_ids\":[\"sfev-c1fe7232a405ed2d\"],\"rationale\":\"Detective extrapolates that criminal will exploit chaos of upcoming event.\"},{\"criterion_id\":\"criterion_5\",\"status\":\"present\",\"evidence_ids\":[\"sfev-f60f280c207121da\"],\"rationale\":\"Detective uses height observation as systematic inference.\"},{\"criterion_id\":\"criterion_6\",\"status\":\"absent\"},{\"criterion_id\":\"criterion_7\",\"status\":\"absent\"}]}}\\', err=invalid character \\'}\\' after top-level value', 'type': 'api_error', 'param': None, 'code': None}}",
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/chesterton__blue_cross-f460a410e166/sf_knight-backend-error-attempt-2.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_knight",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": null
+}

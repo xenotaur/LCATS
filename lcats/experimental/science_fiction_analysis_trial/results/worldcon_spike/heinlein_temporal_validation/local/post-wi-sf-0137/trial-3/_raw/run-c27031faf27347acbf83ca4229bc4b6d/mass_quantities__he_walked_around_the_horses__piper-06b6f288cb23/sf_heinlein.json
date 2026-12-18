@@ -1,0 +1,25 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13750,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1990,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "confidence": 0.8,
+    "counterevidence_ids": [],
+    "criterion_id": "different",
+    "rationale": "Bathurst\u2019s invented claim that American independence caused European turmoil introduces a fictional premise.",
+    "status": "present",
+    "supporting_evidence_ids": [
+      "sfev-b260cbf16b581e50"
+    ]
+  }
+}

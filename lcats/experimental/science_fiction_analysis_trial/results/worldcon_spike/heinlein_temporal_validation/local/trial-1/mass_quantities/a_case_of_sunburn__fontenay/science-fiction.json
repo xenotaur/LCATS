@@ -1,0 +1,722 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "The Egg and the blue mist are inventions not present in our world, making conditions different.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-5dbcf3086f86b334",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-81661b782f380a7a",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              }
+            ]
+          },
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Plot revolves around capturing the Egg and manipulating the blue mist; they are essential to story progression.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-5dbcf3086f86b334",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-81661b782f380a7a",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-b6c2fd57cce517af",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              }
+            ]
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "Human conflict (spy detection, rebellion) drives the narrative.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-99db8ba1601bdd36",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-375cf434f50979d5",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              }
+            ]
+          },
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "The Egg’s magnetic amplification causes blue mist dissipation, leading to sunburn that affects human conflict.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-5dbcf3086f86b334",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-b6c2fd57cce517af",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              }
+            ]
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "New theory does not violate established facts and explains observed sunburn phenomenon.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-5dbcf3086f86b334",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-81661b782f380a7a",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-d4c03ca34c6b9218",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-1d56158d845ef004",
+        "failures": [],
+        "interval": {
+          "definite_count": 5,
+          "possible_count": 5,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-1d56158d845ef004",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 12703,
+            "output": 1995
+          }
+        },
+        "status": "complete",
+        "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751",
+        "verdict": "qualifies"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-temporal-v1",
+        "assessment": {
+          "category": "not_applicable",
+          "causal_as_written": {
+            "premise_ids": [],
+            "rationale": "Heinlein temporal adjudication did not complete.",
+            "status": "not_assessable"
+          },
+          "comparison_with_existing": [],
+          "condition": null,
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "absent",
+          "essential_as_written": {
+            "premise_ids": [],
+            "rationale": "Heinlein temporal adjudication did not complete.",
+            "status": "not_assessable"
+          },
+          "human": {
+            "source_heinlein_analysis_id": null,
+            "status": "not_computed"
+          },
+          "per_premise": [],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 0,
+              "substantial": 0
+            },
+            "counted": 0,
+            "has": false
+          },
+          "today_reason": null,
+          "verdict_as_written": "indeterminate"
+        },
+        "composition": {
+          "caveats": [
+            "The masthead says the next (June) issue went on sale April 12th, so this issue was on sale before its April cover month; 1957-04 is a loose but valid upper bound.",
+            "The archive item page's own contents list is ISFDB-derived; the date relied on is the scanned issue's, and ISFDB is not used.",
+            "The author's first published story (1954, per a search-result summary) is context, not a lower bound.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1957-04",
+          "override": true,
+          "sources": [
+            {
+              "basis": "The owner opened the Internet Archive scan of Worlds of IF, April 1957 (archive.org/details/1957-04_IF) on 2026-12-12: the masthead reads 'APRIL 1957' and 'Volume 7, No. 3', with 'All Stories New and Complete'; the contents list 'A Case of Sunburn by Charles L. Fontenay' at page 60, and the story's title page with that byline is on pages 60-61. Project Gutenberg ebook 59825 (opened 2026-12-11) agrees: 'Produced from Worlds of If Science Fiction, April 1957'. A publication month is an upper bound on composition. Accepted by the owner on 2026-12-12.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1957-04"
+            }
+          ]
+        },
+        "evidence_set_id": "sfes-1d56158d845ef004",
+        "existing_statuses": {},
+        "failures": [
+          {
+            "kind": "ValueError",
+            "message": "premise paragraph_id 'p003' is unknown",
+            "recoverable": true,
+            "stage": "heinlein_temporal"
+          }
+        ],
+        "model_knowledge_cutoff": null,
+        "premises": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": null,
+            "source_run_id": null,
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-1d56158d845ef004",
+          "prompt_hash": "bcfb1f8c712a8e22faac3d2cf4dd0ede1a4af28b95a7482c377ccb32233b6ec2",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 11554,
+            "output": 3734
+          }
+        },
+        "status": "failed",
+        "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-1d56158d845ef004",
+        "failures": [],
+        "interval": {
+          "definite_count": 0,
+          "possible_count": 0,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-1d56158d845ef004",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 12559,
+            "output": 1210
+          }
+        },
+        "status": "complete",
+        "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "novum-1",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-1",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-5dbcf3086f86b334",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-375cf434f50979d5",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-b6c2fd57cce517af",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-2",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-2",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-81661b782f380a7a",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              },
+              {
+                "evidence_id": "sfev-b6c2fd57cce517af",
+                "evidence_set_id": "sfes-1d56158d845ef004"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-1d56158d845ef004",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-1d56158d845ef004",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 12396,
+            "output": 1712
+          }
+        },
+        "status": "complete",
+        "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-1d56158d845ef004",
+    "heinlein_analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-v1",
+    "knight_analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-knight-v1",
+    "suvin_novum_analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-1d56158d845ef004",
+      "quarantined": [],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 35858,
+            "paragraph_ids": [
+              "p00197"
+            ],
+            "start_char": 35823
+          },
+          "confidence": 0.95,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-375cf434f50979d5",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "The rebellion has taken control of Mars City.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Marscorp was beaten. Mars was free."
+        },
+        {
+          "anchor": {
+            "end_char": 34645,
+            "paragraph_ids": [
+              "p00193"
+            ],
+            "start_char": 34557
+          },
+          "confidence": 0.92,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-5dbcf3086f86b334",
+          "evidence_type": "scientific_or_technical_explanation",
+          "paraphrase": "Explanation of how the Egg enhances magnetic fields like a lens.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e2",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The Egg amplifies the effect of magnetic fields, the way a lens concentrates light rays,"
+        },
+        {
+          "anchor": {
+            "end_char": 34367,
+            "paragraph_ids": [
+              "p00191"
+            ],
+            "start_char": 34226
+          },
+          "confidence": 0.89,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-81661b782f380a7a",
+          "evidence_type": "reader_facing_contrast",
+          "paraphrase": "Contrast between protection offered by blue mist and vulnerability without it.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e8",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The blue mist of Mars protects its surface from the hard rays of the sun. Without it, we'd have no more protection than a naked man in space."
+        },
+        {
+          "anchor": {
+            "end_char": 24621,
+            "paragraph_ids": [
+              "p00139"
+            ],
+            "start_char": 24528
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-947b51a9823e8f7f",
+          "evidence_type": "temporal_or_spatial_displacement",
+          "paraphrase": "The Egg has been moved into an Earthward orbit.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The Egg was gone from the rearward screens, released and floating free in an Earthward orbit."
+        },
+        {
+          "anchor": {
+            "end_char": 6966,
+            "paragraph_ids": [
+              "p00033"
+            ],
+            "start_char": 6869
+          },
+          "confidence": 0.88,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-99db8ba1601bdd36",
+          "evidence_type": "inquiry_or_scientific_method",
+          "paraphrase": "Jonner investigates potential spy among his team.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e3",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Jonner tried to assess the evidence, to decide which of his five companions was the Marscorp spy."
+        },
+        {
+          "anchor": {
+            "end_char": 35423,
+            "paragraph_ids": [
+              "p00195"
+            ],
+            "start_char": 35119
+          },
+          "confidence": 0.93,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-b6c2fd57cce517af",
+          "evidence_type": "catastrophe",
+          "paraphrase": "Removal of blue mist leads to severe burns and incapacitation of Marscorp troops.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e6",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "When the blue mist was stripped away completely this time, everyone on the surface was affected. Marscorp's troops were put out of action as an effective fighting force when they received severe burns over most of their bodies and were afflicted with acute conjunctivitis so badly they were half blinded."
+        },
+        {
+          "anchor": {
+            "end_char": 176,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 0
+          },
+          "confidence": 0.87,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-c5911bb90ebd0f94",
+          "evidence_type": "character_reaction",
+          "paraphrase": "Jonner reacts to threat by drawing his pistol.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e7",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Jonner's hand dropped to his pistol and he edged cautiously behind a big rock as another groundcar appeared among the dunes to the south and approached the little group of men."
+        },
+        {
+          "anchor": {
+            "end_char": 34491,
+            "paragraph_ids": [
+              "p00191"
+            ],
+            "start_char": 34368
+          },
+          "confidence": 0.85,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-d4c03ca34c6b9218",
+          "evidence_type": "extrapolative_consequence",
+          "paraphrase": "Earth‑sun conjunction causes annual sunburn due to blue mist dissipation.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e5",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The reason we're in for a bad sunburn every year is that the blue mist dissipates partially at every Earth-sun conjunction."
+        }
+      ],
+      "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "partial_success": {
+    "completed_stages": [
+      "evidence",
+      "knight",
+      "suvin_novum",
+      "heinlein"
+    ],
+    "failed_stages": [
+      {
+        "kind": "ValueError",
+        "message": "premise paragraph_id 'p003' is unknown",
+        "recoverable": true,
+        "stage": "heinlein_temporal"
+      }
+    ]
+  },
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

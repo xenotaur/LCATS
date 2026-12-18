@@ -1,0 +1,70 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 6070,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1422,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "text": "",
+  "title": "A Bad Day for Sales",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "Robie is a mobile sales robot, an evolution from stationary vending machines, indicating a new invention that differs from present reality.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-f7c134ef99c6928e"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "The explosion caused by the silver\u2011green bud is central to the story\u2019s climax, making it essential.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-9437d78f1c4d619f"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "The explosion turns people\u2019s clothing into flame and destroys buildings, directly affecting humans.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-9437d78f1c4d619f"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "The silver\u2011green paint on the bud causes the explosion, linking new condition to human problem.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-376c56a583489722",
+          "sfev-9437d78f1c4d619f"
+        ]
+      },
+      {
+        "confidence": 0.75,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "The story presents a plausible explanation for the bud\u2019s effect within its fictional technology framework, not violating known facts.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-376c56a583489722"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "analysis_id": "mass_quantities__a_bad_day_for_sales__leiber-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-3",
+        "premise-4",
+        "premise-5",
+        "premise-6"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    },
+    {
+      "criterion": "causal",
+      "reason": "every premise this present criterion cited was quarantined, so it is recorded as ambiguous",
+      "removed_premise_ids": [
+        "premise-4",
+        "premise-5"
+      ],
+      "status_after": "ambiguous",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 2,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "Mars Blood is a drink sold by Robie, featuring a spray applicator and fingerstalls that mask fingers except nails.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00040",
+        "premise_id": "premise-3",
+        "quote": "\"Mars Blood, complete with spray applicator and fit\u2011all fingerstalls that mask each finger completely except for the nail.\"",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Poppy Pop is an alcoholic beverage licensed for sale to adults, sold by Robie.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00058",
+        "premise_id": "premise-4",
+        "quote": "\"Just give me a quarter or\u2014 in the case of adults, one dollar and a quarter; I'm licensed to dispense intoxicating liquors\"",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Silver\u2011green paint foils radar.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00057",
+        "premise_id": "premise-5",
+        "quote": "\"The silver\u2011green was a newly developed paint that foiled radar.\"",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "An orange flower exploded above Manhattan, destroying skyscrapers and the city.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00059",
+        "premise_id": "premise-6",
+        "quote": "\"Just three seconds later, the silver\u2011green bud bloomed above Manhattan into a globular orange flower.\"",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/mass_quantities__a_bad_day_for_sales__leiber-85ba265ca415/sf_heinlein_temporal.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "title": "A Bad Day for Sales"
+}

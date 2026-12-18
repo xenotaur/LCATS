@@ -1,0 +1,94 @@
+{
+  "attempt": 1,
+  "effective_max_tokens": 8192,
+  "outcome": "text_fallback",
+  "request": {
+    "max_tokens": 8192,
+    "model": "gpt-oss:20b",
+    "temperature": 0.0,
+    "tool_choice": {
+      "function": {
+        "name": "record_heinlein_adjudication"
+      },
+      "type": "function"
+    },
+    "tools": [
+      {
+        "function": {
+          "description": "Record five independent Heinlein criterion decisions.",
+          "name": "record_heinlein_adjudication",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "heinlein_criteria": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "confidence": {
+                      "type": "number"
+                    },
+                    "counterevidence_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "criterion_id": {
+                      "enum": [
+                        "different",
+                        "essential",
+                        "human",
+                        "causal",
+                        "plausible"
+                      ],
+                      "type": "string"
+                    },
+                    "rationale": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "present",
+                        "ambiguous",
+                        "absent",
+                        "not_assessable"
+                      ],
+                      "type": "string"
+                    },
+                    "supporting_evidence_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "criterion_id",
+                    "status",
+                    "supporting_evidence_ids",
+                    "counterevidence_ids",
+                    "rationale",
+                    "confidence"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "heinlein_criteria"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "request_source": "provider",
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "version": "worldcon-spike-request-record-v1"
+}

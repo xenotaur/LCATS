@@ -1,0 +1,32 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5246,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1832,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_suvin_novum",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "text": "",
+  "title": "A Bad Day for Sales",
+  "tool_result": {
+    "dominant_novum_id": "sfev-54106bfad99cc087",
+    "novum_candidates": [
+      {
+        "evidence_ids": [
+          "sfev-54106bfad99cc087"
+        ],
+        "novum_id": "sfev-54106bfad99cc087"
+      },
+      {
+        "evidence_ids": [
+          "sfev-2a12aebe072c9adc"
+        ],
+        "novum_id": "sfev-2a12aebe072c9adc"
+      }
+    ]
+  }
+}

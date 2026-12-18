@@ -1,0 +1,78 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 6909,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1857,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "text": "{\"heinlein_criteria\":[{\"criterion_id\":\"different\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-6e468304b1f7d009\",\"sfev-c6c9c5c335a29354\",\"sfev-d9d717cb982824a3\",\"sfev-f12eb0bcd887e78d\"],\"counterevidence_ids\":[],\"rationale\":\"World has radical changes like death as volunteer adventure and population control law.\",\"confidence\":0.92},{\"criterion_id\":\"essential\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-e058472e6c3a0d2c\",\"sfev-19ba76f0d694d799\"],\"counterevidence_ids\":[],\"rationale\":\"The volunteer death law is central to the plot and drives Wehling's actions.\",\"confidence\":0.88},{\"criterion_id\":\"human\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-19ba76f0d694d799\",\"sfev-e058472e6c3a0d2c\"],\"counterevidence_ids\":[],\"rationale\":\"Conflict revolves around human decisions to sacrifice lives for offspring.\",\"confidence\":0.9},{\"criterion_id\":\"causal\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-e058472e6c3a0d2c\",\"sfev-19ba76f0d694d799\"],\"counterevidence_ids\":[],\"rationale\":\"The law requiring a volunteer death directly causes the murders.\",\"confidence\":0.85},{\"criterion_id\":\"plausible\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-c6c9c5c335a29354\",\"sfev-d9d717cb982824a3\",\"sfev-f12eb0bcd887e78d\",\"sfev-e058472e6c3a0d2c\"],\"counterevidence_ids\":[],\"rationale\":\"World-building explains how such a law could exist without violating known facts.\",\"confidence\":0.8}]}",
+  "title": "2 B R 0 2 B",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.92,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "World has radical changes like death as volunteer adventure and population control law.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-6e468304b1f7d009",
+          "sfev-c6c9c5c335a29354",
+          "sfev-d9d717cb982824a3",
+          "sfev-f12eb0bcd887e78d"
+        ]
+      },
+      {
+        "confidence": 0.88,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "The volunteer death law is central to the plot and drives Wehling's actions.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-e058472e6c3a0d2c",
+          "sfev-19ba76f0d694d799"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Conflict revolves around human decisions to sacrifice lives for offspring.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-19ba76f0d694d799",
+          "sfev-e058472e6c3a0d2c"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "The law requiring a volunteer death directly causes the murders.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-e058472e6c3a0d2c",
+          "sfev-19ba76f0d694d799"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "World-building explains how such a law could exist without violating known facts.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-c6c9c5c335a29354",
+          "sfev-d9d717cb982824a3",
+          "sfev-f12eb0bcd887e78d",
+          "sfev-e058472e6c3a0d2c"
+        ]
+      }
+    ]
+  }
+}

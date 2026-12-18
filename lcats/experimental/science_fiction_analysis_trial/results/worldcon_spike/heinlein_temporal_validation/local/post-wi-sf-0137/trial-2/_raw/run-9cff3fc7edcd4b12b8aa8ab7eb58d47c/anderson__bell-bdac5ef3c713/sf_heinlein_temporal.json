@@ -1,0 +1,147 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 4611,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2972,
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-1"
+      ],
+      "rationale": "The mysterious bell sound creates the human problem of searching for its source and motivates the king\u2019s offer.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-1"
+      ],
+      "rationale": "The existence of a strange bell-like tone heard in the town and forest is an essential new condition that drives the plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "A strange wondrous tone was heard in the narrow streets of a large town, like the sound of a church-bell.",
+        "date": null,
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-1",
+        "quote": "A strange wondrous tone was heard in the narrow streets of a large town, like the sound of a church-bell.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Andersen's story, 1845",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "It was as if the tones came from a church in the still forest.",
+        "date": null,
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "premise-2",
+        "quote": "It was as if the tones came from a church in the still forest;",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Andersen's story, 1845",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The sound proceeded from a very large owl, in a hollow tree.",
+        "date": null,
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00004",
+        "premise_id": "premise-3",
+        "quote": "The sound proceeded from a very large owl, in a hollow tree;",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Andersen's story, 1845",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "From the wood was borne towards them the sounds of the unknown bell with wonderful distinctness.",
+        "date": null,
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00005",
+        "premise_id": "premise-4",
+        "quote": "From the wood was borne towards them the sounds of the unknown bell with wonderful distinctness.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Andersen's story, 1845",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "In reality the bell does not exist; it is only a fancy that people have taken into their heads!",
+        "date": null,
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00007",
+        "premise_id": "premise-5",
+        "quote": "In reality the bell does not exist; it is only a fancy that people have taken into their heads!",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Andersen's story, 1845",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "There hung a small bell on the little house made of branches.",
+        "date": null,
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00010",
+        "premise_id": "premise-6",
+        "quote": "There hung a small bell.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Andersen's story, 1845",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

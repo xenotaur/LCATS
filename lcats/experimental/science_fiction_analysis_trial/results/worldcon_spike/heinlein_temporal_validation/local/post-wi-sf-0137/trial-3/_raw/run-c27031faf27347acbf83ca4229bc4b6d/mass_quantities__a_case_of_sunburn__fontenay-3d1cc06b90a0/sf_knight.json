@@ -1,0 +1,55 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 11652,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1425,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_knight",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "text": "",
+  "title": "A Case of Sunburn",
+  "tool_result": {
+    "knight_criteria": [
+      {
+        "criterion_id": "criterion_1",
+        "status": "not_assessable"
+      },
+      {
+        "criterion_id": "criterion_2",
+        "status": "not_assessable"
+      },
+      {
+        "criterion_id": "criterion_3",
+        "status": "not_assessable"
+      },
+      {
+        "criterion_id": "criterion_4",
+        "evidence_ids": [
+          "sfev-3b8d1c633a9bd750"
+        ],
+        "rationale": "Extrapolative consequence that Egg will reach Earth's orbit.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_5",
+        "status": "not_assessable"
+      },
+      {
+        "criterion_id": "criterion_6",
+        "status": "not_assessable"
+      },
+      {
+        "criterion_id": "criterion_7",
+        "evidence_ids": [
+          "sfev-af54a97fa6b8a2b6"
+        ],
+        "rationale": "Marschop troops suffered severe sunburn and blindness.",
+        "status": "present"
+      }
+    ]
+  }
+}

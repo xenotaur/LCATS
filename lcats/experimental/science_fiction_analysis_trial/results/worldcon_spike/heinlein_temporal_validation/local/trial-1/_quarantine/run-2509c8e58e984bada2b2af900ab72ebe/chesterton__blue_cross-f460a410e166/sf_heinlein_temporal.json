@@ -1,0 +1,11 @@
+{
+  "failure_kind": "ValueError",
+  "failure_message": "premise quote is not in paragraph 'p00001'",
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/trial-1/_raw/run-2509c8e58e984bada2b2af900ab72ebe/chesterton__blue_cross-f460a410e166/sf_heinlein_temporal.json",
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": null
+}

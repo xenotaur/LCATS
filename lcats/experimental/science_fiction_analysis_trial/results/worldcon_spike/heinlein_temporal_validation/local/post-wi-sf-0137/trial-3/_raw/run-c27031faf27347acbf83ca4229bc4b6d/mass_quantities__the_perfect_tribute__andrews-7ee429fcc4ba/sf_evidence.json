@@ -1,0 +1,49 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 9789,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2311,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00010"
+        ],
+        "paraphrase": "Lincoln feels disappointed by lack of applause.",
+        "quote": "Not a hand was lifted in applause.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00065"
+        ],
+        "paraphrase": "Lincoln's face brightens while listening.",
+        "quote": "'Fourscore and seven years ago,' the fresh voice began, and the face of the dying man stood out white in the white pillows, sharp with eagerness, and the face of the President shone as he listened as if to new words.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00066"
+        ],
+        "paraphrase": "The speech will become part of future education.",
+        "quote": "It will live, that speech. Fifty years from now American schoolboys will be learning it as part of their education.",
+        "raw_id": "e3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 9789,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2432,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00004"
+        ],
+        "paraphrase": "Lincoln feels his speech attempt failed.",
+        "quote": "It was the best he could do, and it was a failure.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00010"
+        ],
+        "paraphrase": "The crowd did not applaud Lincoln's speech.",
+        "quote": "There was no sound from the silent, vast assembly.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00007"
+        ],
+        "paraphrase": "Audience reacted with a subtle laugh to Lincoln's falsetto voice.",
+        "quote": "A suppressed yet unmistakable titter caught the throng.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00062"
+        ],
+        "paraphrase": "The boy predicts the speech will become standard curriculum in future.",
+        "quote": "It will live, that speech. Fifty years from now American schoolboys will be learning it as part of their education.",
+        "raw_id": "e4"
+      }
+    ]
+  }
+}

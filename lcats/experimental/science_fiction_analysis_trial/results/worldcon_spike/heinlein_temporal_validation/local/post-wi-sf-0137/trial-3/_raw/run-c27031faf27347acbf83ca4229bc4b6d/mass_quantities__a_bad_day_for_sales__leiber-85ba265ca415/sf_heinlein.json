@@ -1,0 +1,71 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5553,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1811,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "text": "{\"heinlein_criteria\":[{\"criterion_id\":\"different\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-2a12aebe072c9adc\",\"sfev-54106bfad99cc087\"],\"counterevidence_ids\":[],\"rationale\":\"Story introduces silver\u2011green paint that evades radar and an orange flower causing a blast\u2014both inventions not in our world.\",\"confidence\":0.85},{\"criterion_id\":\"essential\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-2a12aebe072c9adc\",\"sfev-54106bfad99cc087\"],\"counterevidence_ids\":[],\"rationale\":\"The plot revolves around Robie\u2019s interaction with the silver\u2011green paint and the orange flower blast, making them central to narrative.\",\"confidence\":0.75},{\"criterion_id\":\"human\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-54106bfad99cc087\"],\"counterevidence_ids\":[],\"rationale\":\"The blast destroys skyscrapers and endangers humans, creating a human problem.\",\"confidence\":0.8},{\"criterion_id\":\"causal\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-54106bfad99cc087\"],\"counterevidence_ids\":[],\"rationale\":\"The new orange flower directly causes the catastrophic blast that creates the human problem.\",\"confidence\":0.8},{\"criterion_id\":\"plausible\",\"status\":\"absent\",\"supporting_evidence_ids\":[],\"counterevidence_ids\":[\"sfev-54106bfad99cc087\"],\"rationale\":\"An orange flower capable of destroying skyscrapers lacks a scientifically plausible explanation and violates known physics.\",\"confidence\":0.4}]}",
+  "title": "A Bad Day for Sales",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "Story introduces silver\u2011green paint that evades radar and an orange flower causing a blast\u2014both inventions not in our world.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-2a12aebe072c9adc",
+          "sfev-54106bfad99cc087"
+        ]
+      },
+      {
+        "confidence": 0.75,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "The plot revolves around Robie\u2019s interaction with the silver\u2011green paint and the orange flower blast, making them central to narrative.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-2a12aebe072c9adc",
+          "sfev-54106bfad99cc087"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "The blast destroys skyscrapers and endangers humans, creating a human problem.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-54106bfad99cc087"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "The new orange flower directly causes the catastrophic blast that creates the human problem.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-54106bfad99cc087"
+        ]
+      },
+      {
+        "confidence": 0.4,
+        "counterevidence_ids": [
+          "sfev-54106bfad99cc087"
+        ],
+        "criterion_id": "plausible",
+        "rationale": "An orange flower capable of destroying skyscrapers lacks a scientifically plausible explanation and violates known physics.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      }
+    ]
+  }
+}

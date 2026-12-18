@@ -1,0 +1,182 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5872,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4503,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "text": "",
+  "title": "2 B R 0 2 B",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "rationale": "The population control law and voluntary death system create the dilemma.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "rationale": "Key world conditions that enable the plot events.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "The world has eliminated prisons, slums, insane asylums, cripples, poverty, and wars.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "p1",
+        "quote": "\"There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story world",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "All diseases and old age have been conquered.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00003",
+        "premise_id": "p2",
+        "quote": "\"All diseases were conquered. So was old age.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story world",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The population of the United States is stabilized at forty million souls.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00005",
+        "premise_id": "p3",
+        "quote": "\"The population of the United States was stabilized at forty-million souls.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story world",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The telephone number \"2 B R 0 2 B\" is the call center for voluntary death operated by the Federal Bureau of Termination.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00029",
+        "premise_id": "p4",
+        "quote": "\"The number was: \\\"2 B R 0 2 B.\\\"\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story world",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "A law requires that no newborn child can survive unless the parents find a volunteer to die; triplets require three volunteers.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00069",
+        "premise_id": "p5",
+        "quote": "\"The law said that no newborn child could survive unless the parents of the child could find someone who would volunteer to die.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story world",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The Federal Bureau of Termination operates gas chambers and has many fanciful sobriquets.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00030",
+        "premise_id": "p6",
+        "quote": "\"It was the telephone number of an institution whose fanciful sobriquets included: \\\"Automat,\\\" \\\"Birdland,\\\" \\\"Cannery,\\\" \\\"Catbox,\\\" \\\"De-louser,\\\" \\\"Easy-go,\\\" \\\"Good-by, Mother,\\\" \\\"Happy Hooligan,\\\" \\\"Kiss-me-quick,\\\" \\\"Lucky Pierre,\\\" \\\"Sheepdip,\\\" \\\"Waring Blendor,\\\" \\\"Weep-no-more\\\" and \\\"Why Worry?\\\"\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story world",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Dr. Benjamin Hitz set up the very first gas chamber in Chicago.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00056",
+        "premise_id": "p7",
+        "quote": "\"He was responsible for setting up the very first gas chamber in Chicago.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story world",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Old age has been cured, so the average population age is one hundred and twenty-nine years.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00007",
+        "premise_id": "p8",
+        "quote": "\"Wehling was fifty-six, a mere stripling in a population whose average age was one hundred and twenty-nine.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story world",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

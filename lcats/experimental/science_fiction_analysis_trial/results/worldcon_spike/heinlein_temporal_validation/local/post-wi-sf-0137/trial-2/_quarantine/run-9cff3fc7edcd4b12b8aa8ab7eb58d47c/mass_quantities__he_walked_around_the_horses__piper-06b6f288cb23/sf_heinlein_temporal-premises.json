@@ -1,0 +1,101 @@
+{
+  "analysis_id": "mass_quantities__he_walked_around_the_horses__piper-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    },
+    {
+      "criterion": "causal",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 3,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "Benjamin Bathurst claimed to be Envoy Extraordinary and Minister Plenipotentiary of Britain to Austria.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00025",
+        "premise_id": "premise-2",
+        "quote": "My name is Benjamin Bathurst, and I am Envoy Extraordinary and Minister Plenipotentiary of the government of His Britannic Majesty to the court of His Majesty Franz I, Emperor of Austria...",
+        "timeline": []
+      },
+      "reason": "quote is shortened with an ellipsis and is not in the paragraph"
+    },
+    {
+      "premise": {
+        "claim": "The safe\u2011conduct for Bathurst was signed by Baron Stein, the Prussian Minister of Agriculture, not Chancellor.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00116",
+        "premise_id": "premise-3",
+        "quote": "The safe-conduct was sealed with the Chancellery seal, and is signed, as Chancellor of Prussia, with a signature indistinguishable from that of the Baron Stein.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Baron Stein signed safe-conduct as Chancellor of Prussia",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "The safe\u2011conduct was sealed with the Prussian Chancellery seal.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00116",
+        "premise_id": "premise-4",
+        "quote": "The safe-conduct was sealed with the Chancellery seal, and is signed, as Chancellor of Prussia, with a signature indistinguishable from that of the Baron Stein.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Bathurst\u2019s papers were forged, appearing official but false.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00117",
+        "premise_id": "premise-5",
+        "quote": "The papers which you will find in the dispatch case other credentials, ostensibly originating with the British Foreign Office...",
+        "timeline": []
+      },
+      "reason": "quote is shortened with an ellipsis and is not in the paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-2/_raw/run-9cff3fc7edcd4b12b8aa8ab7eb58d47c/mass_quantities__he_walked_around_the_horses__piper-06b6f288cb23/sf_heinlein_temporal.json",
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "title": "He Walked Around the Horses"
+}
