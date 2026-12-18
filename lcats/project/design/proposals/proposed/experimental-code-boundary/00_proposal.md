@@ -37,7 +37,8 @@ depend on them. `STYLE.md:100` asks contributors to "Format/lint/test
 changed experiment code explicitly" but gives no command for doing so.
 
 Agents wrote main tests that reach into `experimental/`. On
-`origin/main` at `6de929c9`, five modules under `lcats/tests/` do this:
+`origin/main` at `6de929c9` (rechecked at `c869feac` on 2026-12-17; the
+links are unchanged), five modules under `lcats/tests/` do this:
 
 - `tests/analysis_tests/science_fiction/worldcon_spike_test.py:14`
   imports `run_worldcon_spike`. At lines 1466-1469 it also reads
@@ -162,6 +163,8 @@ Options considered:
 - An experimental project is not required to have tests.
 - If a project declares tests, the experimental runner must be able to
   run them, and they must pass in any PR that changes that project.
+  This is a review norm, not a merge gate: the workflow in Decision 3 is
+  advisory, so reviewers check its result on such PRs.
 - A broken experimental test never blocks a PR that does not touch
   experimental code. The project's owner fixes it or deletes the project.
 - No lint, format or naming requirements apply.
@@ -202,7 +205,9 @@ Options considered:
   tests. Exit status alone is not enough:
   `python -m unittest discover -s tests -p '*_test.py'` run from
   `experimental/backmatter/` prints "Ran 0 tests ... OK" (checked on
-  2026-12-17), because `tests/` has no `__init__.py`. That would hide the
+  2026-12-17). The test file is in `tests/mass_quantities/`, and neither
+  that folder nor `tests/` has an `__init__.py`, so discovery does not
+  reach it. That would hide the
   import failure in Open Question 4. `scripts/smoke` likewise requires a
   receipt as well as a zero exit (`tests/smoke/run.py:3-4`).
 - A separate GitHub Actions workflow runs the runner on pull requests
@@ -307,8 +312,10 @@ order:
 6. Graduating `science_fiction_analysis_trial` (`run_trial`,
    `run_worldcon_spike`), pointing the `experiments/08` generator at the
    graduated results, and emptying the allowlist. This waits until
-   WI-SF-0131 lands and PR #555 is resolved. WI-SF-0137, which 0131
-   depends on, merged in PR #568.
+   WI-SF-0131 lands. WI-SF-0137, which 0131 depends on, merged in PR
+   #568. It does not wait on PR #555: none of the 821 files that PR
+   changes is under `experimental/` or the science-fiction trial
+   (checked on 2026-12-17).
 
 ## Cross-References
 
