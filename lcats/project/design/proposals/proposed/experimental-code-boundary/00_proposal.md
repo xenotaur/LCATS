@@ -264,13 +264,15 @@ Options considered:
     argument to `subprocess` calls or `os.system`; passed to
     `importlib.util.spec_from_file_location` or `runpy`; joined with
     `/`; or assigned to a name that is later used in any of those ways.
-    No such run or load exists today (checked on 2026-12-17); the guard
-    covers them so a new one cannot get in.
+    No code the guard checks runs or loads experimental code through
+    these calls today (checked on 2026-12-18). The one `subprocess` use
+    of an experimental path is in the allowlisted `experiments/08`
+    generator, which passes it to `git log` (lines 62-65).
 - It ignores docstrings. Comments never appear in the parsed code. Any
-  other string is ignored unless it is used to build or open a path. So
-  the citations allowed by Decision 1 pass, and the guard's own tests
-  include the `run_pilot_test.py:326-332` docstring as a case that must
-  not be flagged.
+  other string is ignored unless it is used in one of the ways listed
+  above. So the citations allowed by Decision 1 pass, and the guard's
+  own tests include the `run_pilot_test.py:326-332` docstring as a case
+  that must not be flagged.
 - It starts with an allowlist of exactly the seven files above. The
   allowlist lists files, not individual uses: an entry exempts every use
   in that file, so `worldcon_spike_test.py` is one entry even though it
