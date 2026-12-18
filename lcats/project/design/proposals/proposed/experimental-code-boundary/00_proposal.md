@@ -56,7 +56,7 @@ links are unchanged), five modules under `lcats/tests/` do this:
 
 Two durable experiments also read experimental files while they run:
 
-- `experiments/03_cross_segment_relation_pilot/regression_test_fuzzy_matcher_against_real_segments.py:190`
+- `experiments/03_cross_segment_relation_pilot/regression_test_fuzzy_matcher_against_real_segments.py:190-191`
   reads the annotation trial's `scenes.json` files, and skips them if
   they are missing.
 - `experiments/08_visualize_dogfood/generators/make_worldcon_sf_overlap.py:30-35`
@@ -201,6 +201,15 @@ Options considered:
   `discover -s tests -t .` (`v1/README_TESTS.md:16`). So each project
   declares its command in a small file. A project with no declaration is
   not run.
+- A project is the folder that holds a declaration, and the runner
+  starts the project's command from that folder. A top-level folder such
+  as `improved_mass_parser/` is not one project: it holds five copies of
+  `test_conservative_parser.py` in sibling folders, and
+  `upgrade_to_lcats_standards/` holds `v1`, `v3` and `v4`. Running either
+  as one command would bring back the name clash ruled out above. So
+  each such sibling folder is its own project with its own declaration.
+  Item 2 may instead let one declaration list several commands, each
+  with its own folder; Open Question 2 covers that choice.
 - A declared project fails if its command exits non-zero or runs zero
   tests. Exit status alone is not enough:
   `python -m unittest discover -s tests -p '*_test.py'` run from
@@ -248,11 +257,15 @@ Options considered:
     argument starts with `experimental.`;
   - `sys.path` changes whose argument refers to `experimental`;
   - string constants with `experimental` as a whole path segment, when
-    they are used to build or open a path. That covers
-    `"experimental"`, `"experimental/..."` and `"lcats/experimental"`
-    with no trailing slash. "Used to build or open a path" means passed
-    to `Path(...)`, `os.path.join` or `open`, joined with `/`, or
-    assigned to a name that is later used that way.
+    they are used to build or open a path, or to run or load code. That
+    covers `"experimental"`, `"experimental/..."` and
+    `"lcats/experimental"` with no trailing slash. "Used" means passed
+    to `Path(...)`, `os.path.join` or `open`; passed as a path or
+    argument to `subprocess` calls or `os.system`; passed to
+    `importlib.util.spec_from_file_location` or `runpy`; joined with
+    `/`; or assigned to a name that is later used in any of those ways.
+    No such run or load exists today (checked on 2026-12-17); the guard
+    covers them so a new one cannot get in.
 - It ignores docstrings. Comments never appear in the parsed code. Any
   other string is ignored unless it is used to build or open a path. So
   the citations allowed by Decision 1 pass, and the guard's own tests
@@ -269,6 +282,10 @@ Options considered:
   It does not count toward emptying the allowlist. Adding to it needs a
   change to this proposal or to `STYLE.md`, not just an edit to the
   guard.
+- It does not scan `.github/workflows/`. Only the advisory workflow from
+  Decision 3 will run experimental code there, and the rule text will
+  say that a workflow running the main suite must not reach into
+  `experimental/`. A later change can add workflow files to the guard.
 - The rule is written in four places:
   - `STYLE.md` §2, plus a pointer in §8;
   - `lcats/experimental/README.md`;
@@ -305,6 +322,8 @@ order:
    workflow.
 3. Declarations for the existing experimental projects. These are Kenny
    Moorman's projects, so this item needs his agreement and may be his PR.
+   Four projects cannot import their own code yet (Open Question 4), so
+   they stay undeclared until that is fixed.
 4. Moving `text_segmenter_test` and `rendering_test` onto fixtures under
    `lcats/tests/`.
 5. Moving `model_comparison_harness_test`, and the read in
@@ -332,22 +351,31 @@ order:
    Item 4 needs this answer.
 2. **Declaration format.** Item 2 settles the file name and schema. One
    example is `experimental_tests.json`, holding a command and optional
-   environment gates.
+   environment gates. Item 2 also decides whether one declaration may
+   list several commands, each with its own folder, or whether each
+   sibling folder needs its own declaration (see Decision 3).
 3. **Destinations.** Does `model_comparison` graduate to `experiments/`
    or keep its tests beside its code? Does the science-fiction trial go
    to `experiments/` or into `src/lcats/`?
-4. **The backmatter test cannot import.**
-   - `experimental/backmatter/` ships its own parser at
-     `backmatter/lcats/gatherers/mass_quantities/parser.py`.
-   - Its test (`tests/mass_quantities/terminal_editorial_test.py:5`)
-     imports `lcats.gatherers.mass_quantities.parser`.
-   - `backmatter/lcats/` has no `__init__.py`, so Python's import rules
-     (PEP 420) give priority to the installed `lcats` package. That
-     package has no `mass_quantities/parser.py`, either at this
-     proposal's head or on `main`.
-   - Run from `experimental/backmatter/`, the import fails with
-     `ImportError: cannot import name 'parser'`. Checked on 2026-12-17.
-   - Before item 3 declares this project's tests, agree with Kenny how
-     the test should reach its own copy, for example with a path set-up
-     like `upgrade_to_lcats_standards/v1/tests/mass_quantities/_paths.py`.
-     Otherwise leave the project undeclared.
+4. **Four projects' tests cannot import their own code.**
+   - `experimental/backmatter/`, `upgrade_to_lcats_standards/v3/` and
+     `upgrade_to_lcats_standards/v4/` each ship their own parser at
+     `<project>/lcats/gatherers/mass_quantities/parser.py`.
+   - Their tests import `lcats.gatherers.mass_quantities.parser`, for
+     example `backmatter/tests/mass_quantities/terminal_editorial_test.py:5`
+     and `v4/tests/mass_quantities/terminal_four_cases_test.py:5`.
+   - None of those `lcats/` folders has an `__init__.py`, so Python's
+     import rules (PEP 420) give priority to the installed `lcats`
+     package. That package has no `mass_quantities/parser.py`, either at
+     this proposal's head or on `main`.
+   - Run from the project folder, the import fails with
+     `ImportError: cannot import name 'parser'`. Checked for backmatter,
+     v3 and v4 on 2026-12-17.
+   - `v1` uses a different set-up that is also broken.
+     `v1/tests/mass_quantities/_paths.py:4` adds
+     `v1/lcats/gatherers/mass_quantities/` to `sys.path`, but `v1/` has
+     no `lcats/` folder. So the `_paths.py` pattern is not a working fix
+     as it stands.
+   - Before item 3 declares any of these four projects, agree with Kenny
+     how each test should reach its own copy of the code. Until then,
+     leave them undeclared.
