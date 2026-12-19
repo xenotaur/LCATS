@@ -10,7 +10,7 @@ controls wrong in every trial.
 This is a small set: nine hand-picked stories, one local model, three trials
 with two distinct outputs. It is not a corpus sample, and it does not validate
 the design or the model. The comparisons below are one rater's (Claude's)
-reading and are listed for the owner to accept or reject.
+reading. The owner accepted the hand-trial readings on 2026-12-19.
 
 ## What was run
 
@@ -37,7 +37,8 @@ each, not three, so the "three trials each" criterion is not met for them. In
 trials 1 and 2 their evidence stage was cut off twice and the date-aware stage
 never ran. Sunburn hit the token limits, 8,192 and then 16,384. Cthulhu's second
 attempt stopped at 14,144 output tokens, where input plus output reached the
-32,768-token context, so a higher token limit alone would not fix it.
+32,768-token context, so a higher token limit alone would not fix it. The owner
+accepted this gap on 2026-12-19, so the stability of these two stories is unknown.
 
 **Partial successes.** "Completed" includes stories where another stage failed.
 
@@ -159,7 +160,10 @@ auxiliary power station", which removed the claim that depends on the date.
 ## Comparison with the hand trial
 
 The hand trial (`heinlein_temporal_premise_trial.md`) is one rater's reading of
-six stories, not a gold standard. **Owner: accept or reject each disagreement.**
+six stories, not a gold standard. **On 2026-12-19 the owner accepted the hand
+trial's reading for all six stories**, including that invented characters and
+events do not by themselves make a story's world different from the author's. The
+disagreements below therefore count as model errors.
 
 | Story | Agreements | Disagreements |
 |---|---|---|
