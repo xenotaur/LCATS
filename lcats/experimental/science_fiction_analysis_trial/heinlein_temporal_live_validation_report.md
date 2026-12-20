@@ -71,13 +71,15 @@ accepted this gap on 2026-12-19, so the stability of these two stories is unknow
 | Pair | Model responses in both | Identical |
 |---|---|---|
 | Trial 1 and trial 2 | 35 | 35 |
-| Trial 1 and trial 3 | 33 | 0 |
-| Trial 2 and trial 3 | 33 | 0 |
+| Trial 1 and trial 3 | 34 | 0 |
+| Trial 2 and trial 3 | 34 | 0 |
 
 **The evidence stage varies on identical input.** Saved input hashes
 (`fingerprint.inputs` in each stage checkpoint) show the same payload, system
-prompt, tool schema and settings for all nine stories in all four runs, including
-the pre-fix trial. Trials 1 and 2 gave the same answers; the pre-fix trial and
+prompt, tool schema and settings on the first request for all nine stories in all
+four runs, including the pre-fix trial. The hashes do not cover retries: in trial
+3, The Blue Cross succeeded only on a retry at 16,384 tokens, so its answer is not
+an identical-settings comparison. Trials 1 and 2 gave the same answers; the pre-fix trial and
 trial 3 each gave different ones. That is three distinct outputs in four runs.
 
 **The date-aware stage varies on nearly identical input.** It reads the story
@@ -265,13 +267,11 @@ local, so the money cost is $0.
 |---|---|---|---|
 | Calls | 7 | 7 | 9 |
 | Input tokens (share of run) | 66,492 (17%) | 66,492 (17%) | 97,155 (20%) |
-| Output tokens (share of run) | 32,059 (25%) | 32,059 (25%) | 40,435 (32%) |
+| Output tokens (share of run) | 32,059 (25%) | 32,059 (25%) | 40,435 (34%) |
 | Stage time | 1,307 s | 990 s | 1,244 s |
 | Mean per story | 187 s | 141 s | 138 s |
 
-Trial 3's shares include The Blue Cross's cut-off evidence attempt (13,800 input
-and 8,192 output tokens). The runner's summary leaves out a cut-off attempt that
-later succeeds, so its trial 3 totals are too low by that amount.
+The run totals include cut-off attempts, whether or not a retry then succeeded.
 
 ## Recommended next steps
 
