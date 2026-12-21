@@ -1,0 +1,67 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 19813,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1508,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "text": "",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "The story introduces a new entity, R'lyeh and Cthulhu, not present in the real world.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-1cd02d030d47e6a6"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Angell\u2019s reaction to Wilcox and the Cthulhu myth drive the plot, making it essential.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-4401e9dabaf423d6"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "The narrative centers on human characters using scientific inquiry to investigate dreams and cults.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-871342f3bf663e39"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "Cthulhu\u2019s release causes madness, dreams, and events that affect the human protagonists.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-c1bf49136a8b75d3"
+        ]
+      },
+      {
+        "confidence": 0.2,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "The existence of an ancient cosmic entity violates established physics; no plausible explanation is offered.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      }
+    ]
+  }
+}

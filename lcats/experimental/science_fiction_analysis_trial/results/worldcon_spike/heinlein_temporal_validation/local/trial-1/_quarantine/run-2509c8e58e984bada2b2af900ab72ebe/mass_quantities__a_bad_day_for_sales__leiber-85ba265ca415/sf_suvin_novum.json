@@ -1,0 +1,11 @@
+{
+  "failure_kind": "ValueError",
+  "failure_message": "present Novum dimensions require supporting evidence",
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/trial-1/_raw/run-2509c8e58e984bada2b2af900ab72ebe/mass_quantities__a_bad_day_for_sales__leiber-85ba265ca415/sf_suvin_novum.json",
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_suvin_novum",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "title": "A Bad Day for Sales",
+  "tool_result": null
+}

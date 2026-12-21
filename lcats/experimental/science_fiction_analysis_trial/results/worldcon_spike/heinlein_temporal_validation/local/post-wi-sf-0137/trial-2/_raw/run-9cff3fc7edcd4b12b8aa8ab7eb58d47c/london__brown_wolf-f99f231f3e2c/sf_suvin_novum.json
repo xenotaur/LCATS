@@ -1,0 +1,55 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12355,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1771,
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_suvin_novum",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "{\"dominant_novum_id\":\"\", \"novum_candidates\":[{\"id\":\"novum-1\",\"description\":\"Wolf's extraordinary speed enabling travel of 100+ miles per day.\",\"novelty\":\"present\",\"cognitive_validation\":\"absent\",\"narrative_hegemony\":\"present\",\"evidence_ids\":{\"novelty\":[\"sfev-0cf76149a1a68ad5\"],\"narrative_hegemony\":[\"sfev-0cf76149a1a68ad5\"]},\"estrangement_evidence\":{\"storyworld_consequences\":\"Wolf's ability to traverse vast distances changes ownership disputes and plot progression.\",\"character_reaction\":\"Owners feel threatened by his speed; conflict over possession.\"}},{\"id\":\"novum-2\",\"description\":\"Narrator's claim of transmuting song into natural phenomena.\",\"novelty\":\"present\",\"cognitive_validation\":\"absent\",\"narrative_hegemony\":\"absent\",\"evidence_ids\":{\"novelty\":[\"sfev-8087a3119e88578d\"]},\"estrangement_evidence\":{\"storyworld_consequences\":\"No direct impact on plot; magical ability remains background.\",\"character_reaction\":\"None significant.\"}}]}",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "dominant_novum_id": "",
+    "novum_candidates": [
+      {
+        "cognitive_validation": "absent",
+        "description": "Wolf's extraordinary speed enabling travel of 100+ miles per day.",
+        "estrangement_evidence": {
+          "character_reaction": "Owners feel threatened by his speed; conflict over possession.",
+          "storyworld_consequences": "Wolf's ability to traverse vast distances changes ownership disputes and plot progression."
+        },
+        "evidence_ids": {
+          "narrative_hegemony": [
+            "sfev-0cf76149a1a68ad5"
+          ],
+          "novelty": [
+            "sfev-0cf76149a1a68ad5"
+          ]
+        },
+        "id": "novum-1",
+        "narrative_hegemony": "present",
+        "novelty": "present"
+      },
+      {
+        "cognitive_validation": "absent",
+        "description": "Narrator's claim of transmuting song into natural phenomena.",
+        "estrangement_evidence": {
+          "character_reaction": "None significant.",
+          "storyworld_consequences": "No direct impact on plot; magical ability remains background."
+        },
+        "evidence_ids": {
+          "novelty": [
+            "sfev-8087a3119e88578d"
+          ]
+        },
+        "id": "novum-2",
+        "narrative_hegemony": "absent",
+        "novelty": "present"
+      }
+    ]
+  }
+}

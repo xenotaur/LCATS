@@ -1,0 +1,77 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 7382,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1053,
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "text": "{\"heinlein_criteria\":[{\"criterion_id\":\"different\",\"status\":\"present\",\"supporting_evidence_ids\":[\"e2\",\"e4\",\"e5\"],\"counterevidence_ids\":[],\"rationale\":\"The world has eradicated disease, aging, and imposed population control\u2014clear departures from the present.\",\"confidence\":0.9},{\"criterion_id\":\"essential\",\"status\":\"present\",\"supporting_evidence_ids\":[\"e3\",\"e5\",\"e4\"],\"counterevidence_ids\":[],\"rationale\":\"Plot hinges on voluntary death culture and law requiring volunteers for newborns.\",\"confidence\":0.85},{\"criterion_id\":\"human\",\"status\":\"present\",\"supporting_evidence_ids\":[\"e12\"],\"counterevidence_ids\":[],\"rationale\":\"Father\u2019s decision to murder to secure volunteers is a human moral dilemma.\",\"confidence\":0.9},{\"criterion_id\":\"causal\",\"status\":\"present\",\"supporting_evidence_ids\":[\"e5\",\"e3\",\"e12\"],\"counterevidence_ids\":[],\"rationale\":\"New conditions (law, voluntary death) directly cause the crime.\",\"confidence\":0.85},{\"criterion_id\":\"plausible\",\"status\":\"present\",\"supporting_evidence_ids\":[\"e2\",\"e4\",\"e3\"],\"counterevidence_ids\":[],\"rationale\":\"Technological advances are plausible and do not violate known facts.\",\"confidence\":0.8}]}",
+  "title": "2 B R 0 2 B",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "The world has eradicated disease, aging, and imposed population control\u2014clear departures from the present.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "e2",
+          "e4",
+          "e5"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Plot hinges on voluntary death culture and law requiring volunteers for newborns.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "e3",
+          "e5",
+          "e4"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Father\u2019s decision to murder to secure volunteers is a human moral dilemma.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "e12"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "New conditions (law, voluntary death) directly cause the crime.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "e5",
+          "e3",
+          "e12"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Technological advances are plausible and do not violate known facts.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "e2",
+          "e4",
+          "e3"
+        ]
+      }
+    ]
+  }
+}

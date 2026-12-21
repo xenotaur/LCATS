@@ -1,0 +1,65 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 4969,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1170,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "{\"heinlein_criteria\":[{\"criterion_id\":\"different\",\"status\":\"absent\",\"supporting_evidence_ids\":[],\"counterevidence_ids\":[],\"rationale\":\"No new invention or setting change beyond ordinary world.\",\"confidence\":0.9},{\"criterion_id\":\"essential\",\"status\":\"absent\",\"supporting_evidence_ids\":[],\"counterevidence_ids\":[],\"rationale\":\"Story lacks a distinct new condition that is essential to the plot.\",\"confidence\":0.8},{\"criterion_id\":\"human\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-e93774a30b01ee1e\",\"sfev-b7ee51a01e72761f\"],\"counterevidence_ids\":[],\"rationale\":\"Plot centers on human characters\u2019 belief and actions regarding the bell.\",\"confidence\":0.85},{\"criterion_id\":\"causal\",\"status\":\"absent\",\"supporting_evidence_ids\":[],\"counterevidence_ids\":[],\"rationale\":\"No new condition introduced, so cannot cause the human problem.\",\"confidence\":0.8},{\"criterion_id\":\"plausible\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-1ec0bbe1431472a7\",\"sfev-2ca0a37056788467\"],\"counterevidence_ids\":[],\"rationale\":\"Story\u2019s premise does not violate known facts; owl sound plausible.\",\"confidence\":0.9}]}",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "No new invention or setting change beyond ordinary world.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Story lacks a distinct new condition that is essential to the plot.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Plot centers on human characters\u2019 belief and actions regarding the bell.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-e93774a30b01ee1e",
+          "sfev-b7ee51a01e72761f"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "No new condition introduced, so cannot cause the human problem.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Story\u2019s premise does not violate known facts; owl sound plausible.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-1ec0bbe1431472a7",
+          "sfev-2ca0a37056788467"
+        ]
+      }
+    ]
+  }
+}

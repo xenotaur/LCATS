@@ -1,0 +1,89 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 11852,
+  "model": "gpt-oss:20b",
+  "output_tokens": 5771,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "text": "",
+  "title": "A Case of Sunburn",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00180"
+        ],
+        "paraphrase": "Control of Marsport transferred to rebels.",
+        "quote": "Marsport was completely in the hands of the Rebels",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00192"
+        ],
+        "paraphrase": "Explanation that The Egg enhances magnetic fields.",
+        "quote": "The Egg amplifies the effect of magnetic fields, the way a lens concentrates light rays,\" answered Sir Stanrich.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00163"
+        ],
+        "paraphrase": "Spacecraft moved into orbit above The Egg.",
+        "quote": "The spaceship slid up orbit, overtaking the shining ovoid from which antennae sprouted like pins from a pin-cushion.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00146"
+        ],
+        "paraphrase": "The Egg will eventually reach Earth's orbit.",
+        "quote": "The Egg, trailing far behind Mars now, would overtake the planet gradually as the pull of the sun sped it up, but it would pass Mars well to sunward in its plunge toward the orbit of Earth.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00195"
+        ],
+        "paraphrase": "Marschop troops suffered severe sunburn and blindness.",
+        "quote": "severe burns over most of their bodies and were afflicted with acute conjunctivitis so badly they were half blinded.",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00147"
+        ],
+        "paraphrase": "Jonner expresses resignation after mission.",
+        "quote": "\"Well, we accomplished our mission, anyhow,\" Jonner said resignedly",
+        "raw_id": "e6"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00187"
+        ],
+        "paraphrase": "Contrast between rebels and burned Marscorp troops.",
+        "quote": "Rebel soldiers swarmed through the city... The few men and women they saw in Marscorp uniforms staggered around, groping blindly, their faces and arms fiery red and peeling from sunburn.",
+        "raw_id": "e7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 18624,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4119,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_evidence",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "text": "{\"evidence\":[{\"raw_id\":\"e1\",\"evidence_type\":\"storyworld_change\",\"quote\":\"Cthulhu still lives, too, I suppose, again in that chasm of stone which has shielded him since the sun was young. His accursed city is sunken once more\",\"paragraph_ids\":[\"p00113\"],\"paraphrase\":\"The ancient city R'lyeh has sunk, indicating a change in world geography.\",\"confidence\":0.9},{\"raw_id\":\"e2\",\"evidence_type\":\"scientific_or_technical_explanation\",\"quote\":\"After vigintillions of years great Cthulhu was loose again, and ravening for delight.\",\"paragraph_ids\":[\"p00105\"],\"paraphrase\":\"Explanation of the ancient being's release after a long time.\",\"confidence\":0.8},{\"raw_id\":\"e3\",\"evidence_type\":\"inquiry_or_scientific_method\",\"quote\":\"the piecing together of dissociated knowledge will open up such terrifying vistas of reality, and of our frightful position therein\",\"paragraph_ids\":[\"p00008\"],\"paraphrase\":\"The narrator describes scientific method of combining knowledge to reveal horror.\",\"confidence\":0.9},{\"raw_id\":\"e4\",\"evidence_type\":\"temporal_or_spatial_displacement\",\"quote\":\"March 1st\\u2014our February 28th according to the International Date Line\\u2014the earthquake and storm had come\",\"paragraph_ids\":[\"p00086\"],\"paraphrase\":\"Reference to date line causing temporal confusion.\",\"confidence\":0.8},{\"raw_id\":\"e5\",\"evidence_type\":\"extrapolative_consequence\",\"quote\":\"And what of this storm of April 2nd\u2014the date on which all dreams of the dank city ceased, and Wilcox emerged unharmed from the bondage of strange fever?\",\"paragraph_ids\":[\"p00086\"],\"paraphrase\":\"Speculation about future event's effect.\",\"confidence\":0.8},{\"raw_id\":\"e6\",\"evidence_type\":\"catastrophe\",\"quote\":\"six of the Emma's crew had died\",\"paragraph_ids\":[\"p00079\"],\"paraphrase\":\"Loss of life due to disaster.\",\"confidence\":0.7},{\"raw_id\":\"e7\",\"evidence_type\":\"character_reaction\",\"quote\":\"He questioned the sculptor with scientific minuteness; and studied with almost frantic intensity the bas-relief on which the youth had found himself working, chilled and clad only in his nightclothes, when waking had stolen bewilderingly over him.\",\"paragraph_ids\":[\"p00018\"],\"paraphrase\":\"Professor Angell's reaction to Wilcox.\",\"confidence\":0.9},{\"raw_id\":\"e8\",\"evidence_type\":\"reader_facing_contrast\",\"quote\":\"I have looked upon all that the universe has to hold of horror, and even the skies of spring and the flowers of summer must ever afterward be poison to me.\",\"paragraph_ids\":[\"p00112\"],\"paraphrase\":\"Contrast between expectation of beauty and horror.\",\"confidence\":0.9}]}",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00113"
+        ],
+        "paraphrase": "The ancient city R'lyeh has sunk, indicating a change in world geography.",
+        "quote": "Cthulhu still lives, too, I suppose, again in that chasm of stone which has shielded him since the sun was young. His accursed city is sunken once more",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00105"
+        ],
+        "paraphrase": "Explanation of the ancient being's release after a long time.",
+        "quote": "After vigintillions of years great Cthulhu was loose again, and ravening for delight.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00008"
+        ],
+        "paraphrase": "The narrator describes scientific method of combining knowledge to reveal horror.",
+        "quote": "the piecing together of dissociated knowledge will open up such terrifying vistas of reality, and of our frightful position therein",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00086"
+        ],
+        "paraphrase": "Reference to date line causing temporal confusion.",
+        "quote": "March 1st\u2014our February 28th according to the International Date Line\u2014the earthquake and storm had come",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00086"
+        ],
+        "paraphrase": "Speculation about future event's effect.",
+        "quote": "And what of this storm of April 2nd\u2014the date on which all dreams of the dank city ceased, and Wilcox emerged unharmed from the bondage of strange fever?",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.7,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00079"
+        ],
+        "paraphrase": "Loss of life due to disaster.",
+        "quote": "six of the Emma's crew had died",
+        "raw_id": "e6"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00018"
+        ],
+        "paraphrase": "Professor Angell's reaction to Wilcox.",
+        "quote": "He questioned the sculptor with scientific minuteness; and studied with almost frantic intensity the bas-relief on which the youth had found himself working, chilled and clad only in his nightclothes, when waking had stolen bewilderingly over him.",
+        "raw_id": "e7"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00112"
+        ],
+        "paraphrase": "Contrast between expectation of beauty and horror.",
+        "quote": "I have looked upon all that the universe has to hold of horror, and even the skies of spring and the flowers of summer must ever afterward be poison to me.",
+        "raw_id": "e8"
+      }
+    ]
+  }
+}

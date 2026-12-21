@@ -1,0 +1,128 @@
+{
+  "analysis_id": "mass_quantities__2_b_r_0_2_b__vonnegut-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-9"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 9,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "Edward K. Wehling Jr., age fifty-six, is the only man waiting in a hospital where not many people are born a day.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00007",
+        "premise_id": "premise-5",
+        "quote": "He was fifty\u2011six, a mere stripling in a population whose average age was one hundred and twenty\u2011nine.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "The waiting room is being redecorated as a memorial to a man who had volunteered to die.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00010",
+        "premise_id": "premise-7",
+        "quote": "The room was being redecorated as a memorial to a man who had volunteered to die.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "The Federal Bureau of Termination\u2019s telephone number is 2 B R 0 2 B.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00029",
+        "premise_id": "premise-9",
+        "quote": "The number was: '2 B R 0 2 B.'",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Wehling shoots Dr. Hitz, Leora Duncan, and then himself.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00100",
+        "premise_id": "premise-13",
+        "quote": "Wehling shot Dr. Hitz dead. 'There's room for one--a great big one,' he said.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "The painter calls 2 B R 0 2 B and gets an appointment.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00110",
+        "premise_id": "premise-14",
+        "quote": "He went to it, dialed the well\u2011remembered number: '2 B R 0 2 B.'",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/_raw/run-fd5cf525b750413281fddf5d3b865ba5/mass_quantities__2_b_r_0_2_b__vonnegut-90e306f7034f/sf_heinlein_temporal.json",
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "title": "2 B R 0 2 B"
+}

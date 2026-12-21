@@ -1,0 +1,89 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13712,
+  "model": "gpt-oss:20b",
+  "output_tokens": 5401,
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "{\"evidence\":[{\"raw_id\":\"e1\",\"evidence_type\":\"storyworld_change\",\"quote\":\"He was not seen to leave the inn yard. He was not seen again, ever.\",\"paragraph_ids\":[\"p00002\"],\"paraphrase\":\"The person vanished from the inn yard and never reappeared.\",\"confidence\":0.9},{\"raw_id\":\"e2\",\"evidence_type\":\"scientific_or_technical_explanation\",\"quote\":\"This rope was only long enough to reach to the window of the office on the second floor, directly below, but he managed to enter this by kicking the glass out of the window.\",\"paragraph_ids\":[\"p00132\"],\"paraphrase\":\"He used a makeshift rope to climb into the building through a window.\",\"confidence\":0.85},{\"raw_id\":\"e3\",\"evidence_type\":\"inquiry_or_scientific_method\",\"quote\":\"After interviewing this person and examining his papers, I am, I must confess, in much the same position.\",\"paragraph_ids\":[\"p00009\"],\"paraphrase\":\"The officer interviewed Bathurst and reviewed his documents.\",\"confidence\":0.8},{\"raw_id\":\"e4\",\"evidence_type\":\"temporal_or_spatial_displacement\",\"quote\":\"everything went black before my eyes\",\"paragraph_ids\":[\"p00027\"],\"paraphrase\":\"Bathurst experienced a blackout and found his coach replaced by a wagon.\",\"confidence\":0.8},{\"raw_id\":\"e5\",\"evidence_type\":\"extrapolative_consequence\",\"quote\":\"\\\"In my belief,\\\" says this Englishman, \\\"the whole mess is the result of the victory of the rebellious colonists in North America, and their blasted republic.\\\"\",\"paragraph_ids\":[\"p00100\"],\"paraphrase\":\"Bathurst attributes European turmoil to American independence.\",\"confidence\":0.85},{\"raw_id\":\"e6\",\"evidence_type\":\"catastrophe\",\"quote\":\"the man calling himself Benjamin Bathurst was shot and killed by a sentry at the Ministry of Police, while attempting to escape from custody.\",\"paragraph_ids\":[\"p00130\"],\"paraphrase\":\"Bathurst is killed by a sentry during an escape attempt.\",\"confidence\":0.9},{\"raw_id\":\"e7\",\"evidence_type\":\"character_reaction\",\"quote\":\"Frankly, I am unwilling to take any further action in the matter without your advice.\",\"paragraph_ids\":[\"p00007\"],\"paraphrase\":\"Krutz expresses reluctance to act without higher approval.\",\"confidence\":0.8}]}",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00002"
+        ],
+        "paraphrase": "The person vanished from the inn yard and never reappeared.",
+        "quote": "He was not seen to leave the inn yard. He was not seen again, ever.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00132"
+        ],
+        "paraphrase": "He used a makeshift rope to climb into the building through a window.",
+        "quote": "This rope was only long enough to reach to the window of the office on the second floor, directly below, but he managed to enter this by kicking the glass out of the window.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00009"
+        ],
+        "paraphrase": "The officer interviewed Bathurst and reviewed his documents.",
+        "quote": "After interviewing this person and examining his papers, I am, I must confess, in much the same position.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00027"
+        ],
+        "paraphrase": "Bathurst experienced a blackout and found his coach replaced by a wagon.",
+        "quote": "everything went black before my eyes",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00100"
+        ],
+        "paraphrase": "Bathurst attributes European turmoil to American independence.",
+        "quote": "\"In my belief,\" says this Englishman, \"the whole mess is the result of the victory of the rebellious colonists in North America, and their blasted republic.\"",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00130"
+        ],
+        "paraphrase": "Bathurst is killed by a sentry during an escape attempt.",
+        "quote": "the man calling himself Benjamin Bathurst was shot and killed by a sentry at the Ministry of Police, while attempting to escape from custody.",
+        "raw_id": "e6"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00007"
+        ],
+        "paraphrase": "Krutz expresses reluctance to act without higher approval.",
+        "quote": "Frankly, I am unwilling to take any further action in the matter without your advice.",
+        "raw_id": "e7"
+      }
+    ]
+  }
+}

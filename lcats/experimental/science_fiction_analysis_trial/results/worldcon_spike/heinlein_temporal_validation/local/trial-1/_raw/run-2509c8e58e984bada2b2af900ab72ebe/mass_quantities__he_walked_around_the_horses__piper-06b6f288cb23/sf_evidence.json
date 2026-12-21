@@ -1,0 +1,79 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13712,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2190,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "He disappeared from the world.",
+        "quote": "Benjamin Bathurst vanished, inexplicably and utterly.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00008"
+        ],
+        "paraphrase": "The officer interviewed Bathurst and examined his documents.",
+        "quote": "After interviewing this person and examining his papers, I am, I must confess, in much the same position.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00100"
+        ],
+        "paraphrase": "Bathurst attributes European turmoil to American Revolution.",
+        "quote": "In my belief, the whole mess is the result of the victory of the rebellious colonists in North America, and their blasted republic.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00130"
+        ],
+        "paraphrase": "Bathurst was killed by a guard.",
+        "quote": "the man calling himself Benjamin Bathurst was shot and killed by a sentry at the Ministry of Police, while attempting to escape from custody.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00060"
+        ],
+        "paraphrase": "Hartenstein expresses doubt and wants to avoid involvement.",
+        "quote": "I have the strongest doubts of the man's story... I must ask to be excused from dealing with this matter.",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00117"
+        ],
+        "paraphrase": "Official documents appear authentic but are actually forged.",
+        "quote": "It was impossible that Baron von Stein should sign a paper of the sort he did, or that it should be sealed by the Chancellery\u2014yet it bears both Stein's signature and my seal.",
+        "raw_id": "e6"
+      }
+    ]
+  }
+}

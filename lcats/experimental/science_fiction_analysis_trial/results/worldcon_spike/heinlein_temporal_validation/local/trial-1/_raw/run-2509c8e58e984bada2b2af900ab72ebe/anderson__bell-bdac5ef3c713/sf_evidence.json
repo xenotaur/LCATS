@@ -1,0 +1,99 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 3743,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2525,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_evidence",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00010"
+        ],
+        "paraphrase": "A physical bell is found in a forest house.",
+        "quote": "The long stems twined round the gable, on which there hung a small bell.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00004"
+        ],
+        "paraphrase": "The sound is explained as coming from an owl in a hollow tree.",
+        "quote": "he said that the sound proceeded from a very large owl, in a hollow tree; a sort of learned owl, that continually knocked its head against the branches.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00004"
+        ],
+        "paraphrase": "The person publishes a treatise after claiming title.",
+        "quote": "he got the place of 'Universal Bell-ringer', and wrote yearly a short treatise 'On the Owl'.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00015"
+        ],
+        "paraphrase": "The character intends to travel far beyond usual limits.",
+        "quote": "I must and will find the bell, even if I am obliged to go to the end of the world.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00018"
+        ],
+        "paraphrase": "The character plans a future action of climbing a rock.",
+        "quote": "I will climb up yonder rock.",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00016"
+        ],
+        "paraphrase": "Apes threaten to attack the character.",
+        "quote": "Shall we thrash him? He is the son of a king!",
+        "raw_id": "e6"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00009"
+        ],
+        "paraphrase": "A child expresses disbelief about the bell's existence.",
+        "quote": "\u201cThat surely cannot be the bell,\u201d said one of the children, lying down and listening.",
+        "raw_id": "e7"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00003"
+        ],
+        "paraphrase": "People compare the forest experience to a picnic as contrasting.",
+        "quote": "It was very romantic, and that it was quite a different sort of thing to a pic-nic or tea-party.",
+        "raw_id": "e8"
+      }
+    ]
+  }
+}

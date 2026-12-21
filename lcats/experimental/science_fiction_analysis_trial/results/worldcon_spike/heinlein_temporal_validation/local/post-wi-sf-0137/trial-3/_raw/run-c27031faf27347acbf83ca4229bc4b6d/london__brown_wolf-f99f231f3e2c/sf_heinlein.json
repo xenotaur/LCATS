@@ -1,0 +1,26 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12932,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2464,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "confidence": 0.7,
+    "counterevidence_ids": [],
+    "criterion_id": "different",
+    "rationale": "Wolf travels unusually fast across state lines, a condition not found in real world.",
+    "status": "present",
+    "supporting_evidence_ids": [
+      "sfev-489383075a301575",
+      "sfev-eea47210fef0e082"
+    ]
+  }
+}

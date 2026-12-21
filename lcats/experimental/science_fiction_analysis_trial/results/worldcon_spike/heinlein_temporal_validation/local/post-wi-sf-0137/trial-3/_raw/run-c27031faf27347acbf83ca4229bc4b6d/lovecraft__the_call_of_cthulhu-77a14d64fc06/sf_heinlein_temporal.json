@@ -1,0 +1,105 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 18927,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4840,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "text": "",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-5"
+      ],
+      "rationale": "human problem of madness and investigation caused by new supernatural premises",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-5"
+      ],
+      "rationale": "new supernatural conditions drive plot",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "Cthulhu is an ancient cosmic entity that lies dormant beneath the sunken city of R'lyeh.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00035",
+        "premise_id": "premise-1",
+        "quote": "\" Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.\"",
+        "timeline": []
+      },
+      {
+        "claim": "There is an ancient cult devoted to Cthulhu, possessing artifacts such as the bas-relief and stone idol.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00014",
+        "premise_id": "premise-2",
+        "quote": "head ' CTHULHU CULT'",
+        "timeline": []
+      },
+      {
+        "claim": "The bas-relief was discovered in a locked box of Professor Angell's papers.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00012",
+        "premise_id": "premise-3",
+        "quote": "The bas-relief was a rough rectangle less than an inch thick",
+        "timeline": []
+      },
+      {
+        "claim": "Professor Angell died in winter of 1926-27.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "false",
+        "paragraph_id": "p00010",
+        "premise_id": "premise-4",
+        "quote": "My knowledge of the thing began in the winter of 1926-27 with the death of my grand-uncle, George Gammell Angell",
+        "timeline": []
+      },
+      {
+        "claim": "Wilcox had a dream of Cthulhu after seeing the bas-relief.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00015",
+        "premise_id": "premise-5",
+        "quote": "I made it last night in a dream of strange cities",
+        "timeline": []
+      },
+      {
+        "claim": "An earthquake on March 1, 1925 caused heightened dreams among sensitive people.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "unknown",
+        "paragraph_id": "p00086",
+        "premise_id": "premise-6",
+        "quote": "March 1st\u2014our February 28th according to the International Date Line\u2014the earthquake and storm had come",
+        "timeline": []
+      }
+    ]
+  }
+}

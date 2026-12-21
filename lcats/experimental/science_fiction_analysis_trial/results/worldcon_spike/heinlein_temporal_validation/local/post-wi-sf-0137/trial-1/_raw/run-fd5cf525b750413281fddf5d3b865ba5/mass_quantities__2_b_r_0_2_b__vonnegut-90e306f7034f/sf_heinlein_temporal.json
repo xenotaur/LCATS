@@ -1,0 +1,286 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 6043,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4763,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "text": "",
+  "title": "2 B R 0 2 B",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-10"
+      ],
+      "rationale": "Wehling\u2019s desire to keep all three children is created by the law requiring volunteers for newborn survival.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-9",
+        "premise-10"
+      ],
+      "rationale": "The voluntary death law and the existence of the Federal Bureau of Termination are essential to the plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "premise-1",
+        "quote": "There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "All diseases were conquered and old age was also conquered.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00003",
+        "premise_id": "premise-2",
+        "quote": "All diseases were conquered. So was old age.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Death, barring accidents, is an adventure for volunteers.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00004",
+        "premise_id": "premise-3",
+        "quote": "Death, barring accidents, was an adventure for volunteers.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The population of the United States was stabilized at forty-million souls.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00005",
+        "premise_id": "premise-4",
+        "quote": "The population of the United States was stabilized at forty-million souls.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Edward K. Wehling Jr., age fifty-six, is the only man waiting in a hospital where not many people are born a day.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00007",
+        "premise_id": "premise-5",
+        "quote": "He was fifty\u2011six, a mere stripling in a population whose average age was one hundred and twenty\u2011nine.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Edward K. Wehling Jr.\u2019s wife will have triplets, his first children.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00008",
+        "premise_id": "premise-6",
+        "quote": "X-rays had revealed that his wife was going to have triplets. The children would be his first.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The waiting room is being redecorated as a memorial to a man who had volunteered to die.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00010",
+        "premise_id": "premise-7",
+        "quote": "The room was being redecorated as a memorial to a man who had volunteered to die.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "A mural depicting a very neat garden with doctors, nurses, and workers is being painted in the waiting room.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "incidental",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00012",
+        "premise_id": "premise-8",
+        "quote": "The mural he was working on depicted a very neat garden. Men and women in white, doctors and nurses, turned the soil, planted seedlings, sprayed bugs, spread fertilizer.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The Federal Bureau of Termination\u2019s telephone number is 2 B R 0 2 B.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00029",
+        "premise_id": "premise-9",
+        "quote": "The number was: '2 B R 0 2 B.'",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The law requires that no newborn child can survive unless the parents find someone who will volunteer to die; triplets require three volunteers.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00069",
+        "premise_id": "premise-10",
+        "quote": "The law said that no newborn child could survive unless the parents of the child could find someone who would volunteer to die. Triplets, if they were all to live, called for three volunteers.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Dr. Hitz was responsible for setting up the very first gas chamber in Chicago.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "incidental",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00056",
+        "premise_id": "premise-11",
+        "quote": "He was responsible for setting up the very first gas chamber in Chicago.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The institution is referred to as the Catbox among other names.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "incidental",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00030",
+        "premise_id": "premise-12",
+        "quote": "Catbox",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Wehling shoots Dr. Hitz, Leora Duncan, and then himself.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00100",
+        "premise_id": "premise-13",
+        "quote": "Wehling shot Dr. Hitz dead. 'There's room for one--a great big one,' he said.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The painter calls 2 B R 0 2 B and gets an appointment.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00110",
+        "premise_id": "premise-14",
+        "quote": "He went to it, dialed the well\u2011remembered number: '2 B R 0 2 B.'",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

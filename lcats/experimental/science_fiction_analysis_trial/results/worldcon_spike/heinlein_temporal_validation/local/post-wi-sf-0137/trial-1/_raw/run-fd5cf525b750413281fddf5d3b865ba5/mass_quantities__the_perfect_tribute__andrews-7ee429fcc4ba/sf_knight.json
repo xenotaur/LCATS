@@ -1,0 +1,30 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 10137,
+  "model": "gpt-oss:20b",
+  "output_tokens": 886,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_knight",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "criterion_1": "absent",
+    "criterion_2": "absent",
+    "criterion_3": "absent",
+    "criterion_4": {
+      "evidence_ids": [
+        "sfev-51a59ea3e3f52417"
+      ],
+      "rationale": "The boy predicts that Lincoln\u2019s speech will become part of the standard curriculum fifty years later, an extrapolative consequence.",
+      "status": "present"
+    },
+    "criterion_5": "absent",
+    "criterion_6": "absent",
+    "criterion_7": "absent"
+  }
+}

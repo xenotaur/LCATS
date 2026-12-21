@@ -1,0 +1,213 @@
+{
+  "attempt": 1,
+  "effective_max_tokens": 8192,
+  "outcome": "tool_call",
+  "request": {
+    "max_tokens": 8192,
+    "model": "gpt-oss:20b",
+    "temperature": 0.0,
+    "tool_choice": {
+      "function": {
+        "name": "record_heinlein_temporal_premises"
+      },
+      "type": "function"
+    },
+    "tools": [
+      {
+        "function": {
+          "description": "Record a story's material premises with their standing timelines and the author-frame essential and causal statuses.",
+          "name": "record_heinlein_temporal_premises",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "causal": {
+                "additionalProperties": false,
+                "properties": {
+                  "premise_ids": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "rationale": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "present",
+                      "ambiguous",
+                      "absent",
+                      "not_assessable"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "premise_ids",
+                  "rationale"
+                ],
+                "type": "object"
+              },
+              "essential": {
+                "additionalProperties": false,
+                "properties": {
+                  "premise_ids": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "rationale": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "present",
+                      "ambiguous",
+                      "absent",
+                      "not_assessable"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "premise_ids",
+                  "rationale"
+                ],
+                "type": "object"
+              },
+              "premises": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim": {
+                      "type": "string"
+                    },
+                    "dated_prediction": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "claim": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "date",
+                        "claim"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "kind": {
+                      "enum": [
+                        "counterfactual_divergence",
+                        "ordinary"
+                      ],
+                      "type": "string"
+                    },
+                    "materiality": {
+                      "enum": [
+                        "central",
+                        "incidental",
+                        "substantial"
+                      ],
+                      "type": "string"
+                    },
+                    "novel_at_composition": {
+                      "enum": [
+                        "false",
+                        "true",
+                        "unknown"
+                      ],
+                      "type": "string"
+                    },
+                    "paragraph_id": {
+                      "type": "string"
+                    },
+                    "premise_id": {
+                      "type": "string"
+                    },
+                    "quote": {
+                      "type": "string"
+                    },
+                    "timeline": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "from": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "standing": {
+                            "enum": [
+                              "contested",
+                              "contradicted",
+                              "open",
+                              "supported"
+                            ],
+                            "type": "string"
+                          },
+                          "to": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "from",
+                          "to",
+                          "standing",
+                          "source"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "premise_id",
+                    "kind",
+                    "claim",
+                    "paragraph_id",
+                    "quote",
+                    "materiality",
+                    "novel_at_composition",
+                    "dated_prediction",
+                    "timeline"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "premises",
+              "essential",
+              "causal"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "request_source": "provider",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "version": "worldcon-spike-request-record-v1"
+}

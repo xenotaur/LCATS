@@ -1,0 +1,45 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 14316,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2474,
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_suvin_novum",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "dominant_novum_id": "sfev-7ba9042038f625e8",
+    "estrangement_evidence": [
+      {
+        "character_reaction_evidence_ids": [
+          "sfev-5ce704e7a35d1f3b"
+        ],
+        "consequence_evidence_ids": [
+          "sfev-27c889ddfc8846df"
+        ],
+        "contrast_evidence_ids": [
+          "sfev-7ba9042038f625e8"
+        ]
+      }
+    ],
+    "novum_candidates": [
+      {
+        "cognitive_validation_evidence_ids": [
+          "sfev-716940c0f206d2b4"
+        ],
+        "id": "sfev-7ba9042038f625e8",
+        "narrative_hegemony_evidence_ids": [
+          "sfev-27c889ddfc8846df"
+        ],
+        "novelty_evidence_ids": [
+          "sfev-7ba9042038f625e8"
+        ]
+      }
+    ]
+  }
+}

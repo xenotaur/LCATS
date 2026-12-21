@@ -1,0 +1,1184 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "mass_quantities__2_b_r_0_2_b__vonnegut-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "Heinlein adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Heinlein adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "Heinlein adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "Heinlein adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "Heinlein adjudication did not complete.",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-10b06d6e14d1d28d",
+        "failures": [
+          {
+            "kind": "ValueError",
+            "message": "present Heinlein criteria require supporting evidence",
+            "recoverable": true,
+            "stage": "heinlein"
+          }
+        ],
+        "interval": {
+          "definite_count": 0,
+          "possible_count": 0,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": null,
+            "source_run_id": null,
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-10b06d6e14d1d28d",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 7382,
+            "output": 1053
+          }
+        },
+        "status": "failed",
+        "story_hash": "a51dee7ace494363160d6a783509d3d39c3fd5b9005a2e0f031dcdf26c6238f2",
+        "verdict": "indeterminate"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "mass_quantities__2_b_r_0_2_b__vonnegut-heinlein-temporal-v2",
+        "assessment": {
+          "category": "evergreen",
+          "causal_as_written": {
+            "premise_ids": [
+              "premise-10"
+            ],
+            "rationale": "Wehling’s desire to keep all three children is created by the law requiring volunteers for newborn survival.",
+            "status": "present"
+          },
+          "comparison_with_existing": [],
+          "condition": null,
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "present",
+          "essential_as_written": {
+            "premise_ids": [
+              "premise-10"
+            ],
+            "rationale": "The voluntary death law and the existence of the Federal Bureau of Termination are essential to the plot.",
+            "status": "present"
+          },
+          "human": {
+            "source_heinlein_analysis_id": null,
+            "status": "not_computed"
+          },
+          "per_premise": [
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-1",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-2",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-3",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-4",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-6",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-8",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-10",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-11",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            },
+            {
+              "calendar_expired": false,
+              "condition": null,
+              "premise_id": "premise-12",
+              "relation": "stable",
+              "status_as_written": "present",
+              "status_today": "present"
+            }
+          ],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 5,
+              "substantial": 1
+            },
+            "counted": 6,
+            "has": true
+          },
+          "today_reason": null,
+          "verdict_as_written": "indeterminate"
+        },
+        "composition": {
+          "caveats": [
+            "The Gutenberg 'Produced from' note names the issue transcribed, which is consistent with, but does not prove, first appearance.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1962-01",
+          "override": true,
+          "sources": [
+            {
+              "basis": "Two opened sources agree (2026-12-11): Wikipedia, 2 B R 0 2 B, first published in the January 1962 issue of If: Worlds of Science Fiction; Project Gutenberg ebook 21279, 'Produced from Worlds of If, January 1962.' A publication month is an upper bound on composition. Accepted by the owner on 2026-12-11.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1962-01"
+            }
+          ]
+        },
+        "criterion_adjustments": [
+          {
+            "criterion": "essential",
+            "reason": "removed references to quarantined premises",
+            "removed_premise_ids": [
+              "premise-9"
+            ],
+            "status_after": "present",
+            "status_before": "present"
+          }
+        ],
+        "evidence_set_id": "sfes-10b06d6e14d1d28d",
+        "existing_statuses": {},
+        "failures": [],
+        "model_knowledge_cutoff": null,
+        "premise_quarantine": [
+          {
+            "premise": {
+              "claim": "Edward K. Wehling Jr., age fifty-six, is the only man waiting in a hospital where not many people are born a day.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "substantial",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00007",
+              "premise_id": "premise-5",
+              "quote": "He was fifty‑six, a mere stripling in a population whose average age was one hundred and twenty‑nine.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "story",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "The waiting room is being redecorated as a memorial to a man who had volunteered to die.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "substantial",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00010",
+              "premise_id": "premise-7",
+              "quote": "The room was being redecorated as a memorial to a man who had volunteered to die.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "story",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "The Federal Bureau of Termination’s telephone number is 2 B R 0 2 B.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00029",
+              "premise_id": "premise-9",
+              "quote": "The number was: '2 B R 0 2 B.'",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "story",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "Wehling shoots Dr. Hitz, Leora Duncan, and then himself.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00100",
+              "premise_id": "premise-13",
+              "quote": "Wehling shot Dr. Hitz dead. 'There's room for one--a great big one,' he said.",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "story",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "The painter calls 2 B R 0 2 B and gets an appointment.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00110",
+              "premise_id": "premise-14",
+              "quote": "He went to it, dialed the well‑remembered number: '2 B R 0 2 B.'",
+              "timeline": [
+                {
+                  "from": null,
+                  "source": "story",
+                  "standing": "supported",
+                  "to": null
+                }
+              ]
+            },
+            "reason": "quote is not in the cited paragraph"
+          }
+        ],
+        "premises": [
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 33,
+              "quote": "There were no prisons, no slums, no insane asylums, no cripples, no\npoverty, no wars."
+            },
+            "claim": "There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-1",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "offset": 120,
+              "quote": "All diseases were conquered. So was old age."
+            },
+            "claim": "All diseases were conquered and old age was also conquered.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-2",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "offset": 166,
+              "quote": "Death, barring accidents, was an adventure for volunteers."
+            },
+            "claim": "Death, barring accidents, is an adventure for volunteers.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-3",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 226,
+              "quote": "The population of the United States was stabilized at forty-million\nsouls."
+            },
+            "claim": "The population of the United States was stabilized at forty-million souls.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-4",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 606,
+              "quote": "X-rays had revealed that his wife was going to have triplets. The\nchildren would be his first."
+            },
+            "claim": "Edward K. Wehling Jr.’s wife will have triplets, his first children.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "true",
+            "premise_id": "premise-6",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 1414,
+              "quote": "The mural he was working on depicted a very neat garden. Men and women\nin white, doctors and nurses, turned the soil, planted seedlings,\nsprayed bugs, spread fertilizer."
+            },
+            "claim": "A mural depicting a very neat garden with doctors, nurses, and workers is being painted in the waiting room.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "incidental",
+            "novel_at_composition": "true",
+            "premise_id": "premise-8",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 8814,
+              "quote": "The law said that no newborn child could survive unless the parents of\nthe child could find someone who would volunteer to die. Triplets, if\nthey were all to live, called for three volunteers."
+            },
+            "claim": "The law requires that no newborn child can survive unless the parents find someone who will volunteer to die; triplets require three volunteers.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-10",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 7515,
+              "quote": "He was\nresponsible for setting up the very first gas chamber in Chicago."
+            },
+            "claim": "Dr. Hitz was responsible for setting up the very first gas chamber in Chicago.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "incidental",
+            "novel_at_composition": "true",
+            "premise_id": "premise-11",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "offset": 4048,
+              "quote": "Catbox"
+            },
+            "claim": "The institution is referred to as the Catbox among other names.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "incidental",
+            "novel_at_composition": "true",
+            "premise_id": "premise-12",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "story",
+                "standing": "supported",
+                "to": null
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-10b06d6e14d1d28d",
+          "prompt_hash": "4673d6a9cceebadf359d0cc4075261fc250cc0a92a52046107347d99fae41aa1",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 6043,
+            "output": 4763
+          }
+        },
+        "status": "complete",
+        "story_hash": "a51dee7ace494363160d6a783509d3d39c3fd5b9005a2e0f031dcdf26c6238f2"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "mass_quantities__2_b_r_0_2_b__vonnegut-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-12d510b865469288",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-12d510b865469288",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-12d510b865469288",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-12d510b865469288",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-12d510b865469288",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-10b06d6e14d1d28d",
+        "failures": [],
+        "interval": {
+          "definite_count": 5,
+          "possible_count": 5,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-10b06d6e14d1d28d",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 7238,
+            "output": 2024
+          }
+        },
+        "status": "complete",
+        "story_hash": "a51dee7ace494363160d6a783509d3d39c3fd5b9005a2e0f031dcdf26c6238f2"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "mass_quantities__2_b_r_0_2_b__vonnegut-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "novum-1",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-1",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-3e90a4301a3c0fbb",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-2",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-2",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-ef053d5f543d6269",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-3",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-3",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-cc99f820ce3600e3",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-4",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-4",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-508c8e72649147d0",
+                "evidence_set_id": "sfes-10b06d6e14d1d28d"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-10b06d6e14d1d28d",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-10b06d6e14d1d28d",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 7075,
+            "output": 1965
+          }
+        },
+        "status": "complete",
+        "story_hash": "a51dee7ace494363160d6a783509d3d39c3fd5b9005a2e0f031dcdf26c6238f2"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-10b06d6e14d1d28d",
+    "heinlein_temporal_analysis_id": "mass_quantities__2_b_r_0_2_b__vonnegut-heinlein-temporal-v2",
+    "knight_analysis_id": "mass_quantities__2_b_r_0_2_b__vonnegut-knight-v1",
+    "suvin_novum_analysis_id": "mass_quantities__2_b_r_0_2_b__vonnegut-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-10b06d6e14d1d28d",
+      "quarantined": [],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 12840,
+            "paragraph_ids": [
+              "p00100",
+              "p00101",
+              "p00102"
+            ],
+            "start_char": 12591
+          },
+          "confidence": 0.95,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-12d510b865469288",
+          "evidence_type": "catastrophe",
+          "paraphrase": "The father kills Dr Hitz, Leora Duncan, and himself in a single act.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e6",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Wehling shot Dr. Hitz dead. \"There's room for one--a great big one,\" he said. And then he shot Leora Duncan. \"It's only death,\" he said to her as she fell. \"There! Room for two.\" And then he shot himself, making room for all three of his children."
+        },
+        {
+          "anchor": {
+            "end_char": 164,
+            "paragraph_ids": [
+              "p00003"
+            ],
+            "start_char": 120
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-3e90a4301a3c0fbb",
+          "evidence_type": "scientific_or_technical_explanation",
+          "paraphrase": "Diseases and aging have been eradicated through technology or medicine.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e2",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "All diseases were conquered. So was old age."
+        },
+        {
+          "anchor": {
+            "end_char": 9006,
+            "paragraph_ids": [
+              "p00069"
+            ],
+            "start_char": 8814
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-508c8e72649147d0",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "A legal requirement forces parents to secure volunteers for each newborn; triplets need three volunteers.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e5",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The law said that no newborn child could survive unless the parents of the child could find someone who would volunteer to die. Triplets, if they were all to live, called for three volunteers."
+        },
+        {
+          "anchor": {
+            "end_char": 13419,
+            "paragraph_ids": [
+              "p00106"
+            ],
+            "start_char": 13227
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-5e6f2c4b4df84eb6",
+          "evidence_type": "extrapolative_consequence",
+          "paraphrase": "The painter considers potential negative outcomes such as war, plague, and starvation as consequences of the world’s conditions.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e8",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "All the answers that the painter could think of were grim. Even grimmer, surely, than a Catbox, a Happy Hooligan, an Easy Go. He thought of war. He thought of plague. He thought of starvation."
+        },
+        {
+          "anchor": {
+            "end_char": 118,
+            "paragraph_ids": [
+              "p00002"
+            ],
+            "start_char": 33
+          },
+          "confidence": 0.95,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-c48b7200babdd6a7",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "The world has eliminated various social problems such as prisons and poverty.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars."
+        },
+        {
+          "anchor": {
+            "end_char": 300,
+            "paragraph_ids": [
+              "p00005"
+            ],
+            "start_char": 226
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-cc99f820ce3600e3",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "Population control has fixed the U.S. population to 40 million people.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The population of the United States was stabilized at forty-million souls."
+        },
+        {
+          "anchor": {
+            "end_char": 31,
+            "paragraph_ids": [
+              "p00001"
+            ],
+            "start_char": 0
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-dadcffad49ec4abe",
+          "evidence_type": "reader_facing_contrast",
+          "paraphrase": "Narrator describes an idealized state that contrasts with later events.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e9",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Everything was perfectly swell."
+        },
+        {
+          "anchor": {
+            "end_char": 12991,
+            "paragraph_ids": [
+              "p00104"
+            ],
+            "start_char": 12900
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-dfd07083ad738260",
+          "evidence_type": "character_reaction",
+          "paraphrase": "The painter observes the aftermath with a reflective demeanor.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e7",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The painter sat on the top of his stepladder, looking down reflectively on the sorry scene."
+        },
+        {
+          "anchor": {
+            "end_char": 224,
+            "paragraph_ids": [
+              "p00004"
+            ],
+            "start_char": 166
+          },
+          "confidence": 0.85,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-ef053d5f543d6269",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "Voluntary death is treated as an adventurous activity in this society.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e3",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Death, barring accidents, was an adventure for volunteers."
+        }
+      ],
+      "story_hash": "a51dee7ace494363160d6a783509d3d39c3fd5b9005a2e0f031dcdf26c6238f2",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "partial_success": {
+    "completed_stages": [
+      "evidence",
+      "knight",
+      "suvin_novum",
+      "heinlein_temporal"
+    ],
+    "failed_stages": [
+      {
+        "kind": "ValueError",
+        "message": "present Heinlein criteria require supporting evidence",
+        "recoverable": true,
+        "stage": "heinlein"
+      }
+    ]
+  },
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "a51dee7ace494363160d6a783509d3d39c3fd5b9005a2e0f031dcdf26c6238f2",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

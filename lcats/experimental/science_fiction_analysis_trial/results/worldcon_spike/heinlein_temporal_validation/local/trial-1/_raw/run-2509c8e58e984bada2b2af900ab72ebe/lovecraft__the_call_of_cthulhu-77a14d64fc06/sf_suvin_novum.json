@@ -1,0 +1,38 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 19506,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1787,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_suvin_novum",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "text": "",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": {
+    "dominant_novum_id": "",
+    "novum_candidates": [
+      {
+        "cognitive_validation": "absent",
+        "estrangement_evidence": [
+          "sfev-1cd02d030d47e6a6"
+        ],
+        "narrative_hegemony": "present",
+        "novelty": "present",
+        "novum_id": "sfev-1cd02d030d47e6a6"
+      },
+      {
+        "cognitive_validation": "absent",
+        "estrangement_evidence": [
+          "sfev-e10dd56d1c913bdd"
+        ],
+        "narrative_hegemony": "absent",
+        "novelty": "absent",
+        "novum_id": "sfev-e10dd56d1c913bdd"
+      }
+    ]
+  }
+}

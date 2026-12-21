@@ -1,0 +1,61 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 9926,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1094,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 1,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "No new invention or condition introduced.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 1,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Dependent on different, which is absent.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Lincoln's speech failure is a human problem evident in audience reaction.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-4969532f4b6a962e"
+        ]
+      },
+      {
+        "confidence": 1,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "No new condition causes the human problem.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Contradicts established historical fact; no plausible alternate explanation provided.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      }
+    ]
+  }
+}

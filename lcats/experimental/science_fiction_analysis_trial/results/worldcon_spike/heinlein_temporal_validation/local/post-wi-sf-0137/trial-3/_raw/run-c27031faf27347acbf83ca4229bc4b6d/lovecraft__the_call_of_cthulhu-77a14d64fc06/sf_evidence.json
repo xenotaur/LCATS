@@ -1,0 +1,99 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 18624,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4553,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_evidence",
+  "story_id": "lovecraft/the_call_of_cthulhu",
+  "story_path": "lovecraft/the_call_of_cthulhu/story.json",
+  "text": "",
+  "title": "The Call of Cthulhu by H. P. Lovecraft",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.85,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00113"
+        ],
+        "paraphrase": "Cthulhu remains alive in a stone chasm.",
+        "quote": "Cthulhu still lives, too, I suppose, again in that chasm of stone which has shielded him since the sun was young.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00031"
+        ],
+        "paraphrase": "Description of the bas-relief material as unknown to geology.",
+        "quote": "The material was a soapy, greenish-black stone with its golden or iridescent flecks and striations resembled nothing familiar to geology or mineralogy.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "inquiry_or_scientific_method",
+        "paragraph_ids": [
+          "p00021"
+        ],
+        "paraphrase": "Professor Angell's systematic dream reporting.",
+        "quote": "Professor Angell had quickly instituted a prodigiously far-flung body of inquiries amongst nearly all the friends whom he could question without impertinence, asking for nightly reports of their dreams.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "temporal_or_spatial_displacement",
+        "paragraph_ids": [
+          "p00100"
+        ],
+        "paraphrase": "Explorers land on a monstrous acropolis.",
+        "quote": "Johansen and his men landed at a sloping mud-bank on this monstrous Acropolis, and clambered slipperily up over titan oozy blocks which could have been no mortal staircase.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00055"
+        ],
+        "paraphrase": "Future rise of Cthulhu when stars align.",
+        "quote": "When the stars were right again, Cthulhu would rise and bring the earth again beneath his sway.",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00055"
+        ],
+        "paraphrase": "Sinking of the city R'lyeh.",
+        "quote": "The great stone city R'lyeh, with its monoliths and sepulchers, had sunk beneath the waves.",
+        "raw_id": "e6"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00112"
+        ],
+        "paraphrase": "Narrator's horror and fear.",
+        "quote": "I have looked upon all that the universe has to hold of horror, and even the skies of spring and the flowers of summer must ever afterward be poison to me.",
+        "raw_id": "e7"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00065"
+        ],
+        "paraphrase": "Rationalist stance contrasted with supernatural evidence.",
+        "quote": "My attitude was still one of absolute materialism, as I wish it still were , and I discounted with almost inexplicable perversity the coincidence of the dream notes...",
+        "raw_id": "e8"
+      }
+    ]
+  }
+}

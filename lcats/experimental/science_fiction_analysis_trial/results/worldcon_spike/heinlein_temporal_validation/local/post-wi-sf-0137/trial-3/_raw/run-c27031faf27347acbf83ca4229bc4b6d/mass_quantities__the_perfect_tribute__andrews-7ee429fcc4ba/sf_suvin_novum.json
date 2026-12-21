@@ -1,0 +1,29 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 9558,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2394,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_suvin_novum",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "dominant_novum_id": "",
+    "novum_candidates": [
+      {
+        "cognitive_validation": "absent",
+        "evidence_ids": [
+          "sfev-109b24a9dce60233"
+        ],
+        "id": "novum-01",
+        "narrative_hegemony": "absent",
+        "novelty": "present"
+      }
+    ]
+  }
+}

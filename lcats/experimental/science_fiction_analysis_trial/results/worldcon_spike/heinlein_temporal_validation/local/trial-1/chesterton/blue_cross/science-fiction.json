@@ -1,0 +1,651 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "chesterton__blue_cross-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.2,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "No new inventions or alternate reality introduced.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.2,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Story lacks essential new conditions.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "Plot centers on human crime and detective pursuit.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-759498e0076ad1f5",
+                "evidence_set_id": "sfes-13435bf2191414d5"
+              }
+            ]
+          },
+          {
+            "confidence": 0.2,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "No new conditions cause the human problem.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.3,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "Miracles claim violates established facts, lacking plausibility.",
+            "status": "absent",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-13435bf2191414d5",
+        "failures": [],
+        "interval": {
+          "definite_count": 1,
+          "possible_count": 1,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-13435bf2191414d5",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 14216,
+            "output": 1571
+          }
+        },
+        "status": "complete",
+        "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b",
+        "verdict": "does_not_qualify"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "chesterton__blue_cross-heinlein-temporal-v1",
+        "assessment": {
+          "category": "not_applicable",
+          "causal_as_written": {
+            "premise_ids": [],
+            "rationale": "Heinlein temporal adjudication did not complete.",
+            "status": "not_assessable"
+          },
+          "comparison_with_existing": [],
+          "condition": null,
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "absent",
+          "essential_as_written": {
+            "premise_ids": [],
+            "rationale": "Heinlein temporal adjudication did not complete.",
+            "status": "not_assessable"
+          },
+          "human": {
+            "source_heinlein_analysis_id": null,
+            "status": "not_computed"
+          },
+          "per_premise": [],
+          "plausible_as_written": "present",
+          "plausible_today": "present",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 0,
+              "substantial": 0
+            },
+            "counted": 0,
+            "has": false
+          },
+          "today_reason": null,
+          "verdict_as_written": "indeterminate"
+        },
+        "composition": {
+          "caveats": [
+            "Moderate independence: both sources are Wikipedia pages.",
+            "A search-result summary (not opened) gave June 1910 for the same appearance; it is not relied on.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1910-07",
+          "override": true,
+          "sources": [
+            {
+              "basis": "Two opened sources agree (2026-12-11): Wikipedia, The Blue Cross (short story), and Wikipedia, Father Brown: first published as 'Valentin Follows a Curious Trail' in The Saturday Evening Post, 23 July 1910, then as 'The Blue Cross' in The Story-Teller, September 1910. A publication month is an upper bound on composition. Accepted by the owner on 2026-12-11.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1910-07"
+            }
+          ]
+        },
+        "evidence_set_id": "sfes-13435bf2191414d5",
+        "existing_statuses": {},
+        "failures": [
+          {
+            "kind": "ValueError",
+            "message": "premise quote is not in paragraph 'p00001'",
+            "recoverable": true,
+            "stage": "heinlein_temporal"
+          }
+        ],
+        "model_knowledge_cutoff": null,
+        "premises": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": null,
+            "source_run_id": null,
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-13435bf2191414d5",
+          "prompt_hash": "bcfb1f8c712a8e22faac3d2cf4dd0ede1a4af28b95a7482c377ccb32233b6ec2",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 13782,
+            "output": 2840
+          }
+        },
+        "status": "failed",
+        "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "chesterton__blue_cross-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-13435bf2191414d5",
+        "failures": [],
+        "interval": {
+          "definite_count": 0,
+          "possible_count": 0,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-13435bf2191414d5",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 14072,
+            "output": 1745
+          }
+        },
+        "status": "complete",
+        "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "chesterton__blue_cross-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "novum-1",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-1",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-759498e0076ad1f5",
+                "evidence_set_id": "sfes-13435bf2191414d5"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-2",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-2",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-aaffcb94fbfc4c56",
+                "evidence_set_id": "sfes-13435bf2191414d5"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-3",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-3",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-70cd018dce06b43e",
+                "evidence_set_id": "sfes-13435bf2191414d5"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-4",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-4",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-3dfdf12e35119531",
+                "evidence_set_id": "sfes-13435bf2191414d5"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-13435bf2191414d5",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "4323ea60415b5cfbc32f8f70b7d75340ff3d5784",
+            "source_run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-13435bf2191414d5",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 13909,
+            "output": 1320
+          }
+        },
+        "status": "complete",
+        "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-13435bf2191414d5",
+    "heinlein_analysis_id": "chesterton__blue_cross-heinlein-v1",
+    "knight_analysis_id": "chesterton__blue_cross-knight-v1",
+    "suvin_novum_analysis_id": "chesterton__blue_cross-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-13435bf2191414d5",
+      "quarantined": [
+        {
+          "candidate": {
+            "confidence": 0.85,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "inquiry_or_scientific_method",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00009"
+            ],
+            "paraphrase": "The detective uses an unconventional search strategy by exploring wrong places.",
+            "quote": "Instead of going to the right places—banks,—police stations,—rendezvous—he systematically went to the wrong places; knocked at every empty house, turned down every cul de sac, went up every lane blocked with rubbish, went round every crescent that led him uselessly out of the way.",
+            "raw_id": "e2",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        }
+      ],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 13796,
+            "paragraph_ids": [
+              "p00014"
+            ],
+            "start_char": 13627
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-3dfdf12e35119531",
+          "evidence_type": "character_reaction",
+          "paraphrase": "The waiter reacts with confusion and denies any joke.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e3",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The waiter, when this irony grew clearer, stammeringly assured him that the establishment had certainly no such intention; it must be a most curious mistake."
+        },
+        {
+          "anchor": {
+            "end_char": 8102,
+            "paragraph_ids": [
+              "p00007"
+            ],
+            "start_char": 8041
+          },
+          "confidence": 0.7,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-70cd018dce06b43e",
+          "evidence_type": "reader_facing_contrast",
+          "paraphrase": "Narrator contrasts miracles with expectation by stating they occur.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The most incredible thing about miracles is that they happen."
+        },
+        {
+          "anchor": {
+            "end_char": 1902,
+            "paragraph_ids": [
+              "p00003"
+            ],
+            "start_char": 1693
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-759498e0076ad1f5",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "The world becomes calm after Flambeau stops his crimes.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "It is many years now since this colossus of crime suddenly ceased keeping the world in a turmoil; and when he ceased, as they said after the death of Roland, there was a great quiet upon the earth."
+        },
+        {
+          "anchor": {
+            "end_char": 28702,
+            "paragraph_ids": [
+              "p00070"
+            ],
+            "start_char": 28493
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-aaffcb94fbfc4c56",
+          "evidence_type": "temporal_or_spatial_displacement",
+          "paraphrase": "Characters move from a narrow street to an open sky area.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e5",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The street they threaded was so narrow and shut in by shadows that when they came out unexpectedly into the void common and vast sky they were startled to find the evening still so light and clear."
+        }
+      ],
+      "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "chesterton/blue_cross",
+  "partial_success": {
+    "completed_stages": [
+      "evidence",
+      "knight",
+      "suvin_novum",
+      "heinlein"
+    ],
+    "failed_stages": [
+      {
+        "kind": "ValueError",
+        "message": "premise quote is not in paragraph 'p00001'",
+        "recoverable": true,
+        "stage": "heinlein_temporal"
+      }
+    ]
+  },
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b",
+  "story_path": "chesterton/blue_cross/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

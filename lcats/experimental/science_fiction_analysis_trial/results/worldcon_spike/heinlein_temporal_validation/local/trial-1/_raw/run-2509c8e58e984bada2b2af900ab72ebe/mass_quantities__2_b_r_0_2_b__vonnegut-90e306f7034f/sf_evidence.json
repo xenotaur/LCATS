@@ -1,0 +1,91 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5833,
+  "model": "gpt-oss:20b",
+  "output_tokens": 3840,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "text": "{\"evidence\":[{\"raw_id\":\"e1\",\"evidence_type\":\"storyworld_change\",\"quote\":\"There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.\",\"paragraph_ids\":[\"p00002\"],\"paraphrase\":\"The world has eliminated various social problems.\",\"confidence\":0.9},{\"raw_id\":\"e2\",\"evidence_type\":\"scientific_or_technical_explanation\",\"quote\":\"All diseases were conquered. So was old age.\",\"paragraph_ids\":[\"p00003\"],\"paraphrase\":\"Medical advances eradicated disease and aging.\",\"confidence\":0.85},{\"raw_id\":\"e3\",\"evidence_type\":\"storyworld_change\",\"quote\":\"The population of the United States was stabilized at forty-million souls.\",\"paragraph_ids\":[\"p00005\"],\"paraphrase\":\"Population capped at 40 million.\",\"confidence\":0.85},{\"raw_id\":\"e4\",\"evidence_type\":\"storyworld_change\",\"quote\":\"Death, barring accidents, was an adventure for volunteers.\",\"paragraph_ids\":[\"p00004\"],\"paraphrase\":\"Policy treats death as volunteer adventure.\",\"confidence\":0.8},{\"raw_id\":\"e5\",\"evidence_type\":\"extrapolative_consequence\",\"quote\":\"The law said that no newborn child could survive unless the parents of the child could find someone who would volunteer to die. Triplets, if they were all to live, called for three volunteers.\",\"paragraph_ids\":[\"p00069\"],\"paraphrase\":\"Birth policy requires a volunteer per child, leading to multiple deaths for triplets.\",\"confidence\":0.9},{\"raw_id\":\"e6\",\"evidence_type\":\"catastrophe\",\"quote\":\"Wehling shot Dr. Hitz dead. \\\"There's room for one--a great big one,\\\" he said.\\nAnd then he shot Leora Duncan. \\\"It's only death,\\\" he said to her as she fell. \\\"There! Room for two.\\\"\\nAnd then he shot himself, making room for all three of his children.\",\"paragraph_ids\":[\"p00100\",\"p00101\",\"p00102\"],\"paraphrase\":\"A series of shootings resulting in deaths.\",\"confidence\":0.95},{\"raw_id\":\"e7\",\"evidence_type\":\"character_reaction\",\"quote\":\"Wehling, the waiting father, mumbled something without raising his head.\\nAnd then he fell silent again.\",\"paragraph_ids\":[\"p00036\"],\"paraphrase\":\"Wehling shows subdued reaction while waiting.\",\"confidence\":0.8}]}",
+  "title": "2 B R 0 2 B",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00002"
+        ],
+        "paraphrase": "The world has eliminated various social problems.",
+        "quote": "There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00003"
+        ],
+        "paraphrase": "Medical advances eradicated disease and aging.",
+        "quote": "All diseases were conquered. So was old age.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00005"
+        ],
+        "paraphrase": "Population capped at 40 million.",
+        "quote": "The population of the United States was stabilized at forty-million souls.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00004"
+        ],
+        "paraphrase": "Policy treats death as volunteer adventure.",
+        "quote": "Death, barring accidents, was an adventure for volunteers.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00069"
+        ],
+        "paraphrase": "Birth policy requires a volunteer per child, leading to multiple deaths for triplets.",
+        "quote": "The law said that no newborn child could survive unless the parents of the child could find someone who would volunteer to die. Triplets, if they were all to live, called for three volunteers.",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00100",
+          "p00101",
+          "p00102"
+        ],
+        "paraphrase": "A series of shootings resulting in deaths.",
+        "quote": "Wehling shot Dr. Hitz dead. \"There's room for one--a great big one,\" he said.\nAnd then he shot Leora Duncan. \"It's only death,\" he said to her as she fell. \"There! Room for two.\"\nAnd then he shot himself, making room for all three of his children.",
+        "raw_id": "e6"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00036"
+        ],
+        "paraphrase": "Wehling shows subdued reaction while waiting.",
+        "quote": "Wehling, the waiting father, mumbled something without raising his head.\nAnd then he fell silent again.",
+        "raw_id": "e7"
+      }
+    ]
+  }
+}

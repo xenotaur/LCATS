@@ -1,0 +1,131 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13960,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2302,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "text": "",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5"
+      ],
+      "rationale": "The human problem of pursuit and theft is caused by these premises.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5"
+      ],
+      "rationale": "These premises are essential to the plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "Valentin is the head of the Paris police and a famous investigator.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-1",
+        "quote": "For this was Valentin himself, the head of the Paris police and the most famous investigator of the world;",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Flambeau is a notorious criminal who has escaped many times.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "premise-2",
+        "quote": "the police of three countries had tracked the great criminal at last from Ghent to Brussels, from Brussels to the Hook of Holland;",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Father Brown is a priest from Essex carrying a silver cross with sapphires.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00071",
+        "premise_id": "premise-3",
+        "quote": "Father Brown from Essex was bringing up a silver cross with sapphires, a relic of considerable value, to show some of the foreign priests at the congress.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "An Eucharistic Congress is taking place in London where priests gather.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "premise-4",
+        "quote": "the unfamiliarity and confusion of the Eucharistic Congress, then taking place in London;",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Flambeau stole the silver cross from Father Brown.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00107",
+        "premise_id": "premise-5",
+        "quote": "Flambeau tore a brown\u2011paper parcel out of his inner pocket and rent it in pieces.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

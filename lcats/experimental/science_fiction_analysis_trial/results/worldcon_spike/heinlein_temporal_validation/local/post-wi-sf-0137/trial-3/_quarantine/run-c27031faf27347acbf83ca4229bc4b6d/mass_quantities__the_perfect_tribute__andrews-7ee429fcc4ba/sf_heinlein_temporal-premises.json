@@ -1,0 +1,53 @@
+{
+  "analysis_id": "mass_quantities__the_perfect_tribute__andrews-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-3"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    },
+    {
+      "criterion": "causal",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-3"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 4,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "A young Confederate soldier named Carter Hampton Blair was wounded at Gettysburg and later met Abraham Lincoln in a prison hospital.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00027",
+        "premise_id": "premise-3",
+        "quote": "\"He's in the prison hospital there--in that big building,\" he pointed down the street. \"He was wounded at Gettysburg.\"",
+        "timeline": [
+          {
+            "from": null,
+            "source": "Fictional narrative",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      "reason": "quote is not in the cited paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/mass_quantities__the_perfect_tribute__andrews-7ee429fcc4ba/sf_heinlein_temporal.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "title": "The Perfect Tribute"
+}

@@ -1,0 +1,67 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12428,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1880,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "{\"heinlein_criteria\":[{\"criterion_id\":\"different\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-e96c2e34c497abe4\"],\"counterevidence_ids\":[],\"rationale\":\"Wolf travels far beyond normal limits, a new condition.\",\"confidence\":0.8},{\"criterion_id\":\"essential\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-e96c2e34c497abe4\"],\"counterevidence_ids\":[],\"rationale\":\"The plot revolves around Wolf\u2019s extraordinary speed and its consequences.\",\"confidence\":0.7},{\"criterion_id\":\"human\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-e96c2e34c497abe4\"],\"counterevidence_ids\":[],\"rationale\":\"Wolf\u2019s speed causes a human ownership dispute between Walt and Skiff Miller.\",\"confidence\":0.6},{\"criterion_id\":\"causal\",\"status\":\"present\",\"supporting_evidence_ids\":[\"sfev-e96c2e34c497abe4\"],\"counterevidence_ids\":[],\"rationale\":\"The new condition directly creates the human conflict over Wolf\u2019s ownership.\",\"confidence\":0.7},{\"criterion_id\":\"plausible\",\"status\":\"absent\",\"supporting_evidence_ids\":[],\"counterevidence_ids\":[],\"rationale\":\"Wolf\u2019s speed violates known biology and no explanation is provided, so plausibility fails.\",\"confidence\":0.4}]}",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "Wolf travels far beyond normal limits, a new condition.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-e96c2e34c497abe4"
+        ]
+      },
+      {
+        "confidence": 0.7,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "The plot revolves around Wolf\u2019s extraordinary speed and its consequences.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-e96c2e34c497abe4"
+        ]
+      },
+      {
+        "confidence": 0.6,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Wolf\u2019s speed causes a human ownership dispute between Walt and Skiff Miller.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-e96c2e34c497abe4"
+        ]
+      },
+      {
+        "confidence": 0.7,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "The new condition directly creates the human conflict over Wolf\u2019s ownership.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-e96c2e34c497abe4"
+        ]
+      },
+      {
+        "confidence": 0.4,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Wolf\u2019s speed violates known biology and no explanation is provided, so plausibility fails.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      }
+    ]
+  }
+}

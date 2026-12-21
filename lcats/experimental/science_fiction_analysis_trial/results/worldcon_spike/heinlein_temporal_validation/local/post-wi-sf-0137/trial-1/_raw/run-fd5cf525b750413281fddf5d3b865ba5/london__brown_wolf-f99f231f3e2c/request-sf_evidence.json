@@ -1,0 +1,88 @@
+{
+  "attempt": 1,
+  "effective_max_tokens": 8192,
+  "outcome": "tool_call",
+  "request": {
+    "max_tokens": 8192,
+    "model": "gpt-oss:20b",
+    "temperature": 0.0,
+    "tool_choice": {
+      "function": {
+        "name": "record_science_fiction_evidence"
+      },
+      "type": "function"
+    },
+    "tools": [
+      {
+        "function": {
+          "description": "Record neutral, story-grounded evidence candidates.",
+          "name": "record_science_fiction_evidence",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "confidence": {
+                      "type": "number"
+                    },
+                    "evidence_type": {
+                      "enum": [
+                        "storyworld_change",
+                        "scientific_or_technical_explanation",
+                        "inquiry_or_scientific_method",
+                        "temporal_or_spatial_displacement",
+                        "extrapolative_consequence",
+                        "catastrophe",
+                        "character_reaction",
+                        "reader_facing_contrast"
+                      ],
+                      "type": "string"
+                    },
+                    "paragraph_ids": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "paraphrase": {
+                      "type": "string"
+                    },
+                    "quote": {
+                      "type": "string"
+                    },
+                    "raw_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "raw_id",
+                    "evidence_type",
+                    "quote",
+                    "paragraph_ids",
+                    "paraphrase",
+                    "confidence"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "evidence"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "request_source": "provider",
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_evidence",
+  "story_id": "london/brown_wolf",
+  "version": "worldcon-spike-request-record-v1"
+}

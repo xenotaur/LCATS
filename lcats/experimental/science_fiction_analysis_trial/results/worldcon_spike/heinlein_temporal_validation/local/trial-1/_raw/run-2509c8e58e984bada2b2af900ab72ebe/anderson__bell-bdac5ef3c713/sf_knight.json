@@ -1,0 +1,59 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 4825,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1565,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_knight",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "knight_criteria": [
+      {
+        "criterion_id": "criterion_1",
+        "evidence_ids": [
+          "sfev-2ca0a37056788467"
+        ],
+        "rationale": "The story includes a speculative scientific explanation that the bell sound originates from an owl in a hollow tree.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_2",
+        "evidence_ids": [
+          "sfev-1ec0bbe1431472a7"
+        ],
+        "rationale": "A physical bell is found and hung on a house, materially affecting the setting as the source of the mysterious sound.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_3",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_4",
+        "evidence_ids": [
+          "sfev-527a7dea6fcb6d8d"
+        ],
+        "rationale": "Character plans to climb a rock, an extrapolative consequence derived from earlier events.",
+        "status": "present"
+      },
+      {
+        "criterion_id": "criterion_5",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_6",
+        "status": "absent"
+      },
+      {
+        "criterion_id": "criterion_7",
+        "status": "absent"
+      }
+    ]
+  }
+}

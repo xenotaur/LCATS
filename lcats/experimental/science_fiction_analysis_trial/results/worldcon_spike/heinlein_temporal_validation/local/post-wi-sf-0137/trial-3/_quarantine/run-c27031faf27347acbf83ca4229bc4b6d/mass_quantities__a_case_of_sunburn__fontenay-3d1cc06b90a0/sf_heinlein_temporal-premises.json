@@ -1,0 +1,78 @@
+{
+  "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-temporal-v2",
+  "criterion_adjustments": [
+    {
+      "criterion": "essential",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-3",
+        "premise-5",
+        "premise-7"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    },
+    {
+      "criterion": "causal",
+      "reason": "removed references to quarantined premises",
+      "removed_premise_ids": [
+        "premise-3",
+        "premise-5",
+        "premise-7"
+      ],
+      "status_after": "present",
+      "status_before": "present"
+    }
+  ],
+  "kept_premise_count": 5,
+  "quarantined_premises": [
+    {
+      "premise": {
+        "claim": "The Egg is an experimental laboratory and auxiliary power station orbiting Mars.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00021",
+        "premise_id": "premise-3",
+        "quote": "It's an experimental laboratory and an auxiliary power station, and they've been experimenting with it as an auxiliary power station.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Marscorp is the Official Government of Mars, controlling space travel.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00056",
+        "premise_id": "premise-5",
+        "quote": "Marscorp also was the OGM\u2014 the Official Government of Mars, or, as the colonists read the initials, 'Old Greedy Marscorp'.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    },
+    {
+      "premise": {
+        "claim": "Plan Blue involves capturing The Egg and towing it into Earthward orbit.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00020",
+        "premise_id": "premise-7",
+        "quote": "Our job is to capture a Marscorp G-boat, get to that spaceship, capture The Egg and tow it into an Earthward orbit.",
+        "timeline": []
+      },
+      "reason": "quote is not in the cited paragraph"
+    }
+  ],
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/mass_quantities__a_case_of_sunburn__fontenay-3d1cc06b90a0/sf_heinlein_temporal.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "title": "A Case of Sunburn"
+}

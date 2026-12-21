@@ -1,0 +1,148 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 4612,
+  "model": "gpt-oss:20b",
+  "output_tokens": 3395,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "anderson/bell",
+  "story_path": "anderson/bell/story.json",
+  "text": "",
+  "title": "Anderson - The Bell",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3"
+      ],
+      "rationale": "New conditions create desire to discover source of bell and become Universal Bell-ringer.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5",
+        "premise-6"
+      ],
+      "rationale": "All new conditions drive plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "A strange wondrous tone was heard in the narrow streets of a large town.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-1",
+        "quote": "For a strange wondrous tone was heard in the narrow streets of a large town.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The tones came from a church in the still forest.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "premise-2",
+        "quote": "It was as if the tones came from a church in the still forest;",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The king vowed that whoever discovered the source would be titled Universal Bell-ringer.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00003",
+        "premise_id": "premise-3",
+        "quote": "The king of the country was also observant of it, and vowed that he who could discover whence the sounds proceeded, should have the title of \u201cUniversal Bell-ringer,\u201d even if it were not really a bell.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "The sound proceeded from a very large owl in a hollow tree.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00004",
+        "premise_id": "premise-4",
+        "quote": "he said that the sound proceeded from a very large owl, in a hollow tree; a sort of learned owl, that continually knocked its head against the branches.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "Children confirmed went out to find the bell on the day of confirmation.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00005",
+        "premise_id": "premise-5",
+        "quote": "It was the day of confirmation... The children that had been confirmed went out of the town; and from the wood was borne towards them the sounds of the unknown bell with wonderful distinctness.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      },
+      {
+        "claim": "A small bell hung on a little house made of branches in the forest.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00010",
+        "premise_id": "premise-6",
+        "quote": "They afterwards came to a little house, made of branches and the bark of trees; a large wild apple-tree bent over it, as if it would shower down all its blessings on the roof, where roses were blooming. The long stems twined round the gable, on which there hung a small bell.",
+        "timeline": [
+          {
+            "from": null,
+            "source": "story",
+            "standing": "supported",
+            "to": null
+          }
+        ]
+      }
+    ]
+  }
+}

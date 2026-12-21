@@ -1,0 +1,92 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 13782,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2840,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "text": "",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "p1",
+        "p2"
+      ],
+      "rationale": "The human problem of capturing Flambeau arises from his existence as a criminal and Father Brown's role as detective.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p4",
+        "p5"
+      ],
+      "rationale": "These fictional characters and objects are required for the plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "Valentin himself is the head of the Paris police and the most famous investigator of the world.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "p1",
+        "quote": "\"Valentin himself, the head of the Paris police and the most famous investigator of the world\"",
+        "timeline": []
+      },
+      {
+        "claim": "Flambeau is a great criminal being tracked by the police across Europe.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00002",
+        "premise_id": "p2",
+        "quote": "\"Flambeau was in England. The police of three countries had tracked the great criminal at last from Ghent to Brussels, from Brussels to the Hook of Holland\"",
+        "timeline": []
+      },
+      {
+        "claim": "The story takes place during an Eucharistic Congress in London.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "substantial",
+        "novel_at_composition": "unknown",
+        "paragraph_id": "p00002",
+        "premise_id": "p3",
+        "quote": "\"the unfamiliarity and confusion of the Eucharistic Congress, then taking place in London\"",
+        "timeline": []
+      },
+      {
+        "claim": "Father Brown has a silver cross with sapphires that he intends to show at the congress.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00072",
+        "premise_id": "p4",
+        "quote": "\"a silver cross with sapphires\"",
+        "timeline": []
+      },
+      {
+        "claim": "Flambeau steals the silver cross with sapphires and hides it in Westminster.",
+        "dated_prediction": null,
+        "kind": "ordinary",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00071",
+        "premise_id": "p5",
+        "quote": "\"Flambeau had stolen the silver cross with sapphires\"",
+        "timeline": []
+      }
+    ]
+  }
+}

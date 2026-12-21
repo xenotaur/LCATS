@@ -1,0 +1,11 @@
+{
+  "failure_kind": "ValueError",
+  "failure_message": "sf_heinlein tool_result must contain a 'heinlein_criteria' list; got keys ['confidence', 'counterevidence_ids', 'criterion_id', 'rationale', 'status', 'supporting_evidence_ids']",
+  "raw_response_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-3/_raw/run-c27031faf27347acbf83ca4229bc4b6d/london__brown_wolf-f99f231f3e2c/sf_heinlein.json",
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "title": "London - Brown Wolf",
+  "tool_result": null
+}

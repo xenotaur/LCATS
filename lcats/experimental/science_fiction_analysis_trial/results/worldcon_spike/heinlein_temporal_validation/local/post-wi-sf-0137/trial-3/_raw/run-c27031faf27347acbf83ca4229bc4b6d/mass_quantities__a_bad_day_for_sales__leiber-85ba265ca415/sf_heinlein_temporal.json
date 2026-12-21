@@ -1,0 +1,105 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5418,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4496,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/a_bad_day_for_sales__leiber",
+  "story_path": "mass_quantities/a_bad_day_for_sales__leiber/story.json",
+  "text": "",
+  "title": "A Bad Day for Sales",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "premise-4",
+        "premise-5"
+      ],
+      "rationale": "Premise-4 causes intoxication of minors, Premise-5 causes city destruction, both human problems in the narrative.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "premise-1",
+        "premise-2",
+        "premise-3",
+        "premise-4",
+        "premise-5",
+        "premise-6"
+      ],
+      "rationale": "All listed premises are essential to the story's plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "Robie is a mobile sales robot that searches for customers and sells merchandise.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00004",
+        "premise_id": "premise-1",
+        "quote": "For Robie was the logical conclusion of the development of vending machines. All the earlier ones had stood in one place, on a floor or hanging on a wall, and blankly delivered merchandise in return for coins, whereas Robie searched for customers.",
+        "timeline": []
+      },
+      {
+        "claim": "Robie will be manufactured by Shuler Vending Machines.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00004",
+        "premise_id": "premise-2",
+        "quote": "to be manufactured by Shuler Vending Machines, provided the public invested enough in stocks to give the company capital to go into mass production.",
+        "timeline": []
+      },
+      {
+        "claim": "Mars Blood is a drink sold by Robie, featuring a spray applicator and fingerstalls that mask fingers except nails.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00040",
+        "premise_id": "premise-3",
+        "quote": "\"Mars Blood, complete with spray applicator and fit\u2011all fingerstalls that mask each finger completely except for the nail.\"",
+        "timeline": []
+      },
+      {
+        "claim": "Poppy Pop is an alcoholic beverage licensed for sale to adults, sold by Robie.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00058",
+        "premise_id": "premise-4",
+        "quote": "\"Just give me a quarter or\u2014 in the case of adults, one dollar and a quarter; I'm licensed to dispense intoxicating liquors\"",
+        "timeline": []
+      },
+      {
+        "claim": "Silver\u2011green paint foils radar.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00057",
+        "premise_id": "premise-5",
+        "quote": "\"The silver\u2011green was a newly developed paint that foiled radar.\"",
+        "timeline": []
+      },
+      {
+        "claim": "An orange flower exploded above Manhattan, destroying skyscrapers and the city.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00059",
+        "premise_id": "premise-6",
+        "quote": "\"Just three seconds later, the silver\u2011green bud bloomed above Manhattan into a globular orange flower.\"",
+        "timeline": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 11554,
+  "model": "gpt-oss:20b",
+  "output_tokens": 3734,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_heinlein_temporal",
+  "story_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "text": "",
+  "title": "A Case of Sunburn",
+  "tool_result": {
+    "causal": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "rationale": "The human problem of surviving and winning the war is created by these new conditions.",
+      "status": "present"
+    },
+    "essential": {
+      "premise_ids": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "rationale": "These premises are essential to the plot.",
+      "status": "present"
+    },
+    "premises": [
+      {
+        "claim": "Human settlements exist on Mars, including Mars City less than fifty miles east of the rendezvous point.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p003",
+        "premise_id": "p1",
+        "quote": "for Mars City was less than fifty miles east of them.",
+        "timeline": []
+      },
+      {
+        "claim": "Gravity-boats (G-boats) transport cargo between Earth and Mars, operating from a spaceport on Mars.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p032",
+        "premise_id": "p2",
+        "quote": "In the lighted circle of the spaceport area three stubby, two-stage gravity-boats sat upright, about a hundred yards apart.",
+        "timeline": []
+      },
+      {
+        "claim": "The Egg is an experimental laboratory/auxiliary power station orbiting Mars, capable of being captured and towed.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p063",
+        "premise_id": "p3",
+        "quote": "The spaceship slid up orbit, overtaking the shining ovoid from which antennae sprouted like pins from a pin-cushion.",
+        "timeline": []
+      },
+      {
+        "claim": "A blue mist envelops Mars, protecting the surface from solar radiation; when it dissipates during Earth-sun conjunction, inhabitants suffer severe sunburn.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p029",
+        "premise_id": "p4",
+        "quote": "There's an Earth-sun conjunction coming up. Every time the Earth swings between Mars and the sun, everybody on Mars gets a bad sunburn.",
+        "timeline": []
+      },
+      {
+        "claim": "The Earth-sun conjunction causes mass sunburn on Mars due to loss of blue mist, leading to military conflict.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p091",
+        "premise_id": "p5",
+        "quote": "There's an Earth-sun conjunction coming up. Every time the Earth swings between Mars and the sun, everybody on Mars gets a bad sunburn.",
+        "timeline": []
+      },
+      {
+        "claim": "Marschop is a corporate government that has held a monopoly on space travel between Earth and Mars since 1985.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p056",
+        "premise_id": "p6",
+        "quote": "Marscorp had held a monopoly on space travel between Earth and Mars since the first Martian colony was established at Mars City in the Earth year 1985.",
+        "timeline": []
+      },
+      {
+        "claim": "Plan Blue is the rebels' last-gasp emergency plan to capture The Egg and move it into Earthward orbit before Marscorp can intercept.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p016",
+        "premise_id": "p7",
+        "quote": "Plan Blue, our last-gasp emergency plan.",
+        "timeline": []
+      },
+      {
+        "claim": "The rebels can tow The Egg into Earthward orbit using a G-boat.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p063",
+        "premise_id": "p8",
+        "quote": "The spaceship slid up orbit, overtaking the shining ovoid from which antennae sprouted like pins from a pin-cushion.",
+        "timeline": []
+      },
+      {
+        "claim": "Marschop ships equipped with heat guns can intercept and attack rebel vessels.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p047",
+        "premise_id": "p9",
+        "quote": "A score of Marscorp soldiers were standing around the G-boat, firing up at its ports with heat-guns.",
+        "timeline": []
+      },
+      {
+        "claim": "The loss of the blue mist during Earth-sun conjunction causes widespread sunburn, crippling Marscorp forces and enabling rebel victory.",
+        "dated_prediction": null,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p091",
+        "premise_id": "p10",
+        "quote": "There's an Earth-sun conjunction coming up. Every time the Earth swings between Mars and the sun, everybody on Mars gets a bad sunburn.",
+        "timeline:": []
+      }
+    ]
+  }
+}

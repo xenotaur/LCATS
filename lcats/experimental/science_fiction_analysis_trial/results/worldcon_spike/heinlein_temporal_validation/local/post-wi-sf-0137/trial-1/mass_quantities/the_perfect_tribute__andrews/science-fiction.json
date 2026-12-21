@@ -1,0 +1,797 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "mass_quantities__the_perfect_tribute__andrews-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "No invention introduced to create a difference from real world.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Without a different condition, no new essential element is present.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "Lincoln's disappointment and crowd silence show a human problem.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-ea8d76be7235e53e",
+                "evidence_set_id": "sfes-a4f4edc32522b2f1"
+              },
+              {
+                "evidence_id": "sfev-465add413e426013",
+                "evidence_set_id": "sfes-a4f4edc32522b2f1"
+              }
+            ]
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "No different condition to cause the human problem.",
+            "status": "absent",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": 0.75,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "Evidence of future curriculum and silence supports plausibility.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-51a59ea3e3f52417",
+                "evidence_set_id": "sfes-a4f4edc32522b2f1"
+              },
+              {
+                "evidence_id": "sfev-465add413e426013",
+                "evidence_set_id": "sfes-a4f4edc32522b2f1"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-a4f4edc32522b2f1",
+        "failures": [],
+        "interval": {
+          "definite_count": 2,
+          "possible_count": 2,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-a4f4edc32522b2f1",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 10281,
+            "output": 1747
+          }
+        },
+        "status": "complete",
+        "story_hash": "f16bb0e83b4edfa3f23fc81bc5768ea2f725e2bd0ecc86e20efe48a4b01310ed",
+        "verdict": "does_not_qualify"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "mass_quantities__the_perfect_tribute__andrews-heinlein-temporal-v2",
+        "assessment": {
+          "category": "undetermined",
+          "causal_as_written": {
+            "premise_ids": [
+              "premise-5",
+              "premise-7",
+              "premise-8"
+            ],
+            "rationale": "human problems arise from the new fictional conditions",
+            "status": "present"
+          },
+          "comparison_with_existing": [
+            {
+              "criterion_id": "different",
+              "existing": "absent",
+              "temporal": "present"
+            },
+            {
+              "criterion_id": "essential",
+              "existing": "absent",
+              "temporal": "present"
+            },
+            {
+              "criterion_id": "causal",
+              "existing": "absent",
+              "temporal": "present"
+            },
+            {
+              "criterion_id": "plausible",
+              "existing": "present",
+              "temporal": "ambiguous"
+            }
+          ],
+          "condition": "premise-1: composition interval spans contradicted from the beginning to 1861; supported from 1861 to 1865; contradicted from 1865 to now; premise-2: standing timeline could not be determined; premise-3: standing timeline could not be determined; premise-5: standing timeline could not be determined; premise-7: standing timeline could not be determined; premise-8: standing timeline could not be determined",
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "present",
+          "essential_as_written": {
+            "premise_ids": [
+              "premise-5",
+              "premise-7",
+              "premise-8"
+            ],
+            "rationale": "new fictional conditions drive the plot",
+            "status": "present"
+          },
+          "human": {
+            "source_heinlein_analysis_id": "mass_quantities__the_perfect_tribute__andrews-heinlein-v1",
+            "status": "present"
+          },
+          "per_premise": [
+            {
+              "calendar_expired": false,
+              "condition": "premise-1: composition interval spans contradicted from the beginning to 1861; supported from 1861 to 1865; contradicted from 1865 to now",
+              "premise_id": "premise-1",
+              "relation": "not_assessable",
+              "status_as_written": "ambiguous",
+              "status_today": "absent"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-2: standing timeline could not be determined",
+              "premise_id": "premise-2",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-3: standing timeline could not be determined",
+              "premise_id": "premise-3",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-5: standing timeline could not be determined",
+              "premise_id": "premise-5",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-7: standing timeline could not be determined",
+              "premise_id": "premise-7",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-8: standing timeline could not be determined",
+              "premise_id": "premise-8",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            }
+          ],
+          "plausible_as_written": "ambiguous",
+          "plausible_today": "absent",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 5,
+              "substantial": 1
+            },
+            "counted": 6,
+            "has": true
+          },
+          "today_reason": null,
+          "verdict_as_written": "indeterminate"
+        },
+        "composition": {
+          "caveats": [
+            "Secondary source only; the Project Gutenberg source note could not be opened (HTTP 503).",
+            "A search-result summary (not opened) says the Scribner's book edition appeared in September 1906; it is not relied on.",
+            "No lower bound is set; the story is about 18 November 1863, so its own text does not bound composition from below."
+          ],
+          "earliest": null,
+          "latest": "1906-07",
+          "override": true,
+          "sources": [
+            {
+              "basis": "Wikipedia, Mary Raymond Andrews (opened 2026-11-19; the story's own title redirects to it): The Perfect Tribute appeared in Scribner's in July 1906. The same page gives the author's life as 2 April 1860 to 2 August 1936. A publication month is an upper bound on composition.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1906-07"
+            }
+          ]
+        },
+        "criterion_adjustments": [
+          {
+            "criterion": "essential",
+            "reason": "removed references to quarantined premises",
+            "removed_premise_ids": [
+              "premise-4",
+              "premise-6"
+            ],
+            "status_after": "present",
+            "status_before": "present"
+          },
+          {
+            "criterion": "causal",
+            "reason": "removed references to quarantined premises",
+            "removed_premise_ids": [
+              "premise-4",
+              "premise-6"
+            ],
+            "status_after": "present",
+            "status_before": "present"
+          }
+        ],
+        "evidence_set_id": "sfes-a4f4edc32522b2f1",
+        "existing_statuses": {
+          "causal": "absent",
+          "different": "absent",
+          "essential": "absent",
+          "human": "present",
+          "plausible": "present"
+        },
+        "failures": [],
+        "model_knowledge_cutoff": null,
+        "premise_quarantine": [
+          {
+            "premise": {
+              "claim": "While traveling on the train, Lincoln wrote his Gettysburg speech using a broken pencil and brown paper from Secretary of State Seward.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00004",
+              "premise_id": "premise-4",
+              "quote": "the untidy stump of a pencil was at work and the great head, the deep-lined face, bent over Seward's bit of brown paper",
+              "timeline": []
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "After the dedication, Lincoln met a wounded Confederate soldier named Carter Blair who requested that he draw a will for him.",
+              "dated_prediction": null,
+              "kind": "ordinary",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00024",
+              "premise_id": "premise-6",
+              "quote": "\"I want a lawyer,\" he said impulsively",
+              "timeline": []
+            },
+            "reason": "quote is not in the cited paragraph"
+          }
+        ],
+        "premises": [
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 781,
+              "quote": "Abraham Lincoln, President of the\nUnited States"
+            },
+            "claim": "Abraham Lincoln was President of the United States in 1863.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "false",
+            "premise_id": "premise-1",
+            "timeline": [
+              {
+                "basis": "model_asserted",
+                "from": null,
+                "source": "U.S. presidential records, 1861-1865",
+                "standing": "contradicted",
+                "to": "1861"
+              },
+              {
+                "basis": "model_asserted",
+                "from": "1861",
+                "source": "U.S. presidential records, 1861-1865",
+                "standing": "supported",
+                "to": "1865"
+              },
+              {
+                "basis": "model_asserted",
+                "from": "1865",
+                "source": "U.S. presidential records, 1861-1865",
+                "standing": "contradicted",
+                "to": null
+              }
+            ]
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 0,
+              "quote": "On the morning of November 18, 1863, a special train drew out from\nWashington, carrying a distinguished company"
+            },
+            "claim": "On November 18, 1863 a special train departed Washington carrying Abraham Lincoln and his entourage to Gettysburg for the cemetery dedication.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "substantial",
+            "novel_at_composition": "false",
+            "premise_id": "premise-2",
+            "timeline": []
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 5916,
+              "quote": "on November 19,\n1863, a vast, silent multitude billowed"
+            },
+            "claim": "The national cemetery dedication ceremony at Gettysburg took place on November 19, 1863.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "false",
+            "premise_id": "premise-3",
+            "timeline": []
+          },
+          {
+            "anchor": {
+              "offset": 11457,
+              "quote": "There was no sound from the silent, vast assembly"
+            },
+            "claim": "Lincoln delivered his Gettysburg address at the ceremony but received no applause from the audience.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-5",
+            "timeline": []
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "removed one pair of quotation marks around the quote",
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 24568,
+              "quote": "With direct, condensed question and clear answer the simple will was\nshortly drawn"
+            },
+            "claim": "Lincoln agreed to act as Blair's lawyer and drew the will in the hospital ward.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-7",
+            "timeline": []
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "removed one pair of quotation marks around the quote"
+              ],
+              "offset": 30818,
+              "quote": "We here highly resolve that these dead shall not have died in vain,"
+            },
+            "claim": "A boy read Lincoln’s Gettysburg address aloud to the wounded soldier, moving him emotionally.",
+            "dated_prediction": null,
+            "kind": "ordinary",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-8",
+            "timeline": []
+          }
+        ],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-a4f4edc32522b2f1",
+          "prompt_hash": "4673d6a9cceebadf359d0cc4075261fc250cc0a92a52046107347d99fae41aa1",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 10311,
+            "output": 5032
+          }
+        },
+        "status": "complete",
+        "story_hash": "f16bb0e83b4edfa3f23fc81bc5768ea2f725e2bd0ecc86e20efe48a4b01310ed"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "mass_quantities__the_perfect_tribute__andrews-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          }
+        ],
+        "evidence_set_id": "sfes-a4f4edc32522b2f1",
+        "failures": [],
+        "interval": {
+          "definite_count": 0,
+          "possible_count": 0,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-a4f4edc32522b2f1",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 10137,
+            "output": 886
+          }
+        },
+        "status": "complete",
+        "story_hash": "f16bb0e83b4edfa3f23fc81bc5768ea2f725e2bd0ecc86e20efe48a4b01310ed"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "mass_quantities__the_perfect_tribute__andrews-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "novum-1",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-1",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-465add413e426013",
+                "evidence_set_id": "sfes-a4f4edc32522b2f1"
+              },
+              {
+                "evidence_id": "sfev-ea8d76be7235e53e",
+                "evidence_set_id": "sfes-a4f4edc32522b2f1"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-2",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-2",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [
+              {
+                "evidence_id": "sfev-51a59ea3e3f52417",
+                "evidence_set_id": "sfes-a4f4edc32522b2f1"
+              }
+            ],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-a4f4edc32522b2f1",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-a4f4edc32522b2f1",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 9974,
+            "output": 1182
+          }
+        },
+        "status": "complete",
+        "story_hash": "f16bb0e83b4edfa3f23fc81bc5768ea2f725e2bd0ecc86e20efe48a4b01310ed"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-a4f4edc32522b2f1",
+    "heinlein_analysis_id": "mass_quantities__the_perfect_tribute__andrews-heinlein-v1",
+    "heinlein_temporal_analysis_id": "mass_quantities__the_perfect_tribute__andrews-heinlein-temporal-v2",
+    "knight_analysis_id": "mass_quantities__the_perfect_tribute__andrews-knight-v1",
+    "suvin_novum_analysis_id": "mass_quantities__the_perfect_tribute__andrews-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-a4f4edc32522b2f1",
+      "quarantined": [
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "character_reaction",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00007"
+            ],
+            "paraphrase": "Audience reacted with a subtle laugh to Lincoln's falsetto voice.",
+            "quote": "A suppressed yet unmistakable titter caught the throng.",
+            "raw_id": "e3",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        }
+      ],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 11507,
+            "paragraph_ids": [
+              "p00010"
+            ],
+            "start_char": 11457
+          },
+          "confidence": 0.95,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-465add413e426013",
+          "evidence_type": "character_reaction",
+          "paraphrase": "The crowd did not applaud Lincoln's speech.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e2",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "There was no sound from the silent, vast assembly."
+        },
+        {
+          "anchor": {
+            "end_char": 29100,
+            "paragraph_ids": [
+              "p00062"
+            ],
+            "start_char": 28985
+          },
+          "confidence": 0.95,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-51a59ea3e3f52417",
+          "evidence_type": "extrapolative_consequence",
+          "paraphrase": "The boy predicts the speech will become standard curriculum in future.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "It will live, that speech. Fifty years from now American schoolboys will be learning it as part of their education."
+        },
+        {
+          "anchor": {
+            "end_char": 5594,
+            "paragraph_ids": [
+              "p00004"
+            ],
+            "start_char": 5544
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-ea8d76be7235e53e",
+          "evidence_type": "character_reaction",
+          "paraphrase": "Lincoln feels his speech attempt failed.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "It was the best he could do, and it was a failure."
+        }
+      ],
+      "story_hash": "f16bb0e83b4edfa3f23fc81bc5768ea2f725e2bd0ecc86e20efe48a4b01310ed",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "mass_quantities/the_perfect_tribute__andrews",
+  "partial_success": null,
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "f16bb0e83b4edfa3f23fc81bc5768ea2f725e2bd0ecc86e20efe48a4b01310ed",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

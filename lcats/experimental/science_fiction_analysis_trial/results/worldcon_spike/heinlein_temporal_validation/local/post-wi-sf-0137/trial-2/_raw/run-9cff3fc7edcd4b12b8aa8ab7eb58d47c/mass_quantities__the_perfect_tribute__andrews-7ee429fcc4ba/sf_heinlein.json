@@ -1,0 +1,65 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 10281,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1747,
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/the_perfect_tribute__andrews",
+  "story_path": "mass_quantities/the_perfect_tribute__andrews/story.json",
+  "text": "",
+  "title": "The Perfect Tribute",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "No invention introduced to create a difference from real world.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "Without a different condition, no new essential element is present.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "Lincoln's disappointment and crowd silence show a human problem.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-ea8d76be7235e53e",
+          "sfev-465add413e426013"
+        ]
+      },
+      {
+        "confidence": 0.8,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "No different condition to cause the human problem.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.75,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "Evidence of future curriculum and silence supports plausibility.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-51a59ea3e3f52417",
+          "sfev-465add413e426013"
+        ]
+      }
+    ]
+  }
+}

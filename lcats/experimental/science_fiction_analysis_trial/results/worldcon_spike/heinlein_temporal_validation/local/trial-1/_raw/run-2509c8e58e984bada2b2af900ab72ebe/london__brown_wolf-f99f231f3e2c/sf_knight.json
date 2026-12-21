@@ -1,0 +1,42 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 12284,
+  "model": "gpt-oss:20b",
+  "output_tokens": 804,
+  "run_id": "run-2509c8e58e984bada2b2af900ab72ebe",
+  "stage": "sf_knight",
+  "story_id": "london/brown_wolf",
+  "story_path": "london/brown_wolf/story.json",
+  "text": "",
+  "title": "London - Brown Wolf",
+  "tool_result": {
+    "criterion_1": {
+      "status": "absent"
+    },
+    "criterion_2": {
+      "status": "absent"
+    },
+    "criterion_3": {
+      "status": "absent"
+    },
+    "criterion_4": {
+      "rationale": "Wolf travels 100 miles a day, extrapolated consequences of speed.",
+      "status": "present",
+      "supporting_evidence": [
+        "sfev-e96c2e34c497abe4"
+      ]
+    },
+    "criterion_5": {
+      "status": "absent"
+    },
+    "criterion_6": {
+      "status": "absent"
+    },
+    "criterion_7": {
+      "status": "absent"
+    }
+  }
+}

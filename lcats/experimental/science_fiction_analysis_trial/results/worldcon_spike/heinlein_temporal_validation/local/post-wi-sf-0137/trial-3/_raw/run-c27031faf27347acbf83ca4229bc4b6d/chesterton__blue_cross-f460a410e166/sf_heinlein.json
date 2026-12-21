@@ -1,0 +1,66 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 14660,
+  "model": "gpt-oss:20b",
+  "output_tokens": 2795,
+  "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+  "stage": "sf_heinlein",
+  "story_id": "chesterton/blue_cross",
+  "story_path": "chesterton/blue_cross/story.json",
+  "text": "",
+  "title": "Chesterton - The Blue Cross",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.6,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "The story takes place in contemporary London and uses existing technology (microfilm, salt/sugar swap) rather than introducing a novel invention that fundamentally alters reality.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.6,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "No new conditions are essential to the plot; the detective\u2019s pursuit relies on ordinary investigative methods.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.6,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "Since different is absent, causal cannot be present per Heinlein\u2019s dependency rule.",
+        "status": "absent",
+        "supporting_evidence_ids": []
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "The narrative centers on human conflict between detective Valentin and criminal Flambeau, with movements across Europe and investigative pursuits.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-c1fe7232a405ed2d",
+          "sfev-e39b3a6fd837f8ba",
+          "sfev-f60f280c207121da"
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "The story employs plausible technology (microfilm) and realistic tricks (salt/sugar swap), with no violation of established facts.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-fb29bef8a89d39b2",
+          "sfev-d69d2432e9b2fcdf"
+        ]
+      }
+    ]
+  }
+}

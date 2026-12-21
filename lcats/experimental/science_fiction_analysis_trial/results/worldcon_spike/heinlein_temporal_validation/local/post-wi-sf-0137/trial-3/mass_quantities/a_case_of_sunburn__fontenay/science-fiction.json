@@ -1,0 +1,911 @@
+{
+  "analyses": {
+    "heinlein": [
+      {
+        "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-v1",
+        "criteria": [
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "different",
+            "rationale": "The Egg’s Earthward orbit is a novel element not present in current reality.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-3b8d1c633a9bd750",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              }
+            ]
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "essential",
+            "rationale": "Capturing and towing The Egg drives the plot; its success determines rebellion outcome.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-3b8d1c633a9bd750",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              },
+              {
+                "evidence_id": "sfev-e89e4ddf3f454fbc",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              }
+            ]
+          },
+          {
+            "confidence": 0.9,
+            "counterevidence": [],
+            "criterion_id": "human",
+            "rationale": "Human characters suffer sunburn and make emotional decisions, making the conflict human.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-af54a97fa6b8a2b6",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              },
+              {
+                "evidence_id": "sfev-6b68fbee0de08022",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              }
+            ]
+          },
+          {
+            "confidence": 0.85,
+            "counterevidence": [],
+            "criterion_id": "causal",
+            "rationale": "The sunburn casualties are caused by the Earth‑sun conjunction amplified by The Egg’s magnetic field.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-af54a97fa6b8a2b6",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              },
+              {
+                "evidence_id": "sfev-3b8d1c633a9bd750",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              }
+            ]
+          },
+          {
+            "confidence": 0.8,
+            "counterevidence": [],
+            "criterion_id": "plausible",
+            "rationale": "The story explains sunburn via magnetic amplification, not violating known physics.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-af54a97fa6b8a2b6",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              },
+              {
+                "evidence_id": "sfev-3b8d1c633a9bd750",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-25a9ce821a8656b2",
+        "failures": [],
+        "interval": {
+          "definite_count": 5,
+          "possible_count": 5,
+          "total_count": 5
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-25a9ce821a8656b2",
+          "prompt_hash": "6abb7d9228a814dbceddfc757efae1f633549cf13ed76826e511f09491101444",
+          "rubric_version": "heinlein-five-v1",
+          "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+          "schema_hash": "22ffe160a4403889d11e81e82dbf6e116cc2c32a2aeb8808e87ffe482caa2e7c",
+          "token_usage": {
+            "input": 11796,
+            "output": 1514
+          }
+        },
+        "status": "complete",
+        "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751",
+        "verdict": "qualifies"
+      }
+    ],
+    "heinlein_temporal": [
+      {
+        "analysis_date": "2026-12-14",
+        "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-temporal-v2",
+        "assessment": {
+          "category": "undetermined",
+          "causal_as_written": {
+            "premise_ids": [
+              "premise-1",
+              "premise-2",
+              "premise-4",
+              "premise-6",
+              "premise-8"
+            ],
+            "rationale": "New conditions create the conflict and drive actions.",
+            "status": "present"
+          },
+          "comparison_with_existing": [
+            {
+              "criterion_id": "plausible",
+              "existing": "present",
+              "temporal": "ambiguous"
+            }
+          ],
+          "condition": "premise-1: standing timeline could not be determined; premise-2: standing timeline could not be determined; premise-4: standing timeline could not be determined; premise-6: standing timeline could not be determined; premise-8: standing timeline could not be determined",
+          "consistency": {
+            "status": "consistent",
+            "violations": []
+          },
+          "different_as_written": "present",
+          "essential_as_written": {
+            "premise_ids": [
+              "premise-1",
+              "premise-2",
+              "premise-4",
+              "premise-6",
+              "premise-8"
+            ],
+            "rationale": "These premises are essential to the story’s setting and plot.",
+            "status": "present"
+          },
+          "human": {
+            "source_heinlein_analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-v1",
+            "status": "present"
+          },
+          "per_premise": [
+            {
+              "calendar_expired": false,
+              "condition": "premise-1: standing timeline could not be determined",
+              "premise_id": "premise-1",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-2: standing timeline could not be determined",
+              "premise_id": "premise-2",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-4: standing timeline could not be determined",
+              "premise_id": "premise-4",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-6: standing timeline could not be determined",
+              "premise_id": "premise-6",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            },
+            {
+              "calendar_expired": false,
+              "condition": "premise-8: standing timeline could not be determined",
+              "premise_id": "premise-8",
+              "relation": "not_assessable",
+              "status_as_written": "not_assessable",
+              "status_today": "not_assessable"
+            }
+          ],
+          "plausible_as_written": "ambiguous",
+          "plausible_today": "ambiguous",
+          "speculative_premises": {
+            "by_materiality": {
+              "central": 5,
+              "substantial": 0
+            },
+            "counted": 5,
+            "has": true
+          },
+          "today_reason": null,
+          "verdict_as_written": "indeterminate"
+        },
+        "composition": {
+          "caveats": [
+            "The masthead says the next (June) issue went on sale April 12th, so this issue was on sale before its April cover month; 1957-04 is a loose but valid upper bound.",
+            "The archive item page's own contents list is ISFDB-derived; the date relied on is the scanned issue's, and ISFDB is not used.",
+            "The author's first published story (1954, per a search-result summary) is context, not a lower bound.",
+            "No lower bound is set; no opened source dates the writing of this story."
+          ],
+          "earliest": null,
+          "latest": "1957-04",
+          "override": true,
+          "sources": [
+            {
+              "basis": "The owner opened the Internet Archive scan of Worlds of IF, April 1957 (archive.org/details/1957-04_IF) on 2026-12-12: the masthead reads 'APRIL 1957' and 'Volume 7, No. 3', with 'All Stories New and Complete'; the contents list 'A Case of Sunburn by Charles L. Fontenay' at page 60, and the story's title page with that byline is on pages 60-61. Project Gutenberg ebook 59825 (opened 2026-12-11) agrees: 'Produced from Worlds of If Science Fiction, April 1957'. A publication month is an upper bound on composition. Accepted by the owner on 2026-12-12.",
+              "confidence": null,
+              "hard_bound": false,
+              "kind": "owner_supplied",
+              "value": "unknown to 1957-04"
+            }
+          ]
+        },
+        "criterion_adjustments": [
+          {
+            "criterion": "essential",
+            "reason": "removed references to quarantined premises",
+            "removed_premise_ids": [
+              "premise-3",
+              "premise-5",
+              "premise-7"
+            ],
+            "status_after": "present",
+            "status_before": "present"
+          },
+          {
+            "criterion": "causal",
+            "reason": "removed references to quarantined premises",
+            "removed_premise_ids": [
+              "premise-3",
+              "premise-5",
+              "premise-7"
+            ],
+            "status_after": "present",
+            "status_before": "present"
+          }
+        ],
+        "evidence_set_id": "sfes-25a9ce821a8656b2",
+        "existing_statuses": {
+          "causal": "present",
+          "different": "present",
+          "essential": "present",
+          "human": "present",
+          "plausible": "present"
+        },
+        "failures": [],
+        "model_knowledge_cutoff": null,
+        "premise_quarantine": [
+          {
+            "premise": {
+              "claim": "The Egg is an experimental laboratory and auxiliary power station orbiting Mars.",
+              "dated_prediction": null,
+              "kind": "counterfactual_divergence",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00021",
+              "premise_id": "premise-3",
+              "quote": "It's an experimental laboratory and an auxiliary power station, and they've been experimenting with it as an auxiliary power station.",
+              "timeline": []
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "Marscorp is the Official Government of Mars, controlling space travel.",
+              "dated_prediction": null,
+              "kind": "counterfactual_divergence",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00056",
+              "premise_id": "premise-5",
+              "quote": "Marscorp also was the OGM— the Official Government of Mars, or, as the colonists read the initials, 'Old Greedy Marscorp'.",
+              "timeline": []
+            },
+            "reason": "quote is not in the cited paragraph"
+          },
+          {
+            "premise": {
+              "claim": "Plan Blue involves capturing The Egg and towing it into Earthward orbit.",
+              "dated_prediction": null,
+              "kind": "counterfactual_divergence",
+              "materiality": "central",
+              "novel_at_composition": "true",
+              "paragraph_id": "p00020",
+              "premise_id": "premise-7",
+              "quote": "Our job is to capture a Marscorp G-boat, get to that spaceship, capture The Egg and tow it into an Earthward orbit.",
+              "timeline": []
+            },
+            "reason": "quote is not in the cited paragraph"
+          }
+        ],
+        "premises": [
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 12078,
+              "quote": "Marscorp had held a monopoly on space travel\nbetween Earth and Mars since the first Martian colony was established\nat Mars City in the Earth year 1985."
+            },
+            "claim": "Marscorp had held a monopoly on space travel between Earth and Mars since the first Martian colony was established at Mars City in the Earth year 1985.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-1",
+            "timeline": []
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 6434,
+              "quote": "In the lighted circle of the spaceport area three stubby, two-stage\ngravity-boats sat upright, about a hundred yards apart. These were the\nheavy duty rockets that plied back and forth to Phobos, Mars' inner\nmoon and Marscorp's natural space station, entering the planetary\natmosphere of Mars where spaceships could not go."
+            },
+            "claim": "G-boats are heavy duty rockets that can travel to Phobos, Mars' inner moon and back to Earth.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-2",
+            "timeline": []
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 5758,
+              "quote": "There's an Earth-sun conjunction coming up. Every time the Earth\nswings between Mars and the sun, everybody on Mars gets a bad sunburn."
+            },
+            "claim": "During Earth-sun conjunctions, the blue mist of Mars dissipates, causing severe sunburn for those on surface.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-4",
+            "timeline": []
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 12652,
+              "quote": "Gradually, the Rebels had\ninvested much of the Hadriacum Lowland with its dome-farms and had\ncaptured Regina, another of the planet's six dome-cities."
+            },
+            "claim": "The Charax Rebels are a rebellion against Marscorp.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-6",
+            "timeline": []
+          },
+          {
+            "anchor": {
+              "match_notes": [
+                "matched ignoring differences in spaces and line breaks"
+              ],
+              "offset": 81,
+              "quote": "another groundcar appeared among the dunes to the south and\napproached the little group of men."
+            },
+            "claim": "Groundcars are used for transport on Mars.",
+            "dated_prediction": null,
+            "kind": "counterfactual_divergence",
+            "materiality": "central",
+            "novel_at_composition": "true",
+            "premise_id": "premise-8",
+            "timeline": []
+          }
+        ],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-25a9ce821a8656b2",
+          "prompt_hash": "4673d6a9cceebadf359d0cc4075261fc250cc0a92a52046107347d99fae41aa1",
+          "rubric_version": "heinlein-temporal-v1",
+          "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+          "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+          "token_usage": {
+            "input": 11743,
+            "output": 4030
+          }
+        },
+        "status": "complete",
+        "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751"
+      }
+    ],
+    "knight": [
+      {
+        "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-knight-v1",
+        "criteria": [
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_1",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_2",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_3",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_4",
+            "materiality": null,
+            "rationale": "Extrapolative consequence that Egg will reach Earth's orbit.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-3b8d1c633a9bd750",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              }
+            ]
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_5",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_6",
+            "materiality": null,
+            "rationale": "",
+            "status": "not_assessable",
+            "supporting_evidence": []
+          },
+          {
+            "confidence": null,
+            "counterevidence": [],
+            "criterion_id": "criterion_7",
+            "materiality": null,
+            "rationale": "Marschop troops suffered severe sunburn and blindness.",
+            "status": "present",
+            "supporting_evidence": [
+              {
+                "evidence_id": "sfev-3b8d1c633a9bd750",
+                "evidence_set_id": "sfes-25a9ce821a8656b2"
+              }
+            ]
+          }
+        ],
+        "evidence_set_id": "sfes-25a9ce821a8656b2",
+        "failures": [],
+        "interval": {
+          "definite_count": 2,
+          "possible_count": 2,
+          "total_count": 7
+        },
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-25a9ce821a8656b2",
+          "prompt_hash": "a15e7178cd5e9b79fd2823d4b8cb442062fa06aa74f592ed09598788ce919adb",
+          "rubric_version": "knight-seven-v1",
+          "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+          "schema_hash": "a1caa886cd7ef63e61409140309092bdb0bd9a324b21489e683e46d4c7d7e4da",
+          "token_usage": {
+            "input": 11652,
+            "output": 1425
+          }
+        },
+        "status": "complete",
+        "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751"
+      }
+    ],
+    "suvin_novum": [
+      {
+        "analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-suvin-v1",
+        "candidates": [
+          {
+            "candidate_id": "novum-1",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-1",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-2",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-2",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-3",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-3",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          },
+          {
+            "candidate_id": "novum-4",
+            "cognitive_validation": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "description": "novum-4",
+            "estrangement": {
+              "character_reaction_evidence": [],
+              "rationale": "",
+              "reader_facing_evidence": [],
+              "storyworld_consequence_evidence": []
+            },
+            "evidence": [],
+            "narrative_hegemony": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "novelty": {
+              "confidence": null,
+              "counterevidence": [],
+              "rationale": "malformed str",
+              "status": "not_assessable",
+              "supporting_evidence": []
+            },
+            "qualified_novum": false
+          }
+        ],
+        "dominant_novum_id": null,
+        "evidence_set_id": "sfes-25a9ce821a8656b2",
+        "failures": [],
+        "novum_systems": [],
+        "provenance": {
+          "backend": "openai-compatible",
+          "chunk_config_hash": null,
+          "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+          "estimated_cost_usd": 0.0,
+          "generated_at": "fixed-for-byte-stability",
+          "generation_parameters": {
+            "max_tokens": 8192,
+            "reused_from_checkpoint": false,
+            "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+            "source_run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+            "temperature": 0.0
+          },
+          "model": "gpt-oss:20b",
+          "parent_evidence_set_id": "sfes-25a9ce821a8656b2",
+          "prompt_hash": "21360292e5f9163146e163d3b60e4c5a8663dd2a025cfcf483ec4aa7a5ecb29a",
+          "rubric_version": "suvin-novum-v1",
+          "run_id": "run-c27031faf27347acbf83ca4229bc4b6d",
+          "schema_hash": "e9a05f830d031902a2a43f2e704ff3f7b14ca998f027e6841adbfb1f43eef8bb",
+          "token_usage": {
+            "input": 11489,
+            "output": 1355
+          }
+        },
+        "status": "complete",
+        "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751"
+      }
+    ]
+  },
+  "current": {
+    "evidence_set_id": "sfes-25a9ce821a8656b2",
+    "heinlein_analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-v1",
+    "heinlein_temporal_analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-heinlein-temporal-v2",
+    "knight_analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-knight-v1",
+    "suvin_novum_analysis_id": "mass_quantities__a_case_of_sunburn__fontenay-suvin-v1"
+  },
+  "evidence_sets": [
+    {
+      "conflicts": [],
+      "evidence_set_id": "sfes-25a9ce821a8656b2",
+      "quarantined": [
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "scientific_or_technical_explanation",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00192"
+            ],
+            "paraphrase": "Explanation that The Egg enhances magnetic fields.",
+            "quote": "The Egg amplifies the effect of magnetic fields, the way a lens concentrates light rays,\" answered Sir Stanrich.",
+            "raw_id": "e2",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        },
+        {
+          "candidate": {
+            "confidence": 0.9,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "temporal_or_spatial_displacement",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00163"
+            ],
+            "paraphrase": "Spacecraft moved into orbit above The Egg.",
+            "quote": "The spaceship slid up orbit, overtaking the shining ovoid from which antennae sprouted like pins from a pin-cushion.",
+            "raw_id": "e3",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        },
+        {
+          "candidate": {
+            "confidence": 0.8,
+            "end_char": null,
+            "entity_ids": [],
+            "event_ids": [],
+            "evidence_type": "reader_facing_contrast",
+            "normalization_notes": [],
+            "paragraph_ids": [
+              "p00187"
+            ],
+            "paraphrase": "Contrast between rebels and burned Marscorp troops.",
+            "quote": "Rebel soldiers swarmed through the city... The few men and women they saw in Marscorp uniforms staggered around, groping blindly, their faces and arms fiery red and peeling from sunburn.",
+            "raw_id": "e7",
+            "schema_errors": [],
+            "source": "model",
+            "source_chunk_id": null,
+            "start_char": null
+          },
+          "reason": "quote could not be located in prepared story"
+        }
+      ],
+      "records": [
+        {
+          "anchor": {
+            "end_char": 26123,
+            "paragraph_ids": [
+              "p00146"
+            ],
+            "start_char": 25934
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-3b8d1c633a9bd750",
+          "evidence_type": "extrapolative_consequence",
+          "paraphrase": "The Egg will eventually reach Earth's orbit.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e4",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "The Egg, trailing far behind Mars now, would overtake the planet gradually as the pull of the sun sped it up, but it would pass Mars well to sunward in its plunge toward the orbit of Earth."
+        },
+        {
+          "anchor": {
+            "end_char": 26331,
+            "paragraph_ids": [
+              "p00147"
+            ],
+            "start_char": 26264
+          },
+          "confidence": 0.8,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-6b68fbee0de08022",
+          "evidence_type": "character_reaction",
+          "paraphrase": "Jonner expresses resignation after mission.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e6",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "\"Well, we accomplished our mission, anyhow,\" Jonner said resignedly"
+        },
+        {
+          "anchor": {
+            "end_char": 35423,
+            "paragraph_ids": [
+              "p00195"
+            ],
+            "start_char": 35307
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-af54a97fa6b8a2b6",
+          "evidence_type": "catastrophe",
+          "paraphrase": "Marschop troops suffered severe sunburn and blindness.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [
+                "used bounded whitespace/typography/case fallback"
+              ],
+              "raw_id": "e5",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "severe burns over most of their bodies and were afflicted with acute conjunctivitis so badly they were half blinded."
+        },
+        {
+          "anchor": {
+            "end_char": 32548,
+            "paragraph_ids": [
+              "p00180"
+            ],
+            "start_char": 32498
+          },
+          "confidence": 0.9,
+          "entity_ids": [],
+          "event_ids": [],
+          "evidence_id": "sfev-e89e4ddf3f454fbc",
+          "evidence_type": "storyworld_change",
+          "paraphrase": "Control of Marsport transferred to rebels.",
+          "provenance": [
+            {
+              "backend": "openai-compatible",
+              "normalization_notes": [],
+              "raw_id": "e1",
+              "source": "model",
+              "source_chunk_id": null
+            }
+          ],
+          "quote": "Marsport was completely in the hands of the Rebels"
+        }
+      ],
+      "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751",
+      "version": "science-fiction-evidence-set-v1"
+    }
+  ],
+  "lcats_id": "mass_quantities/a_case_of_sunburn__fontenay",
+  "partial_success": null,
+  "schema_version": "science-fiction-sidecar-v1",
+  "story_hash": "0578a67b4f04961cb6298e295f96bb7c26c8b6b2fb703c19d1f81742a8647751",
+  "story_path": "mass_quantities/a_case_of_sunburn__fontenay/story.json",
+  "validation": {
+    "findings": [],
+    "valid": true
+  }
+}

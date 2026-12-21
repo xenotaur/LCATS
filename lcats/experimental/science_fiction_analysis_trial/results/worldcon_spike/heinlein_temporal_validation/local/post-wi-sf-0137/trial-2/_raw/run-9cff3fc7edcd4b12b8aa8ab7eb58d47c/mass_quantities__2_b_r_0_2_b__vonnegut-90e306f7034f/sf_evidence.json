@@ -1,0 +1,111 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 5833,
+  "model": "gpt-oss:20b",
+  "output_tokens": 4294,
+  "run_id": "run-9cff3fc7edcd4b12b8aa8ab7eb58d47c",
+  "stage": "sf_evidence",
+  "story_id": "mass_quantities/2_b_r_0_2_b__vonnegut",
+  "story_path": "mass_quantities/2_b_r_0_2_b__vonnegut/story.json",
+  "text": "",
+  "title": "2 B R 0 2 B",
+  "tool_result": {
+    "evidence": [
+      {
+        "confidence": 0.95,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00002"
+        ],
+        "paraphrase": "The world has eliminated various social problems such as prisons and poverty.",
+        "quote": "There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.",
+        "raw_id": "e1"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "scientific_or_technical_explanation",
+        "paragraph_ids": [
+          "p00003"
+        ],
+        "paraphrase": "Diseases and aging have been eradicated through technology or medicine.",
+        "quote": "All diseases were conquered. So was old age.",
+        "raw_id": "e2"
+      },
+      {
+        "confidence": 0.85,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00004"
+        ],
+        "paraphrase": "Voluntary death is treated as an adventurous activity in this society.",
+        "quote": "Death, barring accidents, was an adventure for volunteers.",
+        "raw_id": "e3"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00005"
+        ],
+        "paraphrase": "Population control has fixed the U.S. population to 40 million people.",
+        "quote": "The population of the United States was stabilized at forty-million souls.",
+        "raw_id": "e4"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "storyworld_change",
+        "paragraph_ids": [
+          "p00069"
+        ],
+        "paraphrase": "A legal requirement forces parents to secure volunteers for each newborn; triplets need three volunteers.",
+        "quote": "The law said that no newborn child could survive unless the parents of the child could find someone who would volunteer to die. Triplets, if they were all to live, called for three volunteers.",
+        "raw_id": "e5"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_type": "catastrophe",
+        "paragraph_ids": [
+          "p00100",
+          "p00101",
+          "p00102"
+        ],
+        "paraphrase": "The father kills Dr Hitz, Leora Duncan, and himself in a single act.",
+        "quote": "Wehling shot Dr. Hitz dead. \"There's room for one--a great big one,\" he said. And then he shot Leora Duncan. \"It's only death,\" he said to her as she fell. \"There! Room for two.\" And then he shot himself, making room for all three of his children.",
+        "raw_id": "e6"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "character_reaction",
+        "paragraph_ids": [
+          "p00104"
+        ],
+        "paraphrase": "The painter observes the aftermath with a reflective demeanor.",
+        "quote": "The painter sat on the top of his stepladder, looking down reflectively on the sorry scene.",
+        "raw_id": "e7"
+      },
+      {
+        "confidence": 0.9,
+        "evidence_type": "extrapolative_consequence",
+        "paragraph_ids": [
+          "p00106"
+        ],
+        "paraphrase": "The painter considers potential negative outcomes such as war, plague, and starvation as consequences of the world\u2019s conditions.",
+        "quote": "All the answers that the painter could think of were grim. Even grimmer, surely, than a Catbox, a Happy Hooligan, an Easy Go. He thought of war. He thought of plague. He thought of starvation.",
+        "raw_id": "e8"
+      },
+      {
+        "confidence": 0.8,
+        "evidence_type": "reader_facing_contrast",
+        "paragraph_ids": [
+          "p00001"
+        ],
+        "paraphrase": "Narrator describes an idealized state that contrasts with later events.",
+        "quote": "Everything was perfectly swell.",
+        "raw_id": "e9"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "attempt": 1,
+  "cache_creation_input_tokens": null,
+  "cache_read_input_tokens": null,
+  "effective_max_tokens": 8192,
+  "input_tokens": 14623,
+  "model": "gpt-oss:20b",
+  "output_tokens": 1613,
+  "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+  "stage": "sf_heinlein",
+  "story_id": "mass_quantities/he_walked_around_the_horses__piper",
+  "story_path": "mass_quantities/he_walked_around_the_horses__piper/story.json",
+  "text": "",
+  "title": "He Walked Around the Horses",
+  "tool_result": {
+    "heinlein_criteria": [
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "different",
+        "rationale": "Bathurst vanishes from the inn yard and later reappears with a coach replaced by a wagon, indicating a new condition not present in normal reality.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-7ba9042038f625e8",
+          "sfev-716940c0f206d2b4"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "essential",
+        "rationale": "The vanish/reappearance is central to the plot; without it, the story would be a routine diplomatic case.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-7ba9042038f625e8",
+          "sfev-716940c0f206d2b4"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "human",
+        "rationale": "The story revolves around human actors (Bathurst, Krutz, etc.) and their political/moral dilemmas.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-070cda1a46da3523",
+          "sfev-27c889ddfc8846df"
+        ]
+      },
+      {
+        "confidence": 0.9,
+        "counterevidence_ids": [],
+        "criterion_id": "causal",
+        "rationale": "The human problem of Bathurst\u2019s suspected imposture is created by his disappearance and reappearance.",
+        "status": "present",
+        "supporting_evidence_ids": [
+          "sfev-7ba9042038f625e8",
+          "sfev-716940c0f206d2b4"
+        ]
+      },
+      {
+        "confidence": 0.6,
+        "counterevidence_ids": [],
+        "criterion_id": "plausible",
+        "rationale": "The story introduces a temporal displacement with no explicit mechanism, making plausibility uncertain.",
+        "status": "ambiguous",
+        "supporting_evidence_ids": [
+          "sfev-716940c0f206d2b4"
+        ]
+      }
+    ]
+  }
+}
