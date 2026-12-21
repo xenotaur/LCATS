@@ -2,10 +2,11 @@
 
 **Recommendation: revise. Do not use `sf_heinlein_temporal` output from
 `gpt-oss:20b` as an analysis result.** The software did its job: it anchored or
-set aside every premise and never failed a story. The model's answers are the
+set aside every premise, and the date-aware stage never failed a story it
+reached. The model's answers are the
 problem. They are not stable across trials, they usually treat the story's own
-say-so as real-world evidence, and they get the realist and historical-fiction
-controls wrong in every trial.
+say-so as real-world evidence, and they get The Blue Cross and the
+historical-fiction control wrong in every trial.
 
 This is a small set: nine hand-picked stories, one local model, three trials
 with two distinct outputs. It is not a corpus sample, and it does not validate
@@ -148,7 +149,7 @@ Perfect Tribute*.
 | Reason | Trial 1 | Trial 3 |
 |---|---|---|
 | Words, capitals or punctuation changed | 10 | 13 |
-| Only dash or quotation-mark style, or the spacing around dashes, differs; right paragraph | 7 | 5 |
+| Only dash or quotation-mark style, the spacing around dashes, or a non-breaking space differs; right paragraph | 7 | 5 |
 | Real quote, wrong paragraph | 4 | 3 |
 | Shortened with an ellipsis | 2 | 2 |
 | Stray `date` key (all in Bell) | 6 | 0 |
@@ -234,8 +235,9 @@ Every `essential` and `causal` difference:
 `plausible` also differ for several stories, and each sidecar lists them under
 `comparison_with_existing`. I found no case there that the frame clearly
 explains either. The closest is Brown Wolf in trial 1, where `different` moves
-from present to absent, but the existing record's reason is a misreading of a
-figure of speech about songs, not a reader-time view.
+from present to absent, but the existing record's reasons are the wolf's
+unusual speed and a misreading of a figure of speech about songs, not a
+reader-time view.
 
 ## Operational expectations
 
@@ -287,8 +289,9 @@ These need a new work item. Nothing here changes the stage, prompt or rubric.
 4. **Fit long stories into the context.** Cthulhu's evidence stage needs a larger
    context or a shorter answer, not only a higher token limit.
 5. **Decide whether to relax dash and quotation-mark style.** That alone would
-   recover 6 of 29 premises in trial 1 and 3 of 23 in trial 3, or 7 and 5 if
-   spacing around dashes is relaxed too. It reverses a WI-SF-0137
+   recover 6 of 29 premises in trial 1 and 3 of 23 in trial 3, or 7 and 4 if
+   spacing around dashes is relaxed too. A fifth trial 3 premise also needs
+   non-breaking spaces treated as spaces. It reverses a WI-SF-0137
    choice and does not fix the wrong answers, so it ranks below the first two.
 6. **Try a stronger model** after items 1 and 2. These runs cannot separate the
    prompt's faults from the model's limits.
