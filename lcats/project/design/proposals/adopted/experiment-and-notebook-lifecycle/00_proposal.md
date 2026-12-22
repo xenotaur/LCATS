@@ -2,7 +2,7 @@
 id: PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE
 type: design_proposal
 title: "Freeze finished experiments and give notebooks a home by purpose"
-status: proposed
+status: adopted
 created_on: 2026-12-18
 updated_on: 2026-12-22
 implementation_status: partial
@@ -74,7 +74,7 @@ scope.
 - Backlog: found "Whether notebooks/ and experiments/ should be librarized",
   which asks for a proposal. This one answers it. Also related: the entry
   noting that `scripts/format` and `scripts/lint` skip `experiments/`.
-- Recommendation: close the first entry when this proposal is adopted.
+- Recommendation: close the first entry. Done when this proposal was adopted.
 
 ## Design Decisions
 
@@ -409,6 +409,8 @@ Items 1 and 3 can start independently. Item 2 needs item 1.
   should be librarized"
 
 ## Open Questions
+
+Still open when the owner adopted this proposal on 2026-12-22.
 
 1. How does someone who installed `lcats` with pip, without a checkout, find
    and open a package notebook? It sits in the environment's `site-packages`
