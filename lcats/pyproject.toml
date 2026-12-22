@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77", "setuptools-scm>=8", "wheel"]
+requires = ["setuptools>=77", "setuptools-scm>=10.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -71,6 +71,9 @@ dev = [
     "black==25.11.0",
     "coverage",
     "parameterized",
+    # Used by tests/dev_tests/version_tags_test.py; keep in step with
+    # build-system.requires.
+    "setuptools-scm>=10.1",
 ]
 # Kept as an alias rather than removed: CI workflows (.github/workflows/
 # coverage.yml, tests.yml, cache_maintenance.yml) install ".[test]" by name.
@@ -91,3 +94,9 @@ required-version = "25.11.0"
 # every build, never actually deriving a version from tags.
 root = ".."
 fallback_version = "0.1.0"
+
+[tool.setuptools_scm.tag]
+# Only v tags (v0.1.0) set the version. Without this, any tag containing a
+# digit is a candidate, and an archive/ tag on main's history makes the
+# version lookup fail. Needs setuptools-scm 10.1 or later.
+prefix = "v"
