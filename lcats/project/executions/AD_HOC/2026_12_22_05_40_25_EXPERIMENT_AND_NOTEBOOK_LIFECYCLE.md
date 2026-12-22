@@ -29,7 +29,9 @@ Later on 2026-12-22 the owner asked for Decision 5 to be rewritten, before any h
 
 The owner then confirmed the state of each experiment: 03, 05, 08, 09 and 11 are active, and 01, 02, 04, 06, 07 and 10 are frozen. The first draft had listed 08 and 09 as frozen, which open work contradicted.
 
-The owner also decided that all four `lcats/KMo/` files move to `lcats/experimental/`, one folder each, including `genre.py`, whose tests move with it. This is recorded as Decision 8. Kenny Moorman confirmed the folder names, as the owner reported.
+The owner also decided that all four `lcats/KMo/` files move to `lcats/experimental/`, one folder each, including `genre.py`, whose tests move with it. This is recorded as Decision 8. Kenny Moorman confirmed the folder names, as the owner reported. The move landed separately in PR #577 (`62c9b87f`), so Decision 8 is marked done.
+
+The owner then reported that Kenny Moorman had finished reviewing the proposal, and asked for it to be landed.
 
 # Validation
 

@@ -312,8 +312,8 @@ saved outputs have leaked secrets here before
 
 ### Decision 7: How existing experiments are classified
 
-Confirmed by the owner on 2026-12-22 from the planned work below. Kenny
-Moorman has not reviewed it yet. An active experiment whose planned work is
+Confirmed by the owner on 2026-12-22 from the planned work below. The owner
+reports that Kenny Moorman has reviewed this proposal. An active experiment whose planned work is
 dropped can be frozen as it is.
 
 | Experiment | State | Note |
@@ -333,6 +333,9 @@ PR #555**. A qualification of the new parser would be a new experiment.
 
 ### Decision 8: Where `lcats/KMo/` goes
 
+**Done in PR #577 (`62c9b87f`).** The line numbers below are from before the
+move.
+
 Options considered:
 - Leave it and add a README. Rejected: it stays outside every rule here.
 - Move the folder whole. Rejected: its four files address different things.
@@ -346,22 +349,22 @@ Options considered:
 with a README. The owner reports that this is Kenny Moorman's preference.
 Kenny confirmed the folder names below, as the owner reported on 2026-12-22.
 
-| File | Folder | Needed during the move |
+| File | Folder | Done during the move |
 |---|---|---|
-| `analyze.py` | `story_analysis/` | Remove line 55, which prints the OpenAI API key; fix paths |
-| `scenes.py` | `scene_extraction/` | Remove line 64, which prints the key; fix paths; document that it makes a paid call on every run (line 69) |
-| `testGraph.py` | `extraction_plots/` | Document the `stories.csv` it needs |
-| `genre.py` | `genre_counts/` | Move its two tests with it |
+| `analyze.py` | `story_analysis/` | Replaced line 55, which printed the OpenAI API key; fixed paths |
+| `scenes.py` | `scene_extraction/` | Replaced line 64, which printed the key; fixed paths; documented that it makes a paid call on every run (line 69) |
+| `testGraph.py` | `extraction_plots/` | Documented the `stories.csv` it needs |
+| `genre.py` | `genre_counts/` | Moved its two tests with it |
 
-- `analyze.py` and `scenes.py` find data relative to the folder they are run
-  from, so they break one level deeper unless the paths are fixed.
-- Package tests run `genre.py`
+- `analyze.py` and `scenes.py` found data relative to the folder they were run
+  from. They now find it from their own location.
+- Package tests ran `genre.py`
   (`lcats/tests/gettenberg_tests/research_clients_test.py:107,128`). Those
-  tests must leave `lcats/tests/` in the same change, because
+  tests left `lcats/tests/` in the same change, because
   `PROP-EXPERIMENTAL-CODE-BOUNDARY` does not let package tests use
-  `lcats/experimental/`. They then no longer run in package CI.
-- `.pre-commit-config.yaml:29` and current documentation are updated.
-  Historical records are not.
+  `lcats/experimental/`. They no longer run in package CI.
+- `.pre-commit-config.yaml:29` and current documentation were updated.
+  Historical records were not.
 
 ## Non-Goals
 
@@ -386,14 +389,14 @@ Several PRs, governed by a workstream:
 5. Freeze the finished experiments, and remove the package tests that load or
    run them.
 6. Widen output stripping, then move the notebooks and update references.
-7. Move `lcats/KMo/` (Decision 8).
+7. Move `lcats/KMo/` (Decision 8). Done in PR #577.
 8. Move the reusable parts of experiments 05 and 11 into the library, then
    remove their bridges. Give the package its own copy of the experiment 03
    fixture.
 9. Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY` to match Decision 5. This should
    happen before its work items move any code into `experiments/`.
 
-Items 1, 3 and 7 can start independently. Item 2 needs item 1.
+Items 1 and 3 can start independently. Item 2 needs item 1.
 
 ## Cross-References
 
