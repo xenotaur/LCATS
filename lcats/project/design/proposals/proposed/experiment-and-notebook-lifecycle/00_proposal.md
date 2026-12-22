@@ -23,7 +23,8 @@ An experiment is active until its final data is generated, then frozen at
 the commit that produced that data. A frozen experiment is not expected to
 run against later code. Notebooks move out of `lcats/notebooks/` into the
 package, `lcats/examples/`, an experiment, or `lcats/experimental/`,
-depending on what each one is for.
+depending on what each one is for. Logic that experiments share, or that
+could silently change their results, belongs in the tested library by default.
 
 ## Background / Motivation
 
@@ -96,14 +97,14 @@ Options considered:
 | Runner | Expected to work at head | Runs at its recorded commit |
 | When `main` breaks it | Fix it, or agree to freeze it | Nothing to do |
 | Results | May be regenerated | Never changed |
-| Tests | May run in package CI | Not run in package CI |
+| Its own tests | Run by hand, before final data | Not maintained |
 
 - Rerunning a frozen experiment on newer code is a new numbered experiment
   that cites the old one.
 - A bug found in a frozen runner is noted in its README. The runner and its
   results are not edited.
-- If other code still relies on an experiment after it is finished, that part
-  graduates into `lcats/src/lcats/` or `lcats/tools/`.
+- Logic that other code relies on lives in `lcats/src/lcats/` or
+  `lcats/tools/`, not in the experiment (Decision 5).
 
 ### Decision 2: Which commit an experiment is frozen at
 
@@ -114,9 +115,10 @@ Options considered:
 **Chosen: a commit on `main`.**
 
 1. Merge the runner to `main` while the experiment is active.
-2. Generate the final data from a clean checkout of a `main` commit.
-3. In a second PR, add the results and the record from Decision 4, mark the
-   experiment frozen, and remove its tests from package CI.
+2. From a clean checkout of a `main` commit, pass the dry run and any tests
+   beside the runner (Decision 5), then generate the final data.
+3. In a second PR, add the results and the record from Decision 4, and mark
+   the experiment frozen.
 
 A final run that has to happen on a branch, such as one comparing unmerged
 code, gets an archive tag (Decision 3) before that branch is merged or
@@ -165,7 +167,9 @@ Options considered:
   `estimated` or `unknown`;
 - the archive tag, if any;
 - the environment used;
-- the command to rerun it, and where its results are.
+- the command to rerun it, and where its results are;
+- the dry-run command and whether it passed at that commit, or `none` for
+  older experiments that have no dry run.
 
 A package test checks that each record is valid and that every `recorded`
 commit of a frozen experiment is reachable from `main` or an archive tag.
@@ -176,18 +180,83 @@ experiment.
 Older experiments are filled in from git history. An estimated commit is
 labelled as one; it is never presented as recorded.
 
-### Decision 5: What the package may take from experiments
+### Decision 5: Where experiment logic lives and how it is tested
 
-**Chosen:**
-- `lcats/src/` does not depend on experiments, in code or in data.
-- `lcats/tests/` may load code from active experiments only.
-- `lcats/tests/` and `lcats/tools/` may read a frozen experiment's committed
-  data, because it does not change.
+What was found on `main` at `d3ed1640` (2026-12-22):
 
-One exception exists today. `lcats/src/lcats/visualize/sources.py:28-33`
-defaults to result files in `experiments/05_metadata_genre_prefilter/`, so
-an installed copy has defaults that do not exist. It is fixed when
-experiment 05 graduates.
+- The experiments hold about 370 test methods. Package CI loads 112 of them,
+  from experiments 05 and 11, through bridge modules such as
+  `lcats/tests/experiment_gather_reproducibility_test.py`. Separate package
+  tests run scripts from 04 and 10.
+- Two test files fail when run by hand: `measure_model_tiering_test.py` (03)
+  and `test_terminal_notice_candidate.py` (10).
+- Twelve helper functions have near-identical copies in more than one
+  experiment. `_resolve_beneath` is in 06, 07 and 09.
+- `lcats/src/lcats/utils/run_log.py` generalizes code from experiment 05 and
+  has its own package tests, so moving logic into the library already works.
+
+Options considered:
+- Package CI loads the tests of active experiments. Rejected: the package
+  would depend on experiments, and each loader has to be removed at freeze.
+- All logic and tests go in the library. Rejected: `STYLE.md:92-93` says
+  experiment-specific measurement code "need not become a distributed API",
+  and the runner itself would go unchecked.
+- A separate CI job for experiment tests. Rejected: it is another system to
+  maintain, for code that will be frozen.
+- A shared `experiments/common/` folder. Rejected: it would be a second
+  library, outside the package and its CI.
+- Library first, plus a dry run of the runner.
+
+**Chosen: library first, plus a dry run.**
+
+- **Shared logic.** Code used by the product or by a second experiment goes in
+  `lcats/src/lcats/` with normal tests. Maintenance commands go in
+  `lcats/tools/`.
+- **Logic that could silently change results.** It must be tested. By default
+  it goes in the library with a normal test. If it is too specific to one
+  experiment to belong in the package, it stays in the experiment with a test
+  beside it, and that test is run before the final data is generated.
+- **Everything else** may stay in the experiment without a unit test.
+  Examples are option parsing and progress output, where a mistake is obvious
+  or does not affect the results.
+- **Dry run.** Each new runner has a small offline dry run. It must pass at
+  the commit that generates the final data.
+- **Dependencies.** `lcats/src/` does not depend on experiments, in code or in
+  data. Package CI never loads or runs experiment code, active or frozen.
+  `lcats/tests/` and `lcats/tools/` may read a frozen experiment's committed
+  data, and any experiment's `experiment.json`.
+
+An example of the second rule is a bug in experiment 03's
+`check_segmentation_reliability.py`, recorded as P0 in the backlog. Every
+story's cached result had the same file name, so later stories silently reused
+the first one's result. A one-story dry run would have passed. A test with two
+stories would have caught it.
+
+The cost is that a package change can break an active runner without CI
+noticing. The dry run finds that before any final data is generated.
+
+Freezing limits the cost of putting more code in the library. The library may
+later change or drop those functions, because a frozen experiment uses its
+recorded commit.
+
+**Existing code moves only as needed.** Finished experiments are not
+refactored; a copied helper moves when a new experiment needs it. An existing
+bridge stays until the logic it covers has moved or its experiment is frozen.
+
+- **05:** the reusable parts of `run_prefilter.py` go to the library.
+  `archive_checkpoints.py` probably belongs in `lcats/tools/`. This also fixes
+  `lcats/src/lcats/visualize/sources.py:28-33`, which defaults to result files
+  in this experiment that an installed copy does not have.
+- **11:** its comparison functions move if it is expected to be rerun.
+  Otherwise its bridge is removed when it is frozen.
+- **04 and 10:** their package tests are moved or retired. The local endpoint
+  logic that 04 shares with 05 is a candidate for the library.
+
+**This changes one path in `PROP-EXPERIMENTAL-CODE-BOUNDARY`.** Its Decision 1
+lets code that `main` needs move into `experiments/`, "reached through a
+bridge". Under this decision that code goes to the library instead, or its
+tests stay with the experiment and out of package CI. That proposal needs a
+matching amendment, including for where the science-fiction trial goes.
 
 ### Decision 6: Where notebooks live
 
@@ -239,7 +308,7 @@ Proposed, for the owner and Kenny Moorman to confirm:
 | Experiment | State | Note |
 |---|---|---|
 | 01, 02, 06, 07, 08, 09 | Frozen | |
-| 10 | Frozen | Needs archive tags. `qualification_helpers_test.py`, which runs its scripts at head, leaves package CI. |
+| 10 | Frozen | Needs archive tags. `qualification_helpers_test.py`, which runs its scripts at head, is moved or retired. |
 | 05 | Active until its reusable part graduates | Two tools and the package read its results |
 | 03, 04, 11 | Open | See Open Questions |
 
@@ -249,7 +318,8 @@ PR #555**. A qualification of the new parser would be a new experiment.
 
 ## Non-Goals
 
-- Does not change `lcats/experimental/` rules; PR #569 governs those.
+- Does not change the `lcats/experimental/` rules in PR #569, apart from the
+  one path named in Decision 5.
 - Does not decide whether PR #524 or PR #555 merges.
 - Does not repair experiment 10's historical runners or edit past results.
 - Does not extend lint or format checks to `experiments/`.
@@ -266,9 +336,13 @@ Several PRs, governed by a workstream:
    ruleset.
 3. Write the rules into `STYLE.md` §2 and `experiments/README.md`.
 4. Define `experiment.json`, add its check, and fill in existing experiments.
-5. Freeze the finished experiments and take their tests out of package CI.
+5. Freeze the finished experiments, and remove the package tests that load or
+   run them.
 6. Widen output stripping, then move the notebooks and update references.
-7. Graduate the reusable part of experiment 05.
+7. Move the reusable parts of experiment 05 into the library, then remove its
+   bridges.
+8. Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY` to match Decision 5. This should
+   happen before its work items move any code into `experiments/`.
 
 Items 1 and 3 can start independently. Item 2 needs item 1.
 

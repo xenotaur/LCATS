@@ -25,6 +25,8 @@ Added `PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE` with status `proposed`, in PR #57
 
 After approval, only references to PR #569 were updated, because it merged on the day of writing.
 
+Later on 2026-12-22 the owner asked for Decision 5 to be rewritten, before any human review. Experiment logic now goes in the tested library by default, each new runner has a dry run, and package CI never loads experiment code. Related lines in the Summary, Decisions 1, 2, 4 and 7, the Non-Goals and the Implementation Plan were updated to match.
+
 # Validation
 
 - `lrh validate`: 0 errors, and no warnings for the new file.
@@ -32,8 +34,11 @@ After approval, only references to PR #569 were updated, because it merged on th
 - On 2026-12-22, `335855c0`, `6a873b61`, `1488c69a` and `b1254805` were confirmed to be outside `main`'s history and inside PR #524's branch.
 - The claims about experiments that no longer run come from static checks and small probes. No experiment was rerun, and no package tests were run, since no code changed.
 
+- For the Decision 5 rewrite, 25 of the experiments' 26 test files were run against `main` at `d3ed1640` in a scratch copy. `measure_model_tiering_test.py` and `test_terminal_notice_candidate.py` fail there. Other failures came from the scratch copy itself: it first lacked `corpora/`, and one file passes only from the repository root. `02_llm_backend_comparison/smoke_test.py` was not run.
+
 # Follow-up
 
+- Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY`, whose Decision 1 lets `main` reach code in `experiments/` through a bridge.
 - Resolve the proposal's five open questions, including whether experiments 03, 04 and 11 are finished.
 - Keep PR #524 open and its branch in place until experiment 10's commits are tagged. Do not create the tags until version matching is limited to release tags.
 - If the proposal is adopted, create the workstream described in its Implementation Plan.
