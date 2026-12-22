@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -77,6 +78,12 @@ def _ensure_valid_tag(tag: str) -> None:
     # of that work happens.
     if tag.startswith("-"):
         raise VersioningError(f"invalid tag name (looks like an option): {tag}")
+    # setuptools_scm only reads tags with this prefix (see pyproject.toml), so
+    # any other release tag would be ignored without an error.
+    if re.match(r"v[0-9]", tag) is None:
+        raise VersioningError(
+            f"release tag must start with 'v' and a number, like v1.2.3: {tag}"
+        )
     result = _run_command(["git", "check-ref-format", f"refs/tags/{tag}"])
     if result.returncode != 0:
         raise VersioningError(f"invalid tag name: {tag}")
