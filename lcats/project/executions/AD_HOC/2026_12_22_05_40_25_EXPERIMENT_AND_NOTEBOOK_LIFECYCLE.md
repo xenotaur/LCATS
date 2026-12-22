@@ -38,13 +38,13 @@ The owner then reported that Kenny Moorman had finished reviewing the proposal, 
 - `lrh validate`: 0 errors, and no warnings for the new file.
 - Archive tags tested in scratch clones with setuptools_scm 10.2.1. A tag with a digit in its name, on a commit in `main`'s history, makes the version lookup fail. Limiting tag matching to `v[0-9]*` fixes it.
 - On 2026-12-22, `335855c0`, `6a873b61`, `1488c69a` and `b1254805` were confirmed to be outside `main`'s history and inside PR #524's branch.
-- The claims about experiments that no longer run come from static checks and small probes. No experiment was rerun, and no package tests were run, since no code changed.
-
-- For the Decision 5 rewrite, 25 of the experiments' 26 test files were run against `main` at `d3ed1640` in a scratch copy. `measure_model_tiering_test.py` and `test_terminal_notice_candidate.py` fail there. Other failures came from the scratch copy itself: it first lacked `corpora/`, and one file passes only from the repository root. `02_llm_backend_comparison/smoke_test.py` was not run.
+- The claims about experiments that no longer run come from static checks and small probes. No experiment was rerun. For the first draft no tests were run, since no code changed.
+- For the Decision 5 rewrite, the experiments' 26 unit-test files were run against `main` at `d3ed1640` in a scratch copy, from the repository root. `measure_model_tiering_test.py` and `test_terminal_notice_candidate.py` fail there, and the other 24 pass. `02_llm_backend_comparison/smoke_test.py` was not run.
+- Before landing, an independent review of `294c3ee4` found no blocking defects and seven minor ones: stale or wrong counts and citations, an unlisted package test of experiment 05, the wrong `implementation_status`, and the unmentioned question about frozen experiments and the boundary work. Each was checked and fixed.
 
 # Follow-up
 
 - Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY`, whose Decision 1 lets `main` reach code in `experiments/` through a bridge.
-- Resolve the proposal's three remaining open questions.
+- Resolve the proposal's four remaining open questions.
 - Keep PR #524 open and its branch in place until experiment 10's commits are tagged. Do not create the tags until version matching is limited to release tags.
 - If the proposal is adopted, create the workstream described in its Implementation Plan.

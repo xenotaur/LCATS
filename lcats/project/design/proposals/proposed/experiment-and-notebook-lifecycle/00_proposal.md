@@ -5,7 +5,7 @@ title: "Freeze finished experiments and give notebooks a home by purpose"
 status: proposed
 created_on: 2026-12-18
 updated_on: 2026-12-22
-implementation_status: not_started
+implementation_status: partial
 implemented_by: []
 supersedes: []
 superseded_by: null
@@ -37,7 +37,7 @@ PR #555 exposed the gap. It removes 35 public names from
 `lcats/src/lcats/gatherers/parser.py`. A static check of experiment 10 on
 `main` at `c869feac` found that:
 
-- Most of its historical runners already cannot run on `main`. Ten import
+- Many of its historical runners already cannot run on `main`. Eleven import
   modules that exist only on PR #524's unmerged branch.
 - Only `qualify_narrow_corpus.py:164` is newly broken by PR #555.
 - Four commits its runners pin are not in `main`'s history: `335855c0`,
@@ -50,7 +50,7 @@ then squashed records a commit that `main` does not contain.
 
 `lcats/notebooks/` mixes user tasks, examples, analysis, learning exercises
 and one notebook titled "OBSOLETE". Package tests already run notebooks 01,
-02 and 15 (`lcats/tests/gettenberg_tests/research_clients_test.py:50-87`).
+02 and 15 (`lcats/tests/gettenberg_tests/research_clients_test.py:47-84`).
 Nothing marks those three as different from the rest.
 
 This proposal complements `PROP-EXPERIMENTAL-CODE-BOUNDARY` (PR #569), which
@@ -187,7 +187,7 @@ What was found on `main` at `d3ed1640` (2026-12-22):
 - The experiments hold about 370 test methods. Package CI loads 112 of them,
   from experiments 05 and 11, through bridge modules such as
   `lcats/tests/experiment_gather_reproducibility_test.py`. Separate package
-  tests run scripts from 04 and 10.
+  tests run scripts from 04, 05 and 10.
 - Two test files fail when run by hand: `measure_model_tiering_test.py` (03)
   and `test_terminal_notice_candidate.py` (10).
 - Twelve helper functions have near-identical copies in more than one
@@ -249,6 +249,9 @@ bridge stays until the logic it covers has moved or its experiment is frozen.
   in this experiment that an installed copy does not have.
   Two tools in `lcats/tools/` already read its committed results. They may
   keep doing so until it is frozen.
+  `lcats/tests/dev_tests/check_genre_story_binding_test.py` also loads
+  `archive_checkpoints.py` and reads its baseline. It changes when that script
+  moves.
 - **11:** its comparison functions go to the library, because
   `WI-PROMOTE-0136` plans to rerun it. Its bridge stays until then.
 - **03:** `lcats/tests/analysis_tests/text_segmenter_test.py:1104-1110` reads
@@ -391,7 +394,7 @@ Several PRs, governed by a workstream:
 6. Widen output stripping, then move the notebooks and update references.
 7. Move `lcats/KMo/` (Decision 8). Done in PR #577.
 8. Move the reusable parts of experiments 05 and 11 into the library, then
-   remove their bridges. Give the package its own copy of the experiment 03
+   remove their bridges and update the other package test that uses 05. Give the package its own copy of the experiment 03
    fixture.
 9. Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY` to match Decision 5. This should
    happen before its work items move any code into `experiments/`.
@@ -418,3 +421,9 @@ Items 1 and 3 can start independently. Item 2 needs item 1.
    experiment folder.
 3. Does `qualify_narrow_corpus.py` still pass on `main` before PR #555? This
    is also untested, and needs the catalog and text caches.
+4. What happens to files in experiments 03 and 08 that use
+   `lcats/experimental/`? A frozen runner is not edited, but
+   `PROP-EXPERIMENTAL-CODE-BOUNDARY` wants those links gone. Either they are
+   removed before 03 and 08 are frozen, or that proposal exempts frozen
+   experiments. `WS-EXPERIMENTAL-CODE-BOUNDARY` lists this as the owner's
+   decision. Both are active, so nothing is blocked yet.
