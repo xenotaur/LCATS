@@ -2,10 +2,10 @@
 execution_id: 2026_12_22_08_12_01_WI_PROMOTE_0136_TITLE_CAUSE
 prompt_id: PROMPT(AD_HOC:WI_PROMOTE_0136_TITLE_CAUSE)[2026-12-22T08:12:01+00:00]
 work_item: AD_HOC
-status: in_progress
+status: landed
 rerun_of:
 pr: https://github.com/xenotaur/LCATS/pull/575
-commit:
+commit: fdece1120ddb16e19ebedce346316d528fc74cf4
 created_at: 2026-12-22T08:12:01+00:00
 agent: claude_app
 instruction_source: project/work_items/proposed/WI-PROMOTE-0136.md
