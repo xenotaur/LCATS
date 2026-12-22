@@ -485,7 +485,7 @@ scripts switched to `discovery.iter_collection_story_files`; also fixed
 the gitignored `lcats/data/`. A Copilot review round further clarified
 the error message and made `smoke_test.py`'s sample-count check lazy.
 
-### Whether notebooks/ and experiments/ should be librarized — P3, decision not a fix
+### Whether notebooks/ and experiments/ should be librarized — P3, resolved
 
 Open architecture question: should `notebooks/` and `experiments/`
 implementation code move into the installable `lcats` package with unit
@@ -494,6 +494,11 @@ made; explicitly out of scope for `WS-STORY-BUCKET-LAYOUT`. **Next step:**
 this is a proposal-shaped question (affects testing strategy and packaging
 conventions), not a work item — raise via `/lrh-proposal` if/when someone
 wants to press on it.
+
+**Resolved 2026-12-22** by adopting `PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE`.
+Shared experiment logic, and logic that could silently change results, goes in
+the tested library by default. Notebooks are placed by purpose. The moves
+themselves are not done yet.
 
 ---
 

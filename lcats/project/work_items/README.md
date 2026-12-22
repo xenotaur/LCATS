@@ -73,6 +73,7 @@ YAML frontmatter is authoritative for metadata, and directory buckets are kept a
 - `resolved/WI-PACKAGING-0034.md` — Fix and document environment.yml and pre-commit tool-version drift
 - `resolved/WI-PACKAGING-0035.md` — Add setuptools-scm dynamic versioning and remove lcats/setup.py
 - `resolved/WI-PACKAGING-0036.md` — Replace hardcoded parent-depth path counting with a pyproject.toml anchor
+- `resolved/WI-PACKAGING-0142.md` — Limit package version tags to v release tags
 - `resolved/WI-RELEASE-0038.md` — Add lcats.version module, --version CLI flag, and scripts/version release helper
 - `resolved/WI-ANNOTATE-0050.md` — Fix max_tokens truncation in assess_story and make_segment_extractor
 - `resolved/WI-ANNOTATE-0051.md` — Build lcats annotate command with checkpoint-safe sidecar writes

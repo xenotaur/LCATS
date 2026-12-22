@@ -59,7 +59,7 @@ class TestEnsureValidTag(unittest.TestCase):
     def test_raises_on_invalid_tag(self, mock_run_command):
         mock_run_command.return_value = _completed(returncode=1)
         with self.assertRaises(versioning.VersioningError):
-            versioning._ensure_valid_tag("not a valid tag")
+            versioning._ensure_valid_tag("v1 is not a valid tag")
 
     @mock.patch("lcats.dev.versioning._run_command")
     def test_accepts_valid_tag(self, mock_run_command):
@@ -73,6 +73,14 @@ class TestEnsureValidTag(unittest.TestCase):
         # with no subprocess call needed since this short-circuits first.
         with self.assertRaises(versioning.VersioningError):
             versioning._ensure_valid_tag("--annotate")
+
+    def test_rejects_tags_the_version_lookup_ignores(self):
+        for tag in ("0.9.0", "release-1.0", "archive/x/v1.2-run", "version1", "V1.0"):
+            with self.subTest(tag=tag):
+                with self.assertRaisesRegex(
+                    versioning.VersioningError, "must start with 'v'"
+                ):
+                    versioning._ensure_valid_tag(tag)
 
 
 class TestEnsureCleanWorkingTree(unittest.TestCase):

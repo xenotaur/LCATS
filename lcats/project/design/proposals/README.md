@@ -34,6 +34,9 @@ short index plus the proposal document.
 - [`PROP-LCATS-HEINLEIN-TEMPORAL-REFERENCE`](adopted/heinlein-temporal-reference/README.md)
   — adopted; implementation not started (`WI-SF-0126`–`0132`, governed by
   `WS-KNIGHT-NOVUM-ANALYSIS`).
+- [`PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE`](adopted/experiment-and-notebook-lifecycle/00_proposal.md)
+  — adopted; partly implemented (the `lcats/KMo/` move, PR #577; governed by
+  `WS-EXPERIMENT-NOTEBOOK-LIFECYCLE`).
 - [`PROP-LCATS-RUN-LOG`](proposed/lcats-run-log/README.md)
   — proposed; implementation not started (governed by `WS-RUN-LOG`).
 - [`PROP-LCATS-CROSS-SEGMENT-DENSITY-EXPERIMENT`](proposed/lcats-cross-segment-density-experiment/README.md)
