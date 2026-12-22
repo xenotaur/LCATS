@@ -30,9 +30,9 @@ from lcats.datasets import torchdata
 from lcats.gatherers import extractors
 
 
-# If the following code is run from lcats/notebooks in VSCode and the data is in lcats/data ...
-CURRENT_PATH = os.path.abspath(os.curdir)  # This is where the notebook is executing.
-PROJECT_ROOT = os.path.dirname(CURRENT_PATH)   # This should be the root of the project.
+# Find the project from this file's location, so the script runs from any folder.
+CURRENT_PATH = os.path.dirname(os.path.abspath(__file__))  # lcats/experimental/<project>
+PROJECT_ROOT = os.path.dirname(os.path.dirname(CURRENT_PATH))  # The lcats/ folder.
 DEV_CORPUS = os.path.abspath(os.path.join(PROJECT_ROOT, 'data'))  # Local copy of the data.
 DEV_OUTPUT = os.path.abspath(os.path.join(PROJECT_ROOT, 'output'))  # Local copy of the data.
 GIT_CORPUS = os.path.abspath(os.path.join(PROJECT_ROOT, '../corpora'))  # Data in the git repo.
@@ -52,7 +52,7 @@ check_path(OPENIA_API_KEYS_ENV, "OPENIA_API_KEYS_ENV")
 
 dotenv.load_dotenv(OPENIA_API_KEYS_ENV)
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
-print(OPENAI_API_KEY)
+print('OPENAI_API_KEY:', 'set' if OPENAI_API_KEY else 'MISSING')  # never print the raw key
 
 
 client = OpenAI()

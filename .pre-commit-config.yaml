@@ -26,7 +26,6 @@ exclude: |
     experiments/|
     Papers/|
     Resources/|
-    lcats/KMo/|
     lcats/output/|
     lcats/dist/|
     lcats/htmlcov/|

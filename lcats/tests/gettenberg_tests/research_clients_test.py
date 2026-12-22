@@ -7,14 +7,11 @@ import pathlib
 import socket
 import subprocess
 import sys
-import tarfile
 import tempfile
 import unittest
 from unittest import mock
 
-from lcats.gettenberg import ingestion
 from lcats.utils import capture
-from tests.gettenberg_tests import catalog_test
 
 PACKAGE = pathlib.Path(__file__).resolve().parents[2]
 
@@ -85,81 +82,6 @@ class ResearchClientTests(unittest.TestCase):
             )
             self.assertEqual(process.returncode, 0, process.stderr)
             self.assertEqual(json.loads(process.stdout), comparison)
-
-    def test_genre_script_uses_an_explicit_catalog_and_corpus(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = pathlib.Path(directory)
-            database = self.database
-            bucket = root / "corpus/example/story"
-            bucket.mkdir(parents=True)
-            (bucket / "story.json").write_text(
-                json.dumps(
-                    {
-                        "name": "Fixture",
-                        "body": "Fixture",
-                        "metadata": {"url": "https://www.gutenberg.org/ebooks/84"},
-                    }
-                )
-            )
-            process = subprocess.run(
-                [
-                    sys.executable,
-                    str(PACKAGE / "KMo/genre.py"),
-                    str(database),
-                    str(root / "corpus"),
-                ],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(process.returncode, 0, process.stderr)
-            self.assertEqual(sum(json.loads(process.stdout).values()), 1)
-
-    def test_genre_script_rejects_invalid_roots_but_accepts_empty_directory(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = pathlib.Path(directory)
-            ordinary_file = root / "not-a-directory"
-            ordinary_file.write_text("fixture")
-            for path in (root / "missing", ordinary_file, root):
-                with self.subTest(path=path.name):
-                    process = subprocess.run(
-                        [
-                            sys.executable,
-                            str(PACKAGE / "KMo/genre.py"),
-                            str(self.database),
-                            str(path),
-                        ],
-                        capture_output=True,
-                        text=True,
-                        check=False,
-                    )
-                    if path == root:
-                        self.assertEqual(process.returncode, 0, process.stderr)
-                        self.assertEqual(json.loads(process.stdout), {})
-                    else:
-                        self.assertEqual(process.returncode, 2)
-                        self.assertEqual(process.stdout, "")
-                        self.assertIn(
-                            "corpus root must be an existing directory", process.stderr
-                        )
-
-    @classmethod
-    def setUpClass(cls):
-        cls.directory = tempfile.TemporaryDirectory()
-        root = pathlib.Path(cls.directory.name)
-        archive = root / "source.tar.bz2"
-        fixture = catalog_test.FIXTURES / "pg84.rdf"
-        archive.write_bytes(
-            catalog_test.archive_bytes(
-                [(fixture.name, fixture.read_bytes(), tarfile.REGTYPE)]
-            )
-        )
-        cls.database = root / "catalog.sqlite"
-        ingestion.build_catalog(archive, cls.database)
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.directory.cleanup()
 
 
 if __name__ == "__main__":

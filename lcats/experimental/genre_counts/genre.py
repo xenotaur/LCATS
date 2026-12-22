@@ -1,6 +1,6 @@
 """Read-only genre example using one explicitly supplied gettenberg catalog.
 
-Run from lcats/: python KMo/genre.py CATALOG_SQLITE CORPUS_ROOT
+Run from lcats/: python experimental/genre_counts/genre.py CATALOG_SQLITE CORPUS_ROOT
 The catalog must already exist (see lcats catalog setup). This script performs no
 setup, network requests, or corpus writes. It prints genre counts; invalid input
 raises an exception and exits nonzero. Classification rules live in utils.genre.

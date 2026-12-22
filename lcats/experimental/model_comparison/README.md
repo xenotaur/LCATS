@@ -6,7 +6,7 @@ path - not a one-off script, meant to be reused whenever a new candidate
 model or runtime shows up. Lives under `lcats/experimental/` (Google's
 `experimental/` convention: real, runnable code that isn't a production
 dependency yet) - not `notebooks/` (exploratory, not meant to be re-run as
-a suite) or `KMo/` (a collaborator's separate test code).
+a suite).
 
 Context: `experiments/03_cross_segment_relation_pilot/run_pilot.py` costs
 $10-40+ per real run against the default frontier model
