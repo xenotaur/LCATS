@@ -75,7 +75,9 @@ class RegistryCacheScopeTest(unittest.TestCase):
         explicit = self.root / "custom" / "stories.db"
         with registry.use_cache_dir(self.cache_b):
             registry.add_story("example", "author", registry=explicit)
-            self.assertTrue(registry.check_story("example", "author", registry=explicit))
+            self.assertTrue(
+                registry.check_story("example", "author", registry=explicit)
+            )
             self.assertFalse(registry.check_story("example", "author"))
 
     def test_main_run_exports_registry_to_explicit_cache(self):
@@ -99,7 +101,9 @@ class RegistryCacheScopeTest(unittest.TestCase):
 
         fake_module = types.SimpleNamespace(gather=fake_gather)
         with mock.patch.object(main.planning, "select", return_value=[item]):
-            with mock.patch.object(main.importlib, "import_module", return_value=fake_module):
+            with mock.patch.object(
+                main.importlib, "import_module", return_value=fake_module
+            ):
                 with mock.patch.dict(
                     os.environ, {"LCATS_CACHE_DIR": str(self.cache_a)}
                 ):

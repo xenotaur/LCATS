@@ -26,16 +26,23 @@ class ParserReuseRegistryTest(unittest.TestCase):
         self.root = pathlib.Path(temporary.name)
         self.gatherer = types.SimpleNamespace(path=str(self.root))
         self.metadata = types.SimpleNamespace(titles=["Story"], authors=["Writer"])
-        self.source = types.SimpleNamespace(metadata=mock.Mock(return_value=self.metadata), read=mock.Mock())
-        _enter_context(self, mock.patch.object(parser, "_metadata_rejection", return_value=None))
-        _enter_context(self, 
+        self.source = types.SimpleNamespace(
+            metadata=mock.Mock(return_value=self.metadata), read=mock.Mock()
+        )
+        _enter_context(
+            self, mock.patch.object(parser, "_metadata_rejection", return_value=None)
+        )
+        _enter_context(
+            self,
             mock.patch.object(
                 parser.names,
                 "title_and_author_to_filename",
                 return_value="story__writer.txt",
-            )
+            ),
         )
-        self.check = _enter_context(self, mock.patch.object(parser.registry, "check_story"))
+        self.check = _enter_context(
+            self, mock.patch.object(parser.registry, "check_story")
+        )
         self.add = _enter_context(self, mock.patch.object(parser.registry, "add_story"))
         self.story_file = self.root / "story__writer" / "story.json"
 
@@ -83,7 +90,9 @@ class ParserReuseRegistryTest(unittest.TestCase):
 
     def test_metadata_rejection_does_not_register(self):
         """Rejected metadata has no registry or publication side effects."""
-        with mock.patch.object(parser, "_metadata_rejection", return_value="not eligible"):
+        with mock.patch.object(
+            parser, "_metadata_rejection", return_value="not eligible"
+        ):
             result = parser.gather_story_result(self.gatherer, 7, source=self.source)
 
         self.assertEqual(result.disposition, "skipped")

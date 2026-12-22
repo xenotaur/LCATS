@@ -115,11 +115,12 @@ class LiveGatherTests(unittest.TestCase):
                 filename, authors, source=source, registry=self.registry_path
             )
 
-        _enter_context(self, 
-            mock.patch.object(registry, "check_story", side_effect=check_test_story)
+        _enter_context(
+            self,
+            mock.patch.object(registry, "check_story", side_effect=check_test_story),
         )
-        _enter_context(self, 
-            mock.patch.object(registry, "add_story", side_effect=add_test_story)
+        _enter_context(
+            self, mock.patch.object(registry, "add_story", side_effect=add_test_story)
         )
         self.archive = self.root / "fixture.tar.bz2"
         self.write_archive()
@@ -620,7 +621,9 @@ class LiveGatherTests(unittest.TestCase):
                 # Each status must encounter genuinely uncached sources/outputs.
                 self.cache = self.root / f"cache-{status}"
                 self.data = self.root / f"data-{status}"
-                self.registry_path = self.root / f"registry-{status}" / "test_registry.db"
+                self.registry_path = (
+                    self.root / f"registry-{status}" / "test_registry.db"
+                )
                 self.manager = lifecycle.CatalogManager(self.cache)
                 self.store = resources.ResourceStore(self.cache)
                 books, client, requests = self.http_batch(status)

@@ -148,11 +148,15 @@ class DocumentationTests(unittest.TestCase):
                     filename, authors, source=source, registry=registry_path
                 )
 
-            _enter_context(self, 
-                mock.patch.object(registry, "check_story", side_effect=check_test_story)
+            _enter_context(
+                self,
+                mock.patch.object(
+                    registry, "check_story", side_effect=check_test_story
+                ),
             )
-            _enter_context(self, 
-                mock.patch.object(registry, "add_story", side_effect=add_test_story)
+            _enter_context(
+                self,
+                mock.patch.object(registry, "add_story", side_effect=add_test_story),
             )
             cache = root / "cache"
             archive = root / "fixture.tar.bz2"

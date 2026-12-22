@@ -48,17 +48,23 @@ class GatherlibRegistryWorkflowTest(unittest.TestCase):
         self.gatherer = mock.Mock()
         self.gatherer.path = str(self.root)
         self.gatherer.downloads = {}
-        _enter_context(self, mock.patch.object(gatherlib.downloaders, "DataGatherer", return_value=self.gatherer))
-        self.registry_check = _enter_context(self, 
-            mock.patch.object(gatherlib.registry, "check_story", return_value=False)
+        _enter_context(
+            self,
+            mock.patch.object(
+                gatherlib.downloaders, "DataGatherer", return_value=self.gatherer
+            ),
         )
-        self.registry_add = _enter_context(self, 
-            mock.patch.object(gatherlib.registry, "add_story")
+        self.registry_check = _enter_context(
+            self,
+            mock.patch.object(gatherlib.registry, "check_story", return_value=False),
+        )
+        self.registry_add = _enter_context(
+            self, mock.patch.object(gatherlib.registry, "add_story")
         )
         # The full RunLog is tested separately; avoid external project roots.
         fake_log = mock.MagicMock()
-        _enter_context(self, 
-            mock.patch.object(gatherlib.run_log, "RunLog", return_value=fake_log)
+        _enter_context(
+            self, mock.patch.object(gatherlib.run_log, "RunLog", return_value=fake_log)
         )
 
     def run_gather(self):
@@ -108,8 +114,10 @@ class GatherlibRegistryWorkflowTest(unittest.TestCase):
 
     def test_new_output_registered_only_after_success(self):
         """The shared downloader must report a successful new write first."""
+
         def save(filename, url, callback):
             self.gatherer.downloads[filename] = "written"
+
         self.gatherer.download.side_effect = save
         self.run_gather()
         self.registry_add.assert_called_once()
@@ -130,17 +138,22 @@ class StandardEbooksRegistryWorkflowTest(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = pathlib.Path(self.temporary.name)
         self.gatherer = FakeStandardGatherer(self.root)
-        self.registry_check = _enter_context(self, 
-            mock.patch.object(standard_ebooks.registry, "check_story", return_value=False)
+        self.registry_check = _enter_context(
+            self,
+            mock.patch.object(
+                standard_ebooks.registry, "check_story", return_value=False
+            ),
         )
-        self.registry_add = _enter_context(self, 
-            mock.patch.object(standard_ebooks.registry, "add_story")
+        self.registry_add = _enter_context(
+            self, mock.patch.object(standard_ebooks.registry, "add_story")
         )
-        _enter_context(self, 
-            mock.patch.object(standard_ebooks.normalization, "normalize_story_dict")
+        _enter_context(
+            self,
+            mock.patch.object(standard_ebooks.normalization, "normalize_story_dict"),
         )
-        _enter_context(self, 
-            mock.patch.object(standard_ebooks.parser, "chaptered", return_value=False)
+        _enter_context(
+            self,
+            mock.patch.object(standard_ebooks.parser, "chaptered", return_value=False),
         )
         self.saved_counter = getattr(standard_ebooks.gather_story, "story", None)
         standard_ebooks.gather_story.story = 0
@@ -200,8 +213,10 @@ class StandardEbooksRegistryWorkflowTest(unittest.TestCase):
     def test_new_story_publishes_then_registers(self):
         """A new file exists when the registry is updated."""
         path = self.local_path()
+
         def check_saved(*args, **kwargs):
             self.assertTrue(path.is_file())
+
         self.registry_add.side_effect = check_saved
         _, result, error = self.extract()
         self.assertIsNone(error)
@@ -222,9 +237,11 @@ class StandardEbooksRegistryWorkflowTest(unittest.TestCase):
     def test_concurrent_publication_does_not_overwrite(self):
         """A competing writer's existing file is preserved and registered."""
         path = self.local_path()
+
         def simulate_race(output, data):
             pathlib.Path(output).write_bytes(b"written by competitor")
             return False
+
         with mock.patch.object(
             standard_ebooks.story_output,
             "publish",
