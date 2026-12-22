@@ -23,6 +23,13 @@ EXAMPLE_HEADINGS = [
 ]
 
 
+def _enter_context(test_case, context_manager):
+    """Enter a context manager with unittest cleanup on Python 3.10+."""
+    value = context_manager.__enter__()
+    test_case.addCleanup(context_manager.__exit__, None, None, None)
+    return value
+
+
 class TestFindParagraphsAndersonfairytales(unittest.TestCase):
     """Unit tests for find_paragraphs_andersonfairytales."""
 
@@ -196,6 +203,17 @@ class TestGather(unittest.TestCase):
         # relative to cwd), so these unit tests don't leave real files
         # behind in whatever directory happens to run them (WI-RUNLOG-0082).
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
+        # Do not consult or modify the persistent LCATS registry in unit tests.
+        self.registry_check = _enter_context(
+            self,
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            ),
+        )
+        self.registry_add = _enter_context(
+            self, patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -277,6 +295,17 @@ class TestGatherExtensionPoints(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
+        # Do not consult or modify the persistent LCATS registry in unit tests.
+        self.registry_check = _enter_context(
+            self,
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            ),
+        )
+        self.registry_add = _enter_context(
+            self, patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -444,6 +473,17 @@ class TestGatherRunLogging(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
+        # Do not consult or modify the persistent LCATS registry in unit tests.
+        self.registry_check = _enter_context(
+            self,
+            patch(
+                "lcats.gatherers.gatherlib.registry.check_story",
+                return_value=False,
+            ),
+        )
+        self.registry_add = _enter_context(
+            self, patch("lcats.gatherers.gatherlib.registry.add_story")
+        )
 
     def tearDown(self):
         self._tmp.cleanup()

@@ -20,6 +20,7 @@ from lcats import cli
 from lcats.dev import gettenberg_ci
 from lcats.gatherers import downloaders
 from lcats.gatherers import gutenberg_source
+from lcats.gatherers import registry
 from lcats.gatherers.mass_quantities import storymap
 from lcats.gatherers.sherlock import gatherer as sherlock
 from lcats.gettenberg import _resource_transport
@@ -32,6 +33,13 @@ from tests.gettenberg_tests import resources_test
 
 
 DOCS = pathlib.Path(__file__).resolve().parents[2] / "docs"
+
+
+def _enter_context(test_case, context_manager):
+    """Enter a context manager with unittest cleanup on Python 3.10+."""
+    value = context_manager.__enter__()
+    test_case.addCleanup(context_manager.__exit__, None, None, None)
+    return value
 
 
 class DocumentationTests(unittest.TestCase):
@@ -127,6 +135,29 @@ class DocumentationTests(unittest.TestCase):
         _, publish_example = self.migration_example("publish-story")
         with tempfile.TemporaryDirectory() as temporary:
             root = pathlib.Path(temporary)
+            # Keep the actual registry semantics, but not persistent state.
+            registry_path = root / "registry" / "test_registry.db"
+            original_check = registry.check_story
+            original_add = registry.add_story
+
+            def check_test_story(filename, authors):
+                return original_check(filename, authors, registry=registry_path)
+
+            def add_test_story(filename, authors, source=None):
+                return original_add(
+                    filename, authors, source=source, registry=registry_path
+                )
+
+            _enter_context(
+                self,
+                mock.patch.object(
+                    registry, "check_story", side_effect=check_test_story
+                ),
+            )
+            _enter_context(
+                self,
+                mock.patch.object(registry, "add_story", side_effect=add_test_story),
+            )
             cache = root / "cache"
             archive = root / "fixture.tar.bz2"
             # Use the existing authored story fixture at the example's ebook ID.
