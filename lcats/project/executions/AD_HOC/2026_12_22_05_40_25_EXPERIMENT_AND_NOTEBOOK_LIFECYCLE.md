@@ -29,6 +29,8 @@ Later on 2026-12-22 the owner asked for Decision 5 to be rewritten, before any h
 
 The owner then confirmed the state of each experiment: 03, 05, 08, 09 and 11 are active, and 01, 02, 04, 06, 07 and 10 are frozen. The first draft had listed 08 and 09 as frozen, which open work contradicted.
 
+The owner also decided that all four `lcats/KMo/` files move to `lcats/experimental/`, one folder each, including `genre.py`, whose tests move with it. This is recorded as Decision 8.
+
 # Validation
 
 - `lrh validate`: 0 errors, and no warnings for the new file.
@@ -41,6 +43,6 @@ The owner then confirmed the state of each experiment: 03, 05, 08, 09 and 11 are
 # Follow-up
 
 - Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY`, whose Decision 1 lets `main` reach code in `experiments/` through a bridge.
-- Resolve the proposal's four remaining open questions.
+- Resolve the proposal's three remaining open questions.
 - Keep PR #524 open and its branch in place until experiment 10's commits are tagged. Do not create the tags until version matching is limited to release tags.
 - If the proposal is adopted, create the workstream described in its Implementation Plan.

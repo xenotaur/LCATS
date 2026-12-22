@@ -328,6 +328,38 @@ dropped can be frozen as it is.
 merges. That commit is already on `main`, so **this proposal does not hold up
 PR #555**. A qualification of the new parser would be a new experiment.
 
+### Decision 8: Where `lcats/KMo/` goes
+
+Options considered:
+- Leave it and add a README. Rejected: it stays outside every rule here.
+- Move the folder whole. Rejected: its four files address different things.
+- Keep `genre.py` in package CI as an example in `lcats/examples/`. The owner
+  preferred to keep the four files together under `lcats/experimental/`.
+- One folder per file under `lcats/experimental/users/KMo/`. Rejected:
+  `users/` is for personal work, and `analyze.py` builds on shared work.
+- One folder per file under `lcats/experimental/`.
+
+**Chosen by the owner: one folder per file under `lcats/experimental/`**, each
+with a README. The owner reports that this is Kenny Moorman's preference.
+Kenny confirms the folder names before the move; suggested names are below.
+
+| File | Suggested folder | Needed during the move |
+|---|---|---|
+| `analyze.py` | `story_analysis/` | Remove line 55, which prints the OpenAI API key; fix paths |
+| `scenes.py` | `scene_extraction/` | Remove line 64, which prints the key; fix paths; document that it makes a paid call on every run (line 69) |
+| `testGraph.py` | `extraction_plots/` | Document the `stories.csv` it needs |
+| `genre.py` | `genre_counts/` | Move its two tests with it |
+
+- `analyze.py` and `scenes.py` find data relative to the folder they are run
+  from, so they break one level deeper unless the paths are fixed.
+- Package tests run `genre.py`
+  (`lcats/tests/gettenberg_tests/research_clients_test.py:107,128`). Those
+  tests must leave `lcats/tests/` in the same change, because
+  `PROP-EXPERIMENTAL-CODE-BOUNDARY` does not let package tests use
+  `lcats/experimental/`. They then no longer run in package CI.
+- `.pre-commit-config.yaml:29` and current documentation are updated.
+  Historical records are not.
+
 ## Non-Goals
 
 - Does not change the `lcats/experimental/` rules in PR #569, apart from the
@@ -351,13 +383,15 @@ Several PRs, governed by a workstream:
 5. Freeze the finished experiments, and remove the package tests that load or
    run them.
 6. Widen output stripping, then move the notebooks and update references.
-7. Move the reusable parts of experiments 05 and 11 into the library, then
+7. Move `lcats/KMo/` (Decision 8), once Kenny Moorman confirms the folder
+   names.
+8. Move the reusable parts of experiments 05 and 11 into the library, then
    remove their bridges. Give the package its own copy of the experiment 03
    fixture.
-8. Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY` to match Decision 5. This should
+9. Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY` to match Decision 5. This should
    happen before its work items move any code into `experiments/`.
 
-Items 1 and 3 can start independently. Item 2 needs item 1.
+Items 1, 3 and 7 can start independently. Item 2 needs item 1.
 
 ## Cross-References
 
@@ -368,13 +402,11 @@ Items 1 and 3 can start independently. Item 2 needs item 1.
 
 ## Open Questions
 
-1. Where does `lcats/KMo/` go? `lcats/experimental/` is suggested, if Kenny
-   Moorman agrees. `KMo/analyze.py` has the same title as notebook 07.
-2. How does a user of an installed copy find and open a package notebook? A
+1. How does a user of an installed copy find and open a package notebook? A
    command that copies it to the working folder is one option.
-3. Can an experiment 10 runner be rerun at its recorded commit and match its
+2. Can an experiment 10 runner be rerun at its recorded commit and match its
    archived results? This is untested. Its scripts were relocated after they
    were run, so a rerun has to combine the old source with the current
    experiment folder.
-4. Does `qualify_narrow_corpus.py` still pass on `main` before PR #555? This
+3. Does `qualify_narrow_corpus.py` still pass on `main` before PR #555? This
    is also untested, and needs the catalog and text caches.
