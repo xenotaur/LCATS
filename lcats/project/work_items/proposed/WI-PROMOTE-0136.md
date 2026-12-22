@@ -112,11 +112,32 @@ rule: a duplicate skip that walks ebook IDs in ascending order would keep 1918 a
 - Duplicates: stories in the old gather will be dropped if they are in Standard Ebooks.
 - Footer: the new parser should drop the "End of Project Gutenberg" footer.
 
-**Open question, the three renamed stories:** ebooks 60862, 65446 and 66435 came out
-under spelled-out slugs (`thirty_degrees_...`, `six_...`, `eight_million_...`) in the
-`WI-PROMOTE-0135` runs. The stored title differs from the assessed one, and
-`lcats/utils/names.py` does not spell out digits, so the likely source is the title
-from the gettenberg catalog or port. The new title strings have not been compared.
+**Cause of the three renamed stories, traced 2026-12-22 (code and history read, not a
+gather run):** the rename comes from the `gettenberg` migration (commit `546f03de`), not
+from the parser work. Project Gutenberg's pages for ebooks 60862, 65446 and 66435 each
+show a spelled-out title and a digit-form alternate title:
+
+| Ebook | Title | Alternate title, matching the assessed story's name |
+|---|---|---|
+| 60862 | Thirty Degrees Cattywonkus | 30° Cattywonkus |
+| 65446 | Six Frightened Men | 6 Frightened Men |
+| 66435 | Eight Million Dollars From Mars! | 8 Million Dollars From Mars! |
+
+- Before the migration, `gutenbergpy` stored titles and alternate titles together, and
+  the gather code took `list(title)[0]` from an unordered set. Which one it got could
+  change from one Python run to the next.
+- `gutenberg_source.py` now takes the primary title whenever there is one, and uses an
+  alternate only when there is none. That choice does not vary between runs.
+- By its file list at head `3809ddf6`, PR #555 changes neither `gutenberg_source.py`,
+  `gatherers/parser.py` nor `utils/names.py`, so the renames are expected to remain.
+
+Limits: the current titles were read from the public pages through a summarizing fetch,
+not from the catalog the gather uses. The `gutenbergpy` code read is the copy installed
+on the owner's machine, which may not be the version that ran the old gather. How many
+other stories have an alternate title has not been counted.
+
+**Open choice:** accept the primary-title names for these three, or keep the assessed
+names, which their existing sidecars are attached to.
 
 PR #555's head was `3809ddf6` on 2026-12-18; its commits after `3a93f070` have not been
 read.
