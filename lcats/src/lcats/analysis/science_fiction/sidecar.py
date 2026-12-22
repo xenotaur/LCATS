@@ -989,7 +989,8 @@ def _validate_heinlein_temporal_analysis(
     _validate_provenance(
         analysis,
         f"{base}.provenance",
-        expected_rubric_version=heinlein_temporal.TEMPORAL_RUBRIC_VERSION,
+        # v1 records written before WI-SF-0138 stay valid beside v2 ones.
+        expected_rubric_version=heinlein_temporal.TEMPORAL_RUBRIC_VERSIONS,
         findings=findings,
     )
     try:
@@ -1604,7 +1605,7 @@ def _validate_provenance(
     data: dict[str, Any],
     path: str,
     *,
-    expected_rubric_version: str,
+    expected_rubric_version: str | frozenset[str],
     findings: list[models.ValidationFinding],
 ) -> None:
     provenance = _require_mapping(data, "provenance", path, findings)
@@ -1613,15 +1614,22 @@ def _validate_provenance(
     _require_string(provenance, "run_id", f"{path}.run_id", findings)
     _require_string(provenance, "rubric_version", f"{path}.rubric_version", findings)
     rubric_version = provenance.get("rubric_version")
-    if (
-        _is_non_empty_string(rubric_version)
-        and rubric_version != expected_rubric_version
-    ):
+    accepted = (
+        frozenset({expected_rubric_version})
+        if isinstance(expected_rubric_version, str)
+        else expected_rubric_version
+    )
+    if _is_non_empty_string(rubric_version) and rubric_version not in accepted:
+        expected = (
+            repr(expected_rubric_version)
+            if isinstance(expected_rubric_version, str)
+            else f"one of {sorted(accepted)!r}"
+        )
         findings.append(
             _finding(
                 f"{path}.rubric_version",
                 "invalid_rubric_version",
-                f"expected {expected_rubric_version!r}",
+                f"expected {expected}",
             )
         )
     for key in (

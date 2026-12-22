@@ -47,10 +47,42 @@ from typing import Any
 
 from lcats.analysis.science_fiction import models
 
-TEMPORAL_RUBRIC_VERSION = "heinlein-temporal-v1"
+# v2 (WI-SF-0138) adds the ``no_evidence`` standing and, on a timeline period,
+# an ``evidence_kind`` and a ``note``. Records written as v1 still parse and
+# validate unchanged; a v1 record never uses any of the three.
+TEMPORAL_RUBRIC_VERSION = "heinlein-temporal-v2"
+TEMPORAL_RUBRIC_VERSION_V1 = "heinlein-temporal-v1"
+TEMPORAL_RUBRIC_VERSIONS = frozenset(
+    {TEMPORAL_RUBRIC_VERSION_V1, TEMPORAL_RUBRIC_VERSION}
+)
 
 PREMISE_KINDS = frozenset({"ordinary", "counterfactual_divergence"})
-STANDINGS = frozenset({"supported", "open", "contested", "contradicted"})
+# ``no_evidence`` (R1, amended 2026-12-22): no real-world evidence is known for
+# the claim in that period. It is not ``unknown`` novelty and not an unknown
+# composition date.
+NO_EVIDENCE = "no_evidence"
+EVIDENCED_STANDINGS = frozenset({"supported", "open", "contested", "contradicted"})
+STANDINGS = EVIDENCED_STANDINGS | {NO_EVIDENCE}
+# What a timeline period's source is (WI-SF-0138). These are not the
+# composition-date ``SOURCE_KINDS`` below:
+#   real_world        a real-world record, publication, discovery or event;
+#   story             the story itself;
+#   author_invention  the author's invention or speculation;
+#   none_known        no source is known.
+# Only ``real_world`` can support a standing; any other kind is stored as
+# ``no_evidence`` with a note saying why.
+EVIDENCE_KIND_REAL_WORLD = "real_world"
+EVIDENCE_KIND_STORY = "story"
+EVIDENCE_KIND_AUTHOR_INVENTION = "author_invention"
+EVIDENCE_KIND_NONE_KNOWN = "none_known"
+EVIDENCE_KINDS = frozenset(
+    {
+        EVIDENCE_KIND_REAL_WORLD,
+        EVIDENCE_KIND_STORY,
+        EVIDENCE_KIND_AUTHOR_INVENTION,
+        EVIDENCE_KIND_NONE_KNOWN,
+    }
+)
 BASES = frozenset({"model_asserted", "table_confirmed", "owner_supplied"})
 NOVELTY_VALUES = frozenset({"true", "false", "unknown"})
 RELATIONS = frozenset(
@@ -157,12 +189,30 @@ class StandingPeriod:
     from_date: str | None = None
     to_date: str | None = None
     source: str = ""
+    # WI-SF-0138: appended last and omitted from the serialized form when unset,
+    # so a v1 period is byte-identical to one written before them.
+    evidence_kind: str | None = None
+    note: str = ""
 
     def __post_init__(self) -> None:
         _require_choice(self.standing, STANDINGS, "standing")
         _require_choice(self.basis, BASES, "basis")
         if not isinstance(self.source, str):
             raise ValueError("source must be a string")
+        if self.evidence_kind is not None:
+            _require_choice(self.evidence_kind, EVIDENCE_KINDS, "evidence_kind")
+            if (
+                self.evidence_kind != EVIDENCE_KIND_REAL_WORLD
+                and self.standing != NO_EVIDENCE
+            ):
+                raise ValueError(
+                    f"a period whose evidence_kind is {self.evidence_kind!r} "
+                    "must have the no_evidence standing"
+                )
+        if not isinstance(self.note, str):
+            raise ValueError("note must be a string")
+        if self.standing == NO_EVIDENCE and not self.note:
+            raise ValueError("a no_evidence period needs a note saying why")
         for value in (self.from_date, self.to_date):
             if value is not None:
                 month_range(value)
@@ -178,13 +228,18 @@ class StandingPeriod:
         return _POS_INF if self.to_date is None else month_range(self.to_date)[1]
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        data: dict[str, Any] = {
             "from": self.from_date,
             "to": self.to_date,
             "standing": self.standing,
             "basis": self.basis,
             "source": self.source,
         }
+        if self.evidence_kind is not None:
+            data["evidence_kind"] = self.evidence_kind
+        if self.note:
+            data["note"] = self.note
+        return data
 
 
 def _boundary_is_compatible(end_date: str, start_date: str) -> bool:
@@ -475,11 +530,15 @@ def standings_over(
 def status_from_standings(standings: tuple[str, ...]) -> str:
     """R2: ``present`` if all supported or open, ``absent`` if all contradicted.
 
-    Any other mix, including any ``contested`` period, is ``ambiguous``.
+    Any other mix, including any ``contested`` period, is ``ambiguous``. A
+    ``no_evidence`` period (amended 2026-12-22) gives ``not_assessable``,
+    unless a ``contradicted`` period overlaps too, which gives ``ambiguous``.
     """
 
     if not standings:
         return "not_assessable"
+    if NO_EVIDENCE in standings:
+        return "ambiguous" if "contradicted" in standings else "not_assessable"
     if all(standing in {"supported", "open"} for standing in standings):
         return "present"
     if all(standing == "contradicted" for standing in standings):
@@ -545,7 +604,10 @@ def relation_to_today(
     analysis_date: str,
     model_knowledge_cutoff: str | None,
 ) -> str:
-    """R3: derive the outcome relation from the two standings, never the model."""
+    """R3: derive the outcome relation from the two standings, never the model.
+
+    A ``no_evidence`` standing at either end gives ``not_assessable``.
+    """
 
     start, end = _composition_window(composition, analysis_date)
     written = _single_standing(standings_over(premise.timeline, start, end))
@@ -553,7 +615,7 @@ def relation_to_today(
         return "not_assessable"
     month = _analysis_month(analysis_date)
     today = _single_standing(standings_over(premise.timeline, month, month))
-    if written is None or today is None:
+    if written is None or today is None or NO_EVIDENCE in {written, today}:
         return "not_assessable"
     pair = (written, today)
     if pair in {("supported", "supported"), ("contradicted", "contradicted")}:
@@ -611,7 +673,11 @@ def different_as_written(premises: tuple[Premise, ...]) -> str:
 def is_speculative(
     premise: Premise, composition: CompositionInterval, analysis_date: str
 ) -> bool:
-    """R6: novel at composition, or not ``supported`` at some date in the interval."""
+    """R6: novel at composition, or not ``supported`` at some date in the interval.
+
+    A ``no_evidence`` period in the interval is not ``supported``, so it makes
+    the premise speculative (amended 2026-12-22).
+    """
 
     if premise.novel_at_composition == "true" or not premise.timeline:
         # An unknown timeline is not known to be supported (R2, R6).
@@ -846,6 +912,22 @@ class CriterionAdjustment:
         }
 
 
+def _require_v1_periods(premises: tuple[Premise, ...]) -> None:
+    """A v1 record predates ``no_evidence``, evidence kinds and period notes."""
+
+    for premise in premises:
+        for period in premise.timeline:
+            if (
+                period.standing == NO_EVIDENCE
+                or period.evidence_kind is not None
+                or period.note
+            ):
+                raise ValueError(
+                    f"{premise.premise_id}: a {TEMPORAL_RUBRIC_VERSION_V1} record "
+                    "cannot use the no_evidence standing, an evidence_kind or a note"
+                )
+
+
 # --- the analysis record ------------------------------------------------
 
 
@@ -882,10 +964,13 @@ class HeinleinTemporalAnalysis:
         _require_non_empty_string(self.story_hash, "story_hash")
         _require_non_empty_string(self.evidence_set_id, "evidence_set_id")
         _require_choice(self.status, models.ANALYSIS_STATES, "status")
-        if self.provenance.rubric_version != TEMPORAL_RUBRIC_VERSION:
+        if self.provenance.rubric_version not in TEMPORAL_RUBRIC_VERSIONS:
             raise ValueError(
-                "Heinlein temporal analysis must use heinlein-temporal-v1 provenance"
+                "Heinlein temporal analysis must use one of "
+                f"{sorted(TEMPORAL_RUBRIC_VERSIONS)!r} provenance"
             )
+        if self.provenance.rubric_version == TEMPORAL_RUBRIC_VERSION_V1:
+            _require_v1_periods(self.premises)
         month_range(self.analysis_date)
         validate_composition_window(self.composition, self.analysis_date)
         if self.model_knowledge_cutoff is not None:
@@ -1111,13 +1196,22 @@ def _unexpected(data: Mapping[str, Any], allowed: set[str], name: str) -> None:
 
 def _period_from_dict(data: Any) -> StandingPeriod:
     data = _mapping(data, "standing period")
-    _unexpected(data, {"from", "to", "standing", "basis", "source"}, "standing period")
+    _unexpected(
+        data,
+        {"from", "to", "standing", "basis", "source", "evidence_kind", "note"},
+        "standing period",
+    )
+    # A saved period is read as stored: the source check of WI-SF-0138 runs
+    # only on new model answers (``_tool_period``), so a v1 record keeps its
+    # stored standings and still matches its stored assessment.
     return StandingPeriod(
         standing=data.get("standing"),
         basis=data.get("basis", "model_asserted"),
         from_date=data.get("from"),
         to_date=data.get("to"),
         source=data.get("source", ""),
+        evidence_kind=data.get("evidence_kind"),
+        note=data.get("note", ""),
     )
 
 
@@ -1352,7 +1446,7 @@ _TOOL_PREMISE_KEYS = {
     "dated_prediction",
     "timeline",
 }
-_TOOL_PERIOD_KEYS = {"from", "to", "standing", "source"}
+_TOOL_PERIOD_KEYS = {"from", "to", "standing", "evidence_kind", "source"}
 _TOOL_CRITERION_KEYS = {"status", "premise_ids", "rationale"}
 _TOOL_RESULT_KEYS = {"premises", "essential", "causal"}
 
@@ -1438,17 +1532,89 @@ def _require_keys(data: Mapping[str, Any], keys: set[str], name: str) -> None:
         raise ValueError(f"{name} is missing keys: {sorted(missing)!r}")
 
 
+# Notes recorded on a period stored as ``no_evidence`` (WI-SF-0138). The
+# model's own standing, when it gave another, is kept in the note.
+NOTE_SOURCE_IS_STORY = "the source is the story itself, not real-world evidence"
+NOTE_SOURCE_IS_AUTHOR = (
+    "the source is the author's invention or speculation, not real-world evidence"
+)
+NOTE_NO_SOURCE_KNOWN = "no real-world source is known"
+NOTE_SOURCE_TEXT_NAMES_STORY = (
+    "the source names the story, a fiction or the author's invention, "
+    "not real-world evidence"
+)
+NOTE_MODEL_NO_EVIDENCE = "the model reported no real-world evidence for this period"
+NOTE_MODEL_GAVE = "; the model gave {standing!r}"
+
+_KIND_NOTES = {
+    EVIDENCE_KIND_STORY: NOTE_SOURCE_IS_STORY,
+    EVIDENCE_KIND_AUTHOR_INVENTION: NOTE_SOURCE_IS_AUTHOR,
+    EVIDENCE_KIND_NONE_KNOWN: NOTE_NO_SOURCE_KNOWN,
+}
+# A ``real_world`` source whose text still names the story or the author's
+# invention, as in the WI-SF-0131 results ("story", "story text", "Fictional
+# narrative", "Andersen's story, 1845", "Author's creation", "Author's
+# speculation, 1953-07"). The match is anchored at the start of the source, so
+# a real source that merely contains such a word ("New York Times news story on
+# Sputnik", "Astounding Science Fiction, March 1944") is not caught; the
+# structured ``evidence_kind`` is the primary signal and this is a backstop. A
+# converted period keeps the ``evidence_kind`` and source the model gave, and
+# its note says the text check converted it.
+_STORY_SOURCE_TEXT = re.compile(
+    r"(?:the\s+|this\s+|[\w.]+(?:'s|\u2019s)\s+)?"
+    r"(?:stor(?:y|ies)|tales?|fiction|fictional\s+narrative|narrative)(?![-\w])"
+    r"|(?:the\s+)?author(?:'s|\u2019s|s'|s\u2019|s)?\s+(?:own\s+)?"
+    r"(?:creation|invention|speculation|imagination)\b"
+    r"|fictional\b",
+    re.IGNORECASE,
+)
+
+
+def source_names_story(source: str) -> bool:
+    """True when a source begins by naming the story or the author's invention."""
+
+    return _STORY_SOURCE_TEXT.match(source.strip()) is not None
+
+
+def _no_evidence_note(standing: str, evidence_kind: str, source: str) -> str | None:
+    """Why a new period must be stored as ``no_evidence``, or None if it need not be."""
+
+    note = _KIND_NOTES.get(evidence_kind)
+    if note is None and source_names_story(source):
+        note = NOTE_SOURCE_TEXT_NAMES_STORY
+    if note is None:
+        return NOTE_MODEL_NO_EVIDENCE if standing == NO_EVIDENCE else None
+    if standing != NO_EVIDENCE:
+        note += NOTE_MODEL_GAVE.format(standing=standing)
+    return note
+
+
 def _tool_period(data: Any) -> StandingPeriod:
+    """Build a period from a new model answer and check its source (WI-SF-0138).
+
+    A period whose source is the story, the author's invention or nothing
+    known is stored as ``no_evidence`` with a note, whatever standing the model
+    gave it. Saved records are never re-checked (see ``_period_from_dict``).
+    """
+
     data = _mapping(data, "standing period")
     _unexpected(data, _TOOL_PERIOD_KEYS, "standing period")
     _require_keys(data, _TOOL_PERIOD_KEYS, "standing period")
-    _require_non_empty_string(data.get("source"), "standing period source")
+    source = data.get("source")
+    _require_non_empty_string(source, "standing period source")
+    standing = data.get("standing")
+    evidence_kind = data.get("evidence_kind")
+    _require_choice(standing, STANDINGS, "standing")
+    _require_choice(evidence_kind, EVIDENCE_KINDS, "evidence_kind")
+    note = _no_evidence_note(standing, evidence_kind, source)
     return StandingPeriod(
-        standing=data.get("standing"),
+        standing=standing if note is None else NO_EVIDENCE,
         basis="model_asserted",
         from_date=data.get("from"),
         to_date=data.get("to"),
-        source=data.get("source"),
+        source=source,
+        evidence_kind=evidence_kind,
+        note=note or "",
     )
 
 

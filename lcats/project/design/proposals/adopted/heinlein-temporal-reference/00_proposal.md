@@ -4,7 +4,7 @@ type: design_proposal
 title: Judge the Heinlein Conditions Against the Author's World at the Time of Writing
 status: adopted
 created_on: 2026-10-22
-updated_on: 2026-10-30
+updated_on: 2026-12-22
 implementation_status: not_started
 implemented_by: []
 supersedes: []
@@ -197,6 +197,23 @@ what was established or open at composition), never the record, and the divergen
 reported as `falsified` merely because history did not go that way. The consequences the story
 draws from the divergence are separate premises with ordinary timelines.
 
+*Amendment, 2026-12-22, by the owner (WI-SF-0138):* `standing` has a fifth value,
+`no_evidence`: no real-world evidence is known for the claim in that period. It is distinct
+from `unknown` novelty (R4) and from an unknown composition date (D4). A period whose source is
+the story itself or the author's invention or speculation is `no_evidence`, whatever standing
+the model gave it, because the story is not evidence about the author's world. Each period
+also records an `evidence_kind` (`real_world`, `story`, `author_invention` or `none_known`);
+only `real_world` can carry another standing. Python applies this to new model answers only:
+a period of kind `story`, `author_invention` or `none_known`, or a `real_world` period whose
+source text names the story, a fiction or the author's invention, is stored as `no_evidence`
+with a `note` saying why and what standing the model gave; it keeps the `evidence_kind` and
+source the model gave, so a period converted by its source text still reads `real_world`. The
+source-text check is anchored at the start of the source, so a real source that merely contains
+such a word (a newspaper story, a fiction magazine) is not converted. Every new `no_evidence`
+period carries a note, and the model is asked to state in its source what is missing. Saved
+records are read as stored, so records written under the first rubric version keep their standings. The live
+validation (WI-SF-0131) found the model citing the story as support in most timelines.
+
 **R2. Status of a premise over an interval.** Take the closed interval `[a, b]` (unbounded if
 absent, and ending at the analysis date). Collect the standings of every period that overlaps
 it; touching boundaries overlap. If all are `supported` or `open`, the status is `present`; if
@@ -206,16 +223,22 @@ time-sensitive one is `ambiguous` with its condition. A premise whose standing i
 but not widely accepted scientific theory) therefore yields `ambiguous`, and the stage states
 the condition; the proposal does not try to resolve `open` versus `contested` by rule, because
 the boundary has to be judged case by case (the owner's decision). `not_assessable` is used only when the
-model cannot state the timeline at all. "Today" is the point interval at the analysis date;
+model cannot state the timeline at all, or (amended below) when the interval overlaps a
+`no_evidence` period. "Today" is the point interval at the analysis date;
 when the model cannot state today's standing (beyond its knowledge cutoff) the status is
 `not_assessable`.
+
+*Amendment, 2026-12-22, by the owner (WI-SF-0138):* an interval that overlaps any
+`no_evidence` period, and no `contradicted` one, gives `not_assessable`; one that overlaps both
+a `no_evidence` and a `contradicted` period gives `ambiguous`. All other rules stand.
 
 **R3. Derived outcome relation.** Python derives the relation from the standing at composition
 and the standing today, when both are unambiguous: (`supported`, `supported`) and
 (`contradicted`, `contradicted`) are `stable`; (`open`, `open`) is `still_open`; (`open`,
 `supported`) and (`contradicted`, `supported`) are `realized`; (`supported` or `open`,
-`contradicted`) is `falsified`. Any other pair, or any `contested` or unknown standing, is
-`not_assessable`. Because the status as written is `ambiguous` while the composition interval is
+`contradicted`) is `falsified`. Any other pair, or any `contested`, `no_evidence` or unknown
+standing, is `not_assessable` (`no_evidence` named explicitly by the owner's amendment of
+2026-12-22, WI-SF-0138). Because the status as written is `ambiguous` while the composition interval is
 unknown or straddles a change, the relation of such a premise is `not_assessable` until the
 interval is known, and a report states the interval it used. The model never asserts the
 relation directly.
@@ -223,7 +246,18 @@ relation directly.
 **R4. Novelty and `different`.** Each premise carries `novel_at_composition`: `true`, `false`
 or `unknown`, judged against the author-time empirical world of D1, never against the story's
 own world: talking animals or spirits in a folktale are `true` however ordinary they are to its
-characters, and `unknown` is only for a claim the stage cannot place. `different` as written is
+characters, and `unknown` is only for a claim the stage cannot place.
+
+*Amendment, 2026-12-22, by the owner (WI-SF-0138; the owner accepted the hand-trial reading
+on 2026-12-19):* a premise is a claim about how the world works. An invented character, plot
+event or setting detail is not by itself a premise and is not novel: that an invented
+detective heads the Paris police, or that a theft happens, does not make the story's world
+different from the author's. Novelty concerns how the world works. A stipulated departure
+from the author's real history is still a premise, a `counterfactual_divergence` (R1). The live validation
+(WI-SF-0131) found the model marking such details novel, so `different` became `present` for
+stories with no departure from the author's world.
+
+`different` as written is
 `present` if any counted premise is novel; `absent` if there are counted premises and every one
 is explicitly `false`, or if no counted premises exist; and `ambiguous` if no counted premise is
 `true` and at least one is `unknown`. Whether a fantastic condition passes `plausible` is a separate matter.
@@ -248,7 +282,10 @@ speculative premise has been overtaken by the calendar is not reported as evergr
 **R6. Speculative premises and the flag.** A *speculative* premise is a counted premise that
 is novel at composition (`novel_at_composition` true) or whose standing is anything other than
 `supported` at some date in the composition interval (so an invention, a contested claim and a
-fantastic one are all speculative, and a supported claim in a realist story is not). The flag is `{has: bool, counted: int, by_materiality}`,
+fantastic one are all speculative, and a supported claim in a realist story is not). A
+`no_evidence` standing in the composition interval also makes a premise speculative, as any
+standing other than `supported` does (named explicitly by the owner's amendment of
+2026-12-22, WI-SF-0138). The flag is `{has: bool, counted: int, by_materiality}`,
 computed before any calendar-expired exclusion, so a story whose only speculative premises are
 expired is reported as having them.
 
@@ -314,7 +351,10 @@ One `heinlein_temporal` analysis record per story, serialized only when the stag
 - `premises`: list of `{premise_id, kind, claim, anchor: {offset, quote}, materiality,
   novel_at_composition, dated_prediction, timeline: [...]}`, where `dated_prediction` is null or
   `{date: year or year-month, claim}` and `calendar_expired` is derived by Python from it (never
-  asserted by the model) and appears in the assessment.
+  asserted by the model) and appears in the assessment. Since rubric version
+  `heinlein-temporal-v2` (WI-SF-0138) a timeline period may also carry `evidence_kind` and
+  `note`, each omitted when unset; a `heinlein-temporal-v1` record has neither and no
+  `no_evidence` standing, and still validates.
 - `assessment`: `{plausible_as_written, plausible_today, different_as_written, condition,
   per_premise: [{premise_id, status_as_written, status_today, relation, calendar_expired}],
   essential_as_written, causal_as_written (each with status, supporting premise IDs and

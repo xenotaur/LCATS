@@ -71,7 +71,9 @@ HEINLEIN_TEMPORAL_TOOL_NAME = "record_heinlein_temporal_premises"
 HEINLEIN_PROMPT_VERSION = "worldcon-heinlein-spike-prompt-v2"
 # The optional date-aware Heinlein stage (PROP-LCATS-HEINLEIN-TEMPORAL-REFERENCE)
 # has its own prompt version for the same reason. It has not been run live.
-HEINLEIN_TEMPORAL_PROMPT_VERSION = "worldcon-heinlein-temporal-spike-prompt-v2"
+# v3 (WI-SF-0138): defines a premise and a real-world timeline, adds the
+# no_evidence standing and evidence_kind, and sends the model no internal IDs.
+HEINLEIN_TEMPORAL_PROMPT_VERSION = "worldcon-heinlein-temporal-spike-prompt-v3"
 DEFAULT_MANIFEST = (
     pathlib.Path(__file__).resolve().parent
     / "manifests"
@@ -829,8 +831,14 @@ def _run_checkpointed_model_stage(
     log: run_log.RunLog | _StageRunLog | None,
     resume: bool,
     validate_result: Callable[[llm_backend.BackendResponse, Any], None],
+    message_payload: dict[str, Any] | None = None,
 ) -> tuple[llm_backend.BackendResponse, Any, pathlib.Path, bool]:
-    """Run a model stage, reusing a matching persisted response on resume."""
+    """Run a model stage, reusing a matching persisted response on resume.
+
+    ``payload`` is what the checkpoint fingerprint hashes. ``message_payload``,
+    when given, is what the model is sent instead; it must be derived from
+    ``payload`` so the fingerprint still covers everything the model sees.
+    """
 
     fingerprint = _model_stage_fingerprint(
         stage=stage,
@@ -848,7 +856,7 @@ def _run_checkpointed_model_stage(
             options=options,
             active_backend=active_backend,
             system_prompt=system_prompt,
-            payload=payload,
+            payload=payload if message_payload is None else message_payload,
             tool_schema=tool_schema,
             run_id=run_id,
             log=log,
@@ -2281,8 +2289,9 @@ def _run_heinlein_temporal_stage(
     system_prompt = _heinlein_temporal_system_prompt()
     tool_schema = _heinlein_temporal_tool_schema()
     # v2 (WI-SF-0137): the record can carry premise match notes, a premise
-    # quarantine and criterion adjustments.
-    analysis_id = f"{_stable_slug(story.story_id)}-heinlein-temporal-v2"
+    # quarantine and criterion adjustments. v3 (WI-SF-0138): its periods can be
+    # no_evidence, with an evidence_kind and a note.
+    analysis_id = f"{_stable_slug(story.story_id)}-heinlein-temporal-v3"
     analysis_date, cutoff, composition = _temporal_inputs(
         options, story.story_id, composition_dates
     )
@@ -2290,6 +2299,9 @@ def _run_heinlein_temporal_stage(
         heinlein_analysis,
         story_hash=prepared.story_hash,
         evidence_set_id=evidence_set.evidence_set_id,
+    )
+    payload = _heinlein_temporal_payload(
+        story, prepared, evidence_set, human, analysis_date, cutoff, composition
     )
 
     def provenance_for(
@@ -2334,14 +2346,13 @@ def _run_heinlein_temporal_stage(
             options=options,
             active_backend=active_backend,
             system_prompt=system_prompt,
-            payload=_heinlein_temporal_payload(
-                story, prepared, evidence_set, human, analysis_date, cutoff, composition
-            ),
+            payload=payload,
             tool_schema=tool_schema,
             run_id=run_id,
             log=log,
             resume=options.resume,
             validate_result=build,
+            message_payload=_heinlein_temporal_message(payload),
         )
         analysis = build(response, tool_result)
         if analysis.premise_quarantine:
@@ -2939,6 +2950,27 @@ def _heinlein_temporal_payload(
     }
 
 
+# Internal identifiers that mean nothing to the model (WI-SF-0138). They stay in
+# the stage payload, which the checkpoint fingerprint hashes, but are left out
+# of the message, so two runs that differ only in these IDs send the same text.
+HEINLEIN_TEMPORAL_INTERNAL_IDS = (
+    "story_id",
+    "story_hash",
+    "evidence_set_id",
+    "human_source_heinlein_analysis_id",
+)
+
+
+def _heinlein_temporal_message(payload: dict[str, Any]) -> dict[str, Any]:
+    """The part of the stage payload the model is sent: no internal IDs."""
+
+    return {
+        key: value
+        for key, value in payload.items()
+        if key not in HEINLEIN_TEMPORAL_INTERNAL_IDS
+    }
+
+
 def _indexed_story_text(prepared: preparation.StoryPreparation) -> str:
     return "\n\n".join(
         f"[{paragraph.paragraph_id}] {paragraph.text}"
@@ -3120,9 +3152,16 @@ Return an object with exactly these keys: premises, essential, causal. Do not
 return any status of a premise, a relation, a flag, a category, a verdict or
 any arithmetic; Python derives all of those. Do not add other keys.
 
-premises is a list of the story's material factual premises: claims about the
-world that the plot relies on. Each premise is an object with exactly these
-keys:
+premises is a list of the story's material factual premises: claims about how
+the world works that the plot relies on, such as what exists, what is possible,
+or how nature, technology or society behave. A character, a plot event or a
+detail of the setting is not a premise: that an invented detective heads a
+city's police, that a theft happens, or that a meeting is held in a real city
+is not a premise and is never novel. Invented people and events do not by
+themselves make the story's world different from the author's. The exception
+is a stipulated departure from the real history of the author's world, which
+is a premise of kind "counterfactual_divergence" (below). Each premise is an
+object with exactly these keys:
 - premise_id: a short unique ID such as "premise-1". Do not use a paragraph
   ID as a premise_id.
 - kind: "ordinary", or "counterfactual_divergence" when the story stipulates a
@@ -3140,19 +3179,30 @@ keys:
   text from two places, and do not quote a different paragraph.
 - materiality: "central", "substantial", or "incidental". Only central and
   substantial premises are counted.
-- novel_at_composition: "true" if the premise departed from the author's real
-  world when the story was written, "false" if it did not, "unknown" if you
-  cannot say.
+- novel_at_composition: "true" if the premise departed from how the author's
+  real world worked when the story was written, "false" if it did not,
+  "unknown" if you cannot say.
 - dated_prediction: null, or an object with exactly the keys date (a year or
   year-month such as "1985" or "1985-06") and claim, when the premise says that
   a stated date will bring something about.
 - timeline: a list of standing periods, or [] when you cannot state how the
   claim stood over time at all.
 
+A timeline records only real-world evidence about the claim: records,
+publications, discoveries or events outside the story. The story itself and
+the author's invention or speculation are never evidence for a claim.
+
 A timeline period is an object with exactly these keys: from, to, standing,
-source. standing is "supported" (established fact), "open" (genuinely
-unsettled, no decisive evidence yet), "contested" (credible evidence on both
-sides), or "contradicted" (shown false). from and to are a year such as
+evidence_kind, source. standing is "supported" (established fact), "open"
+(genuinely unsettled, no decisive evidence yet), "contested" (credible evidence
+on both sides), "contradicted" (shown false), or "no_evidence" (you know no
+real-world evidence about the claim in that period). evidence_kind is
+"real_world" when the source is a real-world record, publication, discovery or
+event; "story" when it is the story itself; "author_invention" when it is the
+author's invention or speculation; and "none_known" when you know no source.
+Only a "real_world" source can support, leave open, contest or contradict a
+claim: a period with any other evidence_kind is recorded as "no_evidence". from
+and to are a year such as
 "1965" or a year-month such as "1965-07", or null. The periods must cover all
 of time without a gap: the first from is null, the last to is null, every other
 boundary is a date, and the periods are in time order. Where one period ends
@@ -3160,7 +3210,8 @@ and the next begins on the same date, write the same string in both to and
 from. source is a short phrase naming the specific fact, discovery, or event
 and the date it rests on (for example "Mariner 4 flyby, July 1965"); it is
 recorded as your assertion and checked later, so name it plainly and do not
-invent one.
+invent one. For a "no_evidence" period, source says what is missing, for
+example "no real-world evidence known".
 
 essential and causal are each an object with exactly the keys status, premise_ids
 and rationale. status is one of present, ambiguous, absent, or not_assessable;
@@ -3394,9 +3445,13 @@ def _heinlein_temporal_tool_schema() -> dict[str, Any]:
                 "type": "string",
                 "enum": sorted(heinlein_temporal.STANDINGS),
             },
+            "evidence_kind": {
+                "type": "string",
+                "enum": sorted(heinlein_temporal.EVIDENCE_KINDS),
+            },
             "source": {"type": "string"},
         },
-        "required": ["from", "to", "standing", "source"],
+        "required": ["from", "to", "standing", "evidence_kind", "source"],
     }
     premise = {
         "type": "object",
@@ -3645,6 +3700,7 @@ def _fake_heinlein_temporal_result(payload: dict[str, Any]) -> dict[str, Any]:
                         "from": None,
                         "to": None,
                         "standing": "supported",
+                        "evidence_kind": "real_world",
                         "source": "No-cost deterministic smoke fact.",
                     }
                 ],

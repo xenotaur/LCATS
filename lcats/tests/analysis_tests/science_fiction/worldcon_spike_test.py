@@ -2385,6 +2385,23 @@ class HeinleinTemporalTrial1FixtureTest(unittest.TestCase):
                 )
             cls.prepared[item["story_id"]] = preparation.prepare_story_file(story_file)
 
+    @staticmethod
+    def _with_evidence_kind(tool_result):
+        """Add the v2 ``evidence_kind`` the v1-prompt responses predate.
+
+        WI-SF-0138 made the key required. Marking every period ``real_world``
+        keeps this replay about anchoring; the source text check still applies.
+        """
+
+        result = copy.deepcopy(tool_result)
+        for premise in result.get("premises", []):
+            if not isinstance(premise, dict):
+                continue
+            for period in premise.get("timeline") or []:
+                if isinstance(period, dict):
+                    period.setdefault("evidence_kind", "real_world")
+        return result
+
     def _build(self, item):
         return heinlein_temporal.build_analysis(
             analysis_id="trial-1",
@@ -2400,9 +2417,25 @@ class HeinleinTemporalTrial1FixtureTest(unittest.TestCase):
             composition=heinlein_temporal.CompositionInterval(),
             human=heinlein_temporal.BorrowedHuman(),
             existing_statuses={},
-            tool_result=item["tool_result"],
+            tool_result=self._with_evidence_kind(item["tool_result"]),
             paragraphs=self.prepared[item["story_id"]].paragraphs,
         )
+
+    def test_story_cited_periods_are_stored_as_no_evidence(self):
+        # WI-SF-0138: trial 1 cited the story or the author's invention as
+        # real-world support. Each such period is now no_evidence with a note,
+        # and no kept period cites the story as supported.
+        converted = 0
+        for item in self.responses:
+            for premise in self._build(item).premises:
+                for period in premise.timeline:
+                    if heinlein_temporal.source_names_story(period.source):
+                        self.assertEqual("no_evidence", period.standing)
+                        self.assertTrue(period.note)
+                        converted += 1
+                    else:
+                        self.assertNotEqual("no_evidence", period.standing)
+        self.assertGreater(converted, 0)
 
     def test_fixture_covers_all_nine_stories_and_holds_no_paths_or_text(self):
         text = TRIAL1_TEMPORAL_FIXTURES.read_text(encoding="utf-8")
@@ -3120,6 +3153,108 @@ class _TemporalOverrideBackend:
         return response
 
 
+class _RecordingTemporalBackend(_TemporalOverrideBackend):
+    """Record the messages sent to the date-aware stage and to the others."""
+
+    def __init__(self):
+        super().__init__()
+        self.temporal_messages = []
+        self.other_messages = []
+
+    def complete(self, **kwargs):
+        if kwargs["tool"]["name"] == run_worldcon_spike.HEINLEIN_TEMPORAL_TOOL_NAME:
+            self.temporal_messages.append(kwargs["messages"])
+        else:
+            self.other_messages.append(kwargs["messages"])
+        return super().complete(**kwargs)
+
+
+# WI-SF-0131: three stories whose date-aware input changed between trials 1 and
+# 3 only in the evidence-set ID, and whose verdicts all changed (story hashes
+# and Heinlein source IDs were the same in both trials).
+ID_ONLY_PAIRS = (
+    (
+        "anderson__bell",
+        "efb26f6f0d04d06386773b8c80dcacc20287eae87647ceaf5ee4cf7f8aaae9ea",
+        "anderson__bell-heinlein-v1",
+        ("sfes-13d3a24a29e8627a", "sfes-145896f9c6e9b6c1"),
+    ),
+    (
+        "mass_quantities__a_bad_day_for_sales__leiber",
+        "2b2212329f6bf945ff816a7d5f3f52671bb1e127d23f8271372687ad5b4bd55c",
+        "mass_quantities__a_bad_day_for_sales__leiber-heinlein-v1",
+        ("sfes-2274bf68d7dca48b", "sfes-d7497577add7be92"),
+    ),
+    (
+        "mass_quantities__the_perfect_tribute__andrews",
+        "f16bb0e83b4edfa3f23fc81bc5768ea2f725e2bd0ecc86e20efe48a4b01310ed",
+        "mass_quantities__the_perfect_tribute__andrews-heinlein-v1",
+        ("sfes-a4f4edc32522b2f1", "sfes-812ff9cad9d78218"),
+    ),
+)
+
+
+class HeinleinTemporalMessageTest(unittest.TestCase):
+    """The model message leaves out internal IDs; the fingerprint keeps them."""
+
+    @staticmethod
+    def _payload(story_id, story_hash, human_source, evidence_set_id):
+        paragraph = types.SimpleNamespace(paragraph_id="p00001", text="A story.")
+        return run_worldcon_spike._heinlein_temporal_payload(
+            types.SimpleNamespace(story_id=story_id),
+            types.SimpleNamespace(story_hash=story_hash, paragraphs=(paragraph,)),
+            types.SimpleNamespace(evidence_set_id=evidence_set_id),
+            heinlein_temporal.BorrowedHuman("present", human_source),
+            "2026-12-14",
+            None,
+            heinlein_temporal.CompositionInterval(earliest="1953", latest="1953"),
+        )
+
+    @staticmethod
+    def _fingerprint(payload):
+        return run_worldcon_spike._model_stage_fingerprint(
+            stage=run_worldcon_spike.HEINLEIN_TEMPORAL_STAGE,
+            options=_temporal_options(pathlib.Path("unused")),
+            system_prompt=run_worldcon_spike._heinlein_temporal_system_prompt(),
+            payload=payload,
+            tool_schema=run_worldcon_spike._heinlein_temporal_tool_schema(),
+        )["sha256"]
+
+    def test_trial_pairs_differing_only_in_ids_send_identical_messages(self):
+        for story_id, story_hash, human_source, (first, third) in ID_ONLY_PAIRS:
+            with self.subTest(story=story_id):
+                before = self._payload(story_id, story_hash, human_source, first)
+                after = self._payload(story_id, story_hash, human_source, third)
+                message = run_worldcon_spike._heinlein_temporal_message
+
+                self.assertEqual(
+                    run_worldcon_spike._stable_json(message(before)).encode(),
+                    run_worldcon_spike._stable_json(message(after)).encode(),
+                )
+                self.assertNotEqual(self._fingerprint(before), self._fingerprint(after))
+
+    def test_every_internal_id_is_dropped_and_still_fingerprinted(self):
+        base = ("story", "hash", "heinlein-1", "set-1")
+        payload = self._payload(*base)
+        message = run_worldcon_spike._heinlein_temporal_message(payload)
+
+        self.assertEqual(
+            set(payload) - set(run_worldcon_spike.HEINLEIN_TEMPORAL_INTERNAL_IDS),
+            set(message),
+        )
+        for index in range(len(base)):
+            changed = list(base)
+            changed[index] = changed[index] + "-other"
+            other = self._payload(*changed)
+            with self.subTest(changed=index):
+                self.assertEqual(
+                    message, run_worldcon_spike._heinlein_temporal_message(other)
+                )
+                self.assertNotEqual(
+                    self._fingerprint(payload), self._fingerprint(other)
+                )
+
+
 def _temporal_options(root, **updates):
     updates.setdefault("analysis_date", "2026-11-10")
     return run_worldcon_spike.RunnerOptions(
@@ -3182,7 +3317,7 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
         record = data["analyses"]["heinlein_temporal"][0]
         self.assertEqual("complete", record["status"])
         self.assertEqual("2026-11-10", record["analysis_date"])
-        self.assertEqual("heinlein-temporal-v1", record["provenance"]["rubric_version"])
+        self.assertEqual("heinlein-temporal-v2", record["provenance"]["rubric_version"])
         self.assertEqual(
             record["analysis_id"], data["current"]["heinlein_temporal_analysis_id"]
         )
@@ -3374,12 +3509,14 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
                     "from": None,
                     "to": "1965-07",
                     "standing": "open",
+                    "evidence_kind": "real_world",
                     "source": "Before.",
                 },
                 {
                     "from": "1965-07",
                     "to": None,
                     "standing": "contradicted",
+                    "evidence_kind": "real_world",
                     "source": "Mariner 4 flyby.",
                 },
             ]
@@ -3406,6 +3543,7 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
                     "from": None,
                     "to": None,
                     "standing": "supported",
+                    "evidence_kind": "real_world",
                     "source": "A claim.",
                 }
             ]
@@ -3433,7 +3571,7 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
 
         record = data["analyses"]["heinlein_temporal"][0]
         self.assertEqual("complete", record["status"])
-        self.assertTrue(record["analysis_id"].endswith("-heinlein-temporal-v2"))
+        self.assertTrue(record["analysis_id"].endswith("-heinlein-temporal-v3"))
         self.assertTrue(sidecar.validate_sidecar(data).valid)
         (quarantined,) = record["premise_quarantine"]
         self.assertEqual(
@@ -3557,6 +3695,57 @@ class WorldconSpikeHeinleinTemporalStageTest(unittest.TestCase):
         self.assertNotIn(
             "basis", premise["properties"]["timeline"]["items"]["properties"]
         )
+
+    def test_prompt_defines_a_premise_and_a_real_world_timeline(self):
+        # WI-SF-0138: invented people and events are not premises, and a
+        # timeline holds only real-world evidence, else no_evidence.
+        prompt = run_worldcon_spike._heinlein_temporal_system_prompt()
+
+        self.assertIn("claims about how\nthe world works", prompt)
+        self.assertIn("A character, a plot event or a\ndetail of the setting", prompt)
+        self.assertIn("is not a premise and is never novel", prompt)
+        self.assertIn(
+            "The exception\nis a stipulated departure from the real history", prompt
+        )
+        self.assertIn("only real-world evidence", prompt)
+        self.assertIn("are never evidence for a claim", prompt)
+        self.assertIn('"no_evidence"', prompt)
+        for kind in heinlein_temporal.EVIDENCE_KINDS:
+            self.assertIn(f'"{kind}"', prompt)
+        self.assertEqual(
+            "worldcon-heinlein-temporal-spike-prompt-v3",
+            run_worldcon_spike.HEINLEIN_TEMPORAL_PROMPT_VERSION,
+        )
+        self.assertEqual(
+            "heinlein-temporal-v2", heinlein_temporal.TEMPORAL_RUBRIC_VERSION
+        )
+
+    def test_schema_offers_no_evidence_and_requires_an_evidence_kind(self):
+        schema = run_worldcon_spike._heinlein_temporal_tool_schema()
+        period = schema["input_schema"]["properties"]["premises"]["items"][
+            "properties"
+        ]["timeline"]["items"]
+
+        self.assertIn("no_evidence", period["properties"]["standing"]["enum"])
+        self.assertEqual(
+            sorted(heinlein_temporal.EVIDENCE_KINDS),
+            period["properties"]["evidence_kind"]["enum"],
+        )
+        self.assertIn("evidence_kind", period["required"])
+        self.assertNotIn("note", period["properties"])
+
+    def test_the_model_is_sent_no_internal_ids(self):
+        backend = _RecordingTemporalBackend()
+        _, story, data, _ = self._run("message", backend)
+
+        message = json.loads(backend.temporal_messages[0][-1]["content"])
+        for key in run_worldcon_spike.HEINLEIN_TEMPORAL_INTERNAL_IDS:
+            self.assertNotIn(key, message)
+        self.assertIn("text", message)
+        self.assertIn("composition", message)
+        # Other stages still send their payloads as before.
+        self.assertIn("story_id", json.loads(backend.other_messages[0][-1]["content"]))
+        self.assertTrue(sidecar.validate_sidecar(data).valid)
 
     def test_inputs_and_composition_are_recorded(self):
         _, _, data, _ = self._run(
