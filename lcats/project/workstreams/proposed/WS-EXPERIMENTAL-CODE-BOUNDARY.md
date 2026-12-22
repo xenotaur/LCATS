@@ -62,9 +62,9 @@ Items 1 and 2 are filed. Items 3 to 6 are planned, not yet filed.
    start now.
 2. **Runner, declaration format and workflow** (`WI-TEST-0141`). Depends on item 1,
    because the guard's exception list names the runner. One declaration covers one
-   folder and lists only `unittest` arguments. Also tidies the proposal's two uses
-   of "project" and its mentions of `upgrade_to_lcats_standards/v2` and
-   `lcats/KMo/`.
+   folder and lists only `unittest` arguments. Also tidies the proposal: uses
+   "project" in one sense, adds a mention of `upgrade_to_lcats_standards/v2`, and
+   drops `lcats/KMo/`.
 3. **Declarations for existing projects.** Depends on item 2 and needs Kenny
    Moorman's agreement. `backmatter` and `upgrade_to_lcats_standards` `v1`, `v3`
    and `v4` stay undeclared until their imports work. `genre_counts` (PR #577)
@@ -75,7 +75,7 @@ Items 1 and 2 are filed. Items 3 to 6 are planned, not yet filed.
    item 1, the destination decision and the frozen-experiment decision.
 6. **Graduate `science_fiction_analysis_trial`.** Depends on item 1, the
    destination decision, the frozen-experiment decision, and the open work in
-   that trial: WI-SF-0130, WI-SF-0132, and WI-SF-0138 (PR #572, not merged).
+   that trial: WI-SF-0130, WI-SF-0132, WI-SF-0138 and WI-SF-0139.
 
 ## Open Decisions
 
