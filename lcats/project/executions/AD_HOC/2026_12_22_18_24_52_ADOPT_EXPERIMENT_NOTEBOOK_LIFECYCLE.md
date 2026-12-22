@@ -2,10 +2,10 @@
 execution_id: 2026_12_22_18_24_52_ADOPT_EXPERIMENT_NOTEBOOK_LIFECYCLE
 prompt_id: PROMPT(AD_HOC:ADOPT_EXPERIMENT_NOTEBOOK_LIFECYCLE)[2026-12-22T18:24:46+00:00]
 work_item: AD_HOC
-status: in_progress
+status: landed
 rerun_of:
 pr: https://github.com/xenotaur/LCATS/pull/579
-commit:
+commit: 51f3e605a6fa2849e9daea89f98779ed7cb7a36d
 created_at: 2026-12-22T18:24:52+00:00
 agent: claude_app
 instruction_source: Owner instruction to adopt PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE
