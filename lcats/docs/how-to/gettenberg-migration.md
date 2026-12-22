@@ -201,8 +201,9 @@ it keeps published generations and retained archives.
   canonical `bucket/story.json` files by source URL without a catalog. Duplicate
   URLs stay visible; equality is unknown when there is no unique pair. No corpus
   output is rewritten automatically.
-- `python KMo/genre.py CATALOG_SQLITE CORPUS_ROOT` reports genre counts using one
-  read-only catalog. Missing records classify as Unclassified; invalid source URLs
+- `python experimental/genre_counts/genre.py CATALOG_SQLITE CORPUS_ROOT` reports
+  genre counts using one read-only catalog. It is experimental, so package CI does
+  not test it. Missing records classify as Unclassified; invalid source URLs
   and catalog errors fail explicitly.
 - Experiment 05 accepts `--cache-db` pointing to a new catalog. It no longer
   probes old SQL tables or extracts rules from Python source. Its archived results

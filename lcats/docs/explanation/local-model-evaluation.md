@@ -52,10 +52,9 @@ Decision 2 made a parallel choice about where the evaluation code itself
 lives: `lcats/experimental/model_comparison/`, following the
 `experimental/` convention (real, runnable code not yet a production
 dependency) rather than `notebooks/` (exploratory, not meant to be
-re-run as a suite) or `KMo/` (a collaborator's separate test code). Each
-candidate model gets its own directory with a `README.md`, a `setup.py`
-(prerequisite check only - it never downloads or installs anything), and
-a `benchmark.py` that builds an `LLMBackend` and calls a shared harness.
+re-run as a suite). Each candidate model gets its own directory with a
+`README.md`, a `setup.py` (prerequisite check only - it never downloads or
+installs anything), and a `benchmark.py` that builds an `LLMBackend` and calls a shared harness.
 The harness runs the pipeline's *actual* tool schemas - stage-3 entity
 extraction against a real, fixed ~600-word segment drawn from
 `corpora/sherlock/five_orange_pips/story.json`, and genre detection and
