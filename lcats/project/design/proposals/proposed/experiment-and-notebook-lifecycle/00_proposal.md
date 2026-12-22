@@ -284,7 +284,10 @@ Options considered:
 | Part of an experiment | `experiments/NN_name/notebooks/` | Until frozen |
 | Exploratory or personal | `lcats/experimental/notebooks/` | No |
 
-A package notebook must run from an installed copy, take its inputs
+In a checkout, people open and run package notebooks in place, in VS Code or
+another editor, as they do now. This change does not affect that.
+
+A package notebook must also run from an installed copy, take its inputs
 explicitly, and keep its logic in importable modules. It ships through
 `package-data`, as the JSON tables do now (`pyproject.toml:57-62`).
 
@@ -341,9 +344,9 @@ Options considered:
 
 **Chosen by the owner: one folder per file under `lcats/experimental/`**, each
 with a README. The owner reports that this is Kenny Moorman's preference.
-Kenny confirms the folder names before the move; suggested names are below.
+Kenny confirmed the folder names below, as the owner reported on 2026-12-22.
 
-| File | Suggested folder | Needed during the move |
+| File | Folder | Needed during the move |
 |---|---|---|
 | `analyze.py` | `story_analysis/` | Remove line 55, which prints the OpenAI API key; fix paths |
 | `scenes.py` | `scene_extraction/` | Remove line 64, which prints the key; fix paths; document that it makes a paid call on every run (line 69) |
@@ -383,8 +386,7 @@ Several PRs, governed by a workstream:
 5. Freeze the finished experiments, and remove the package tests that load or
    run them.
 6. Widen output stripping, then move the notebooks and update references.
-7. Move `lcats/KMo/` (Decision 8), once Kenny Moorman confirms the folder
-   names.
+7. Move `lcats/KMo/` (Decision 8).
 8. Move the reusable parts of experiments 05 and 11 into the library, then
    remove their bridges. Give the package its own copy of the experiment 03
    fixture.
@@ -402,8 +404,11 @@ Items 1, 3 and 7 can start independently. Item 2 needs item 1.
 
 ## Open Questions
 
-1. How does a user of an installed copy find and open a package notebook? A
-   command that copies it to the working folder is one option.
+1. How does someone who installed `lcats` with pip, without a checkout, find
+   and open a package notebook? It sits in the environment's `site-packages`
+   folder, where it is hard to find and edits are lost on upgrade. A command
+   that copies it to the working folder is one option. This does not affect
+   people working in a checkout, and can wait until there are such users.
 2. Can an experiment 10 runner be rerun at its recorded commit and match its
    archived results? This is untested. Its scripts were relocated after they
    were run, so a rerun has to combine the old source with the current
