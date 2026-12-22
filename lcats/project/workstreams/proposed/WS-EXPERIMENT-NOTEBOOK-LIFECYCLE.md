@@ -13,7 +13,8 @@ related_design:
   - project/design/proposals/proposed/experimental-code-boundary/00_proposal.md
   - STYLE.md
   - ../experiments/README.md
-work_items: []
+work_items:
+  - WI-PACKAGING-0142
 exit_criteria:
   - "Experiment 10's four off-main commits are reachable from protected archive tags, and the package version lookup still works"
   - "Every experiment has a valid experiment.json, and experiments 01, 02, 04, 06, 07 and 10 are frozen"
@@ -59,9 +60,10 @@ The proposal's `lcats/KMo/` move is already done (PR #577).
 
 ## Work Items
 
-Planned, not yet filed:
+Item 1 is filed. The others are planned, not yet filed.
 
-1. **Limit version tag matching to release tags**, with a test. Can start now.
+1. **Limit version tag matching to release tags** (`WI-PACKAGING-0142`), with a
+   test. Can start now.
 2. **Archive tags for experiment 10.** Depends on item 1, and on the owner
    setting up the GitHub ruleset that protects `archive/` tags.
 3. **Written rules** in `STYLE.md` §2 and `experiments/README.md`. Must not
