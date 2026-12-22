@@ -60,10 +60,10 @@ The proposal's `lcats/KMo/` move is already done (PR #577).
 
 ## Work Items
 
-Item 1 is filed. The others are planned, not yet filed.
+Item 1 is done. The others are planned, not yet filed.
 
 1. **Limit version tag matching to release tags** (`WI-PACKAGING-0142`), with a
-   test. Can start now.
+   test. Done in PR #582.
 2. **Archive tags for experiment 10.** Depends on item 1, and on the owner
    setting up the GitHub ruleset that protects `archive/` tags.
 3. **Written rules** in `STYLE.md` §2 and `experiments/README.md`. Must not

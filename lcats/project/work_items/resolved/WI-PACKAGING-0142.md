@@ -2,7 +2,7 @@
 id: WI-PACKAGING-0142
 title: "Limit package version tags to v release tags"
 type: deliverable
-status: proposed
+status: resolved
 priority: high
 owner: xenotaur
 contributors:
@@ -19,7 +19,7 @@ depends_on: []
 blocked_by: []
 blocked: false
 blocked_reason: null
-resolution: null
+resolution: "Merged in PR #582 (3ac5d543): only v tags set the package version, setuptools-scm >= 10.1 is required, the release helper rejects other tags, and tests cover archive tags. 10.1.1 is confirmed as the lowest working release on PyPI."
 expected_actions:
   - edit_file
   - create_file
