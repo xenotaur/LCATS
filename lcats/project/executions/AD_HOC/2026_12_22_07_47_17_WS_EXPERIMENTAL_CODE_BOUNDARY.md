@@ -2,14 +2,14 @@
 execution_id: 2026_12_22_07_47_17_WS_EXPERIMENTAL_CODE_BOUNDARY
 prompt_id: PROMPT(AD_HOC:WS_EXPERIMENTAL_CODE_BOUNDARY)[2026-12-22T05:42:14+00:00]
 work_item: AD_HOC
-status: in_progress
+status: landed
 rerun_of:
 pr: https://github.com/xenotaur/LCATS/pull/574
-commit:
+commit: d3ed1640cfd2c4977e148f04be58357ca15e3f4b
 created_at: 2026-12-22T07:47:17+00:00
 agent: claude-code
 instruction_source: project/workstreams/proposed/WS-EXPERIMENTAL-CODE-BOUNDARY.md
-session_transcript: pending
+session_transcript: claude-app:adc93b7c-d5fa-44af-bc79-576ec0c52a98
 ---
 
 # Summary
