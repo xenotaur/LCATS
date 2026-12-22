@@ -57,6 +57,7 @@ work_items:
   - WI-SF-0134
   - WI-SF-0137
   - WI-SF-0138
+  - WI-SF-0139
 exit_criteria:
   - All approved Phase 1 work items are resolved with no-cost tests and lrh validate passing
   - The approximately 30-story feasibility pilot completes and satisfies or explicitly fails its preregistered gates
