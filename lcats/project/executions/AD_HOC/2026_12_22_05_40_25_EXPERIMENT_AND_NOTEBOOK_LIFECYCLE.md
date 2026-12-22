@@ -2,10 +2,10 @@
 execution_id: 2026_12_22_05_40_25_EXPERIMENT_AND_NOTEBOOK_LIFECYCLE
 prompt_id: PROMPT(AD_HOC:EXPERIMENT_AND_NOTEBOOK_LIFECYCLE)[2026-12-18T23:37:06+00:00]
 work_item: AD_HOC
-status: in_progress
+status: landed
 rerun_of:
 pr: https://github.com/xenotaur/LCATS/pull/573
-commit:
+commit: 886ead5cd265b6c77c09792a84a3e0e99e29e809
 created_at: 2026-12-22T05:40:25+00:00
 agent: claude_app
 instruction_source: project/design/proposals/proposed/experiment-and-notebook-lifecycle/00_proposal.md
