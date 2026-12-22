@@ -44,8 +44,9 @@ ones, and lets experimental code be tested without meeting the main standard.
 
 ### Duplication search
 - In-repo: no workstream covers this. `scripts/smoke` is the model for the
-  runner. `PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE` (PR #573, open) covers
-  experiments and notebooks, and leaves `lcats/experimental/` to this work.
+  runner. `PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE` (adopted) and
+  `WS-EXPERIMENT-NOTEBOOK-LIFECYCLE` cover experiments and notebooks, and leave
+  `lcats/experimental/` to this work.
 - External libraries: none adopted; the proposal records why.
 - Recommendation: proceed.
 
@@ -66,8 +67,8 @@ Items 1 and 2 are filed. Items 3 to 6 are planned, not yet filed.
    `lcats/KMo/`.
 3. **Declarations for existing projects.** Depends on item 2 and needs Kenny
    Moorman's agreement. `backmatter` and `upgrade_to_lcats_standards` `v1`, `v3`
-   and `v4` stay undeclared until their imports work. `genre_counts` (PR #577) also
-   has a test.
+   and `v4` stay undeclared until their imports work. `genre_counts` (PR #577)
+   also has a test.
 4. **Fixtures for `text_segmenter_test` and `rendering_test`.** Depends on item 1
    and the owner's answer on fixture copies.
 5. **`model_comparison_harness_test` and the `experiments/03` read.** Depends on
@@ -82,8 +83,9 @@ Items 1 and 2 are filed. Items 3 to 6 are planned, not yet filed.
   item 4.
 - **Destinations** (owner): where do `model_comparison` and the science-fiction
   trial go? Needed by items 5 and 6.
-- **Frozen experiments** (owner): PR #573 would freeze experiment 08 and leaves
-  03 undecided. A frozen runner is not edited, so its link cannot be removed.
+- **Frozen experiments** (owner): `PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE` lists
+  03 and 08 as active, so neither is frozen yet. A frozen runner is not edited,
+  so its link could not be removed later.
   Either the guard exempts frozen experiments, or 03 and 08 are changed before
   they freeze. An exemption also needs a change to the proposal, which says the
   allowlist ends empty. Needed by items 5 and 6.
@@ -91,8 +93,8 @@ Items 1 and 2 are filed. Items 3 to 6 are planned, not yet filed.
 
 ## Coordination
 
-- PR #573 also plans to edit `STYLE.md` §2, so item 1 and that work should not
-  edit it at the same time.
+- Item 3 of `WS-EXPERIMENT-NOTEBOOK-LIFECYCLE` also edits `STYLE.md` §2, so item 1
+  and that work should not edit it at the same time.
 - PRs #555 and #548 are not touched by this workstream.
 
 ## Exit Criteria
@@ -103,5 +105,6 @@ As listed in the frontmatter.
 
 - No lint, format or coverage requirements for experimental code.
 - No change to `scripts/test`, `tests.yml` or main test discovery.
-- No rules for experiments or notebooks; PR #573 covers those.
+- No rules for experiments or notebooks; `WS-EXPERIMENT-NOTEBOOK-LIFECYCLE` covers
+  those.
 - No adoption of the proposal; that is decided at closeout.

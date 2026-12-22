@@ -27,6 +27,8 @@ YAML frontmatter is authoritative for metadata, and directory buckets are kept a
 - `proposed/WI-LLM-0055.md` — Capture full entity lists and diff them across benchmark candidates
 - `proposed/WI-GENRE-0001.md` — Create metadata genre prefilter scaffold
 - `proposed/WI-GENRE-0004.md` — Full-corpus metadata scan, genre-balanced 100-200 story selection, and bounded Opus validation
+- `proposed/WI-TEST-0140.md` — Write the experimental-code boundary rule and add its guard test
+- `proposed/WI-TEST-0141.md` — Add scripts/test_experimental, its declaration format and an advisory workflow
 
 ## Abandoned Items
 - `abandoned/WI-META-0006.md` — superseded by native LRH functionality (`lrh meta register`); reversed by WI-META-0023

@@ -76,7 +76,11 @@ Recommendation: proceed.
 
 ## Scope
 
-The rule text and the guard, as Decisions 1 and 4 of the proposal define them.
+The rule text and the guard, as Decisions 1 and 4 of the proposal define them,
+with one exception. Leave out Decision 1's route through `experiments/` "reached
+through a bridge". Decision 5 of the adopted
+`PROP-EXPERIMENT-AND-NOTEBOOK-LIFECYCLE` replaces it: shared code goes in the
+library, or its tests stay with the experiment and out of package CI.
 
 ## Required Changes
 
@@ -114,6 +118,6 @@ As listed in the frontmatter.
 
 ## Risk Notes
 
-- PR #573's later work also edits `STYLE.md` section 2. Do not edit it at the same
-  time.
+- Item 3 of `WS-EXPERIMENT-NOTEBOOK-LIFECYCLE` also edits `STYLE.md` section 2. Do
+  not edit it at the same time.
 - The guard reads its own file, so its samples must not trip it.
