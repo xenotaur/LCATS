@@ -97,6 +97,30 @@ Prior art check:
 - **Demand search:** the backlog entry "Story-binding check follow-ups" and the
   findings note both leave the choice of option open.
 
+## Decisions and Answers Since Creation
+
+Recorded 2026-12-18, after the owner talked with Kenny, the parser's author.
+
+**Owner decision, *Long Odds*:** keep ebook 2730 and exclude ebook 1918. Both produce
+`long_odds__haggard`, and the genre sidecar was assessed on 2730. This needs an explicit
+rule: a duplicate skip that walks ebook IDs in ascending order would keep 1918 and drop
+2730. Making that change is not part of this work item.
+
+**Kenny's answers, as reported by the owner (not verified by a run):**
+
+- Timing: the parser work is in progress, with a few issues still to be dealt with.
+- Duplicates: stories in the old gather will be dropped if they are in Standard Ebooks.
+- Footer: the new parser should drop the "End of Project Gutenberg" footer.
+
+**Open question, the three renamed stories:** ebooks 60862, 65446 and 66435 came out
+under spelled-out slugs (`thirty_degrees_...`, `six_...`, `eight_million_...`) in the
+`WI-PROMOTE-0135` runs. The stored title differs from the assessed one, and
+`lcats/utils/names.py` does not spell out digits, so the likely source is the title
+from the gettenberg catalog or port. The new title strings have not been compared.
+
+PR #555's head was `3809ddf6` on 2026-12-18; its commits after `3a93f070` have not been
+read.
+
 ## Scope
 
 1. The seven collections that have seeded sidecars, plus Standard Ebooks, gathered
@@ -117,6 +141,9 @@ Prior art check:
   earlier ones, and record the gather-code commit.
 - Update `project/design/gather-reproducibility.md` with the new results, which earlier
   findings and costs still hold, and revised options; record the owner's choice.
+- Report which of ebooks 1918 and 2730 is produced as `long_odds__haggard`, what
+  title the gather code reads for ebooks 60862, 65446 and 66435, and whether the two
+  footer cases (ebooks 23059 and 23365) are clean.
 - Update the backlog follow-up entry.
 
 ## Non-Goals
