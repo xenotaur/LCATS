@@ -5,7 +5,8 @@ type: deliverable
 status: proposed
 priority: high
 owner: xenotaur
-contributors: []
+contributors:
+  - xenotaur
 assigned_agents: []
 related_focus: []
 related_roadmap: []
