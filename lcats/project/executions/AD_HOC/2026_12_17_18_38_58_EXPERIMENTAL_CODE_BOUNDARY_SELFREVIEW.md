@@ -2,14 +2,14 @@
 execution_id: 2026_12_17_18_38_58_EXPERIMENTAL_CODE_BOUNDARY_SELFREVIEW
 prompt_id: PROMPT(AD_HOC:EXPERIMENTAL_CODE_BOUNDARY_SELFREVIEW)[2026-12-17T18:38:47+00:00]
 work_item: AD_HOC
-status: in_progress
+status: landed
 rerun_of: 2026_12_17_17_29_12_EXPERIMENTAL_CODE_BOUNDARY_SELFREVIEW
 pr: https://github.com/xenotaur/LCATS/pull/569
-commit:
+commit: 2e7d4e9696276e2fc691d3eb90069b875aa2e872
 created_at: 2026-12-17T18:38:58+00:00
 agent: claude-code
 instruction_source: https://github.com/xenotaur/LCATS/pull/569
-session_transcript: pending
+session_transcript: claude-app:adc93b7c-d5fa-44af-bc79-576ec0c52a98
 ---
 
 # Summary

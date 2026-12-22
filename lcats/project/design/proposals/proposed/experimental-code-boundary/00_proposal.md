@@ -4,7 +4,7 @@ type: design_proposal
 title: "One-way boundary and a separate test tier for lcats/experimental/"
 status: proposed
 created_on: 2026-12-16
-updated_on: 2026-12-17
+updated_on: 2026-12-18
 implementation_status: not_started
 implemented_by: []
 supersedes: []
