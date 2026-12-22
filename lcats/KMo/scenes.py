@@ -61,7 +61,6 @@ check_path(GIT_CORPUS, "GIT_CORPUS")
 check_path(OPENAI_API_KEYS_ENV, "OPENIA_API_KEYS_ENV")
 dotenv.load_dotenv(OPENAI_API_KEYS_ENV)
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
-print(OPENAI_API_KEY)
 
 client = OpenAI()
 print(f"Loaded OpenAI client: {client} with version: {client._version}")

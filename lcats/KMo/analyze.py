@@ -52,7 +52,6 @@ check_path(OPENIA_API_KEYS_ENV, "OPENIA_API_KEYS_ENV")
 
 dotenv.load_dotenv(OPENIA_API_KEYS_ENV)
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
-print(OPENAI_API_KEY)
 
 
 client = OpenAI()

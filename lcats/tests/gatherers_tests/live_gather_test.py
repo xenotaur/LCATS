@@ -53,7 +53,7 @@ PARAGRAPHS = [
     f"Paragraph {i}: the travelers waited beside the quiet river and watched the boats."
     for i in range(15)
 ]
-BODY = "\n\n".join(PARAGRAPHS)
+BODY = "\n\n".join(PARAGRAPHS) + "\n"
 CONTENT = "The Bell\n\nJohn Smith\n\n" + BODY
 ENVELOPE = (
     "The Project Gutenberg eBook of The Bell\n\n"
