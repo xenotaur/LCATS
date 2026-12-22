@@ -26,55 +26,37 @@ TOC_HTML = (
 HTML = "<main><article><h1>First Story</h1><p>A story.</p></article></main>"
 
 
+def _enter_context(test_case, context_manager):
+    """Enter a context manager with unittest cleanup on Python 3.10+."""
+    value = context_manager.__enter__()
+    test_case.addCleanup(context_manager.__exit__, None, None, None)
+    return value
+
+
 class TestStandardEbooksOffline(unittest.TestCase):
     """Assert that offline gathering never accesses network resources."""
 
     def setUp(self):
         """Create one cache and output root per test."""
-        self.temporary = self.enterContext(tempfile.TemporaryDirectory())
+        self.temporary = _enter_context(self, tempfile.TemporaryDirectory())
         self.root = pathlib.Path(self.temporary)
         self.cache = self.root / "cache"
         self.output = self.root / "stories"
         self.gatherer = mock.Mock()
         self.gatherer.path = str(self.output)
-        self.enterContext(
-            mock.patch.object(
-                gatherer.downloaders, "DataGatherer", return_value=self.gatherer
-            )
+        _enter_context(self, 
+            mock.patch.object(gatherer.downloaders, "DataGatherer", return_value=self.gatherer)
         )
-        self.enterContext(
-            mock.patch.object(
-                gatherer,
-                "make_session",
-                side_effect=AssertionError("session created offline"),
-            )
-        )
-        self.enterContext(
-            mock.patch.object(
-                gatherer,
-                "download_page",
-                side_effect=AssertionError("network called offline"),
-            )
-        )
-        self.enterContext(
-            mock.patch.object(
-                gatherer, "sleep", side_effect=AssertionError("throttled offline")
-            )
-        )
-        self.enterContext(
-            mock.patch.object(gatherer, "_story_exists", return_value=False)
-        )
-        self.enterContext(
-            mock.patch.object(gatherer, "_reuse_local_story", return_value=None)
-        )
-        self.enterContext(
+        _enter_context(self, mock.patch.object(gatherer, "make_session", side_effect=AssertionError("session created offline")))
+        _enter_context(self, mock.patch.object(gatherer, "download_page", side_effect=AssertionError("network called offline")))
+        _enter_context(self, mock.patch.object(gatherer, "sleep", side_effect=AssertionError("throttled offline")))
+        _enter_context(self, mock.patch.object(gatherer, "_story_exists", return_value=False))
+        _enter_context(self, mock.patch.object(gatherer, "_reuse_local_story", return_value=None))
+        _enter_context(self, 
             mock.patch.object(
                 names,
                 "canonical_author",
-                SimpleNamespace(
-                    canonical_key=lambda author: author,
-                    last_name=lambda author: author.split()[-1],
-                ),
+                SimpleNamespace(canonical_key=lambda author: author, last_name=lambda author: author.split()[-1]),
             )
         )
 
@@ -89,16 +71,12 @@ class TestStandardEbooksOffline(unittest.TestCase):
         """Save a cached collection list matching the production schema."""
         collections = [COLLECTION] if collections is None else collections
         data = {"start_url": gatherer.DEFAULT_URL, "urls": collections}
-        self.cache_text(
-            "collection_lists", gatherer.DEFAULT_URL, json.dumps(data), "json"
-        )
+        self.cache_text("collection_lists", gatherer.DEFAULT_URL, json.dumps(data), "json")
 
     def test_offline_story_page_reads_cache_without_session(self):
         """The existing HTML file is sufficient for a network-free read."""
         self.cache_text("stories", FIRST, HTML)
-        result = gatherer.get_story_page(
-            None, FIRST, cache_dir=self.cache, offline=True
-        )
+        result = gatherer.get_story_page(None, FIRST, cache_dir=self.cache, offline=True)
         self.assertEqual(result, HTML)
 
     def test_offline_story_cache_miss_does_not_download(self):
@@ -108,25 +86,19 @@ class TestStandardEbooksOffline(unittest.TestCase):
 
     def test_cached_mode_still_downloads_missing_html(self):
         """The pre-existing cached-mode fallback remains available."""
-        with mock.patch.object(
-            gatherer, "download_page", return_value=HTML
-        ) as download:
+        with mock.patch.object(gatherer, "download_page", return_value=HTML) as download:
             result = gatherer.get_story_page(
                 object(), FIRST, metadata_mode="cached", cache_dir=self.cache
             )
         self.assertEqual(result, HTML)
         download.assert_called_once()
-        self.assertTrue(
-            gatherer._cache_file(self.cache, "stories", FIRST, "html").is_file()
-        )
+        self.assertTrue(gatherer._cache_file(self.cache, "stories", FIRST, "html").is_file())
 
     def test_offline_collection_reuses_available_and_reports_missing(self):
         """A missing page must not prevent extraction of another cached page."""
         self.cache_text("tables_of_contents", TOC, TOC_HTML)
         self.cache_text("stories", FIRST, HTML)
-        with mock.patch.object(
-            gatherer, "gather_story", return_value=(1, "saved.json", None)
-        ) as save:
+        with mock.patch.object(gatherer, "gather_story", return_value=(1, "saved.json", None)) as save:
             unavailable = []
             result = gatherer.gather_collection(
                 COLLECTION, cache_dir=self.cache, offline=True, unavailable=unavailable
@@ -145,9 +117,7 @@ class TestStandardEbooksOffline(unittest.TestCase):
             unavailable = []
             with mock.patch.object(gatherer, "gather_story") as publish:
                 result = gatherer.gather_collection(
-                    COLLECTION,
-                    cache_dir=self.cache,
-                    offline=True,
+                    COLLECTION, cache_dir=self.cache, offline=True,
                     unavailable=unavailable,
                 )
         self.assertEqual(result, {1: "old.json"})
@@ -161,11 +131,9 @@ class TestStandardEbooksOffline(unittest.TestCase):
         self.cache_text("tables_of_contents", TOC, TOC_HTML)
         self.cache_text("stories", FIRST, HTML)
         self.cache_text("stories", SECOND, HTML)
-        with mock.patch.object(
-            gatherer,
-            "gather_story",
-            side_effect=[(1, "first.json", None), (2, "second.json", None)],
-        ):
+        with mock.patch.object(gatherer, "gather_story", side_effect=[
+            (1, "first.json", None), (2, "second.json", None)
+        ]):
             result = gatherer.gather(cache_dir=self.cache, offline=True)
         self.assertEqual(result.ready, 2)
         self.assertFalse(result.incomplete)
@@ -186,9 +154,7 @@ class TestStandardEbooksOffline(unittest.TestCase):
         self.cache_list()
         self.cache_text("tables_of_contents", TOC, TOC_HTML)
         self.cache_text("stories", FIRST, HTML)
-        with mock.patch.object(
-            gatherer, "gather_story", return_value=(1, "saved.json", None)
-        ):
+        with mock.patch.object(gatherer, "gather_story", return_value=(1, "saved.json", None)):
             result = gatherer.gather(cache_dir=self.cache, offline=True)
         self.assertEqual(result.ready, 1)
         self.assertTrue(result.incomplete)
@@ -206,9 +172,7 @@ class TestStandardEbooksOffline(unittest.TestCase):
             f'<nav class="toc"><a href="{other_story}">Third Story</a></nav>',
         )
         self.cache_text("stories", other_story, HTML)
-        with mock.patch.object(
-            gatherer, "gather_story", return_value=(1, "saved.json", None)
-        ):
+        with mock.patch.object(gatherer, "gather_story", return_value=(1, "saved.json", None)):
             result = gatherer.gather(cache_dir=self.cache, offline=True)
         self.assertEqual(result.ready, 1)
         self.assertEqual(len(result.unavailable), 1)
@@ -219,11 +183,7 @@ class TestStandardEbooksOffline(unittest.TestCase):
         outcome = gatherer.OfflineGatherResult(1, (f"{SECOND}: missing cache",))
         selected = (planning.REQUIREMENTS["standard_ebooks"],)
         with mock.patch.object(main.planning, "select", return_value=selected):
-            with mock.patch.object(
-                main.importlib,
-                "import_module",
-                return_value=mock.Mock(gather=mock.Mock(return_value=outcome)),
-            ):
+            with mock.patch.object(main.importlib, "import_module", return_value=mock.Mock(gather=mock.Mock(return_value=outcome))):
                 with mock.patch.object(registry, "export_registry"):
                     message, exit_code = main.run(offline=True, cache_dir=self.cache)
         self.assertEqual(exit_code, 2)
@@ -236,7 +196,7 @@ class TestStandardEbooksReadOnlySourceCache(unittest.TestCase):
 
     def setUp(self):
         """Create a real temporary registry and an isolated output directory."""
-        self.root = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.root = pathlib.Path(_enter_context(self, tempfile.TemporaryDirectory()))
         self.source = self.root / "source"
         self.cache = self.root / "cache"
         self.output = self.root / "data"
@@ -245,25 +205,19 @@ class TestStandardEbooksReadOnlySourceCache(unittest.TestCase):
         self.output.mkdir()
         self.fake_gatherer = mock.Mock()
         self.fake_gatherer.path = str(self.output)
-        self.enterContext(
+        _enter_context(self, 
             mock.patch.object(
                 gatherer.downloaders, "DataGatherer", return_value=self.fake_gatherer
             )
         )
-        self.enterContext(
-            mock.patch.object(
-                gatherer, "make_session", side_effect=AssertionError("session")
-            )
+        _enter_context(self, 
+            mock.patch.object(gatherer, "make_session", side_effect=AssertionError("session"))
         )
-        self.enterContext(
-            mock.patch.object(
-                gatherer, "download_page", side_effect=AssertionError("network")
-            )
+        _enter_context(self, 
+            mock.patch.object(gatherer, "download_page", side_effect=AssertionError("network"))
         )
-        self.enterContext(
-            mock.patch.object(gatherer, "sleep", side_effect=AssertionError("delay"))
-        )
-        self.enterContext(
+        _enter_context(self, mock.patch.object(gatherer, "sleep", side_effect=AssertionError("delay")))
+        _enter_context(self, 
             mock.patch.object(
                 names,
                 "canonical_author",
@@ -284,25 +238,18 @@ class TestStandardEbooksReadOnlySourceCache(unittest.TestCase):
     def test_offline_gather_uses_source_with_temporary_registry(self):
         """All source inputs stay unchanged and the registry goes to temp cache."""
         source_list = self.save_source(
-            "collection_lists",
-            gatherer.DEFAULT_URL,
+            "collection_lists", gatherer.DEFAULT_URL,
             json.dumps({"start_url": gatherer.DEFAULT_URL, "urls": [COLLECTION]}),
             "json",
         )
         source_toc = self.save_source("tables_of_contents", TOC, TOC_HTML)
         first = self.save_source("stories", FIRST, HTML)
         second = self.save_source("stories", SECOND, HTML)
-        before = {
-            path: path.read_bytes() for path in (source_list, source_toc, first, second)
-        }
-        with mock.patch.object(
-            gatherer,
-            "gather_story",
-            side_effect=[
-                (1, str(self.output / "first.json"), None),
-                (2, str(self.output / "second.json"), None),
-            ],
-        ):
+        before = {path: path.read_bytes() for path in (source_list, source_toc, first, second)}
+        with mock.patch.object(gatherer, "gather_story", side_effect=[
+            (1, str(self.output / "first.json"), None),
+            (2, str(self.output / "second.json"), None),
+        ]):
             result = gatherer.gather(
                 cache_dir=self.cache, source_cache_dir=self.source, offline=True
             )
@@ -316,17 +263,14 @@ class TestStandardEbooksReadOnlySourceCache(unittest.TestCase):
     def test_missing_external_page_reports_partial_without_network(self):
         """Unavailable pages are recorded while cached pages are processed."""
         self.save_source(
-            "collection_lists",
-            gatherer.DEFAULT_URL,
+            "collection_lists", gatherer.DEFAULT_URL,
             json.dumps({"start_url": gatherer.DEFAULT_URL, "urls": [COLLECTION]}),
             "json",
         )
         self.save_source("tables_of_contents", TOC, TOC_HTML)
         self.save_source("stories", FIRST, HTML)
         with mock.patch.object(
-            gatherer,
-            "gather_story",
-            return_value=(1, str(self.output / "first.json"), None),
+            gatherer, "gather_story", return_value=(1, str(self.output / "first.json"), None)
         ):
             result = gatherer.gather(
                 cache_dir=self.cache, source_cache_dir=self.source, offline=True
@@ -345,9 +289,7 @@ class TestStandardEbooksExistingCacheIntegration(unittest.TestCase):
     )
     def test_existing_collection_cache_is_read_only(self):
         """Read actual collection metadata while keeping test state in /tmp."""
-        source = pathlib.Path(
-            os.environ["LCATS_STANDARD_EBOOKS_CACHE_DIR"]
-        ).expanduser()
+        source = pathlib.Path(os.environ["LCATS_STANDARD_EBOOKS_CACHE_DIR"]).expanduser()
         if not source.is_dir():
             self.fail(f"Source-cache directory does not exist: {source}")
         list_path = gatherer._cache_file(
@@ -362,8 +304,7 @@ class TestStandardEbooksExistingCacheIntegration(unittest.TestCase):
                 gatherer.requests, "Session", side_effect=AssertionError("network")
             ):
                 urls = gatherer.get_collection_urls(
-                    metadata_mode="cached",
-                    cache_dir=temp_cache,
+                    metadata_mode="cached", cache_dir=temp_cache,
                     source_cache_dir=source,
                 )
             self.assertIsInstance(urls, list)
@@ -402,10 +343,7 @@ class TestStandardEbooksExistingCacheIntegration(unittest.TestCase):
                 gatherer, "download_page", side_effect=AssertionError("network")
             ):
                 html = gatherer.get_story_page(
-                    None,
-                    story_url,
-                    offline=True,
-                    cache_dir=temp_cache,
+                    None, story_url, offline=True, cache_dir=temp_cache,
                     source_cache_dir=source,
                 )
             self.assertEqual(html, original_html.decode("utf-8"))

@@ -23,6 +23,13 @@ EXAMPLE_HEADINGS = [
 ]
 
 
+def _enter_context(test_case, context_manager):
+    """Enter a context manager with unittest cleanup on Python 3.10+."""
+    value = context_manager.__enter__()
+    test_case.addCleanup(context_manager.__exit__, None, None, None)
+    return value
+
+
 class TestFindParagraphsAndersonfairytales(unittest.TestCase):
     """Unit tests for find_paragraphs_andersonfairytales."""
 
@@ -197,13 +204,13 @@ class TestGather(unittest.TestCase):
         # behind in whatever directory happens to run them (WI-RUNLOG-0082).
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
         # Do not consult or modify the persistent LCATS registry in unit tests.
-        self.registry_check = self.enterContext(
+        self.registry_check = _enter_context(self, 
             patch(
                 "lcats.gatherers.gatherlib.registry.check_story",
                 return_value=False,
             )
         )
-        self.registry_add = self.enterContext(
+        self.registry_add = _enter_context(self, 
             patch("lcats.gatherers.gatherlib.registry.add_story")
         )
 
@@ -288,13 +295,13 @@ class TestGatherExtensionPoints(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
         # Do not consult or modify the persistent LCATS registry in unit tests.
-        self.registry_check = self.enterContext(
+        self.registry_check = _enter_context(self, 
             patch(
                 "lcats.gatherers.gatherlib.registry.check_story",
                 return_value=False,
             )
         )
-        self.registry_add = self.enterContext(
+        self.registry_add = _enter_context(self, 
             patch("lcats.gatherers.gatherlib.registry.add_story")
         )
 
@@ -360,7 +367,7 @@ class TestGatherExtensionPoints(unittest.TestCase):
             verbose=False,
             log_dir=self.log_dir,
         )
-
+        
         _filename, _url, callback = mock_instance.download.call_args_list[0].args
         _description, text, _metadata = callback("<html></html>")
         self.assertEqual(text, "fixed extraction result")
@@ -427,6 +434,7 @@ class TestGatherExtensionPoints(unittest.TestCase):
         called_urls = {call.args[1] for call in mock_instance.download.call_args_list}
         self.assertEqual(called_urls, {EXAMPLE_GUTENBERG})
 
+
         _filename, _url, callback = mock_instance.download.call_args_list[0].args
         html = """
         <html><body>
@@ -465,13 +473,13 @@ class TestGatherRunLogging(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.log_dir = pathlib.Path(self._tmp.name) / "gather_logs"
         # Do not consult or modify the persistent LCATS registry in unit tests.
-        self.registry_check = self.enterContext(
+        self.registry_check = _enter_context(self, 
             patch(
                 "lcats.gatherers.gatherlib.registry.check_story",
                 return_value=False,
             )
         )
-        self.registry_add = self.enterContext(
+        self.registry_add = _enter_context(self, 
             patch("lcats.gatherers.gatherlib.registry.add_story")
         )
 

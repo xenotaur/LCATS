@@ -11,6 +11,13 @@ from lcats.gatherers import parser
 from lcats.gatherers.mass_quantities import gatherer
 
 
+def _enter_context(test_case, context_manager):
+    """Enter a context manager with unittest cleanup on Python 3.10+."""
+    value = context_manager.__enter__()
+    test_case.addCleanup(context_manager.__exit__, None, None, None)
+    return value
+
+
 class BatchOutcomesTest(unittest.TestCase):
     """Check publication accounting, error isolation, and durable run logs."""
 
@@ -19,12 +26,12 @@ class BatchOutcomesTest(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.log_dir = pathlib.Path(self.temporary.name) / "logs"
-        self.downloaders = self.enterContext(
+        self.downloaders = _enter_context(self, 
             mock.patch.object(gatherer.downloaders, "DataGatherer")
         )
-        self.progress = self.enterContext(mock.patch.object(gatherer.tqdm, "tqdm"))
+        self.progress = _enter_context(self, mock.patch.object(gatherer.tqdm, "tqdm"))
         self.progress.side_effect = lambda values: values
-        self.parse = self.enterContext(
+        self.parse = _enter_context(self, 
             mock.patch.object(gatherer.parser, "gather_story_result")
         )
 
@@ -35,9 +42,7 @@ class BatchOutcomesTest(unittest.TestCase):
     def _events(self):
         """Load the JSONL events written during the batch."""
         path = self.log_dir / gatherer.GATHER_LOG_FILENAME
-        return [
-            json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
-        ]
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
     def test_written_and_reused_outputs_count_separately(self):
         """Reused paths are ready, but must not be counted as new writes."""
@@ -54,10 +59,7 @@ class BatchOutcomesTest(unittest.TestCase):
         self.assertFalse(result.incomplete)
         self.assertIn("1 newly written", result.summary)
         self.assertIn("1 existing outputs reused", result.summary)
-        self.assertEqual(
-            [event["event"] for event in self._events()][1:3],
-            ["story_ready", "story_ready"],
-        )
+        self.assertEqual([event["event"] for event in self._events()][1:3], ["story_ready", "story_ready"])
 
     def test_duplicate_id_reuse_does_not_erase_new_write(self):
         """A story written then reused in one batch remains counted as written."""
@@ -70,16 +72,11 @@ class BatchOutcomesTest(unittest.TestCase):
 
         self.assertEqual(result.written, {1: "/output/1.json"})
         self.assertEqual(result.reused, {})
-        self.assertEqual(
-            len([event for event in self._events() if event["event"] == "story_ready"]),
-            2,
-        )
+        self.assertEqual(len([event for event in self._events() if event["event"] == "story_ready"]), 2)
 
     def test_metadata_skip_does_not_make_batch_incomplete(self):
         """An ineligible story is a skip, not an unresolved acquisition error."""
-        self.parse.return_value = parser.StoryGatherResult(
-            7, None, "not fiction", "skipped"
-        )
+        self.parse.return_value = parser.StoryGatherResult(7, None, "not fiction", "skipped")
 
         result = self._gather([7])
 
@@ -166,10 +163,7 @@ class BatchOutcomesTest(unittest.TestCase):
 
         self.assertEqual(result.ready, {})
         self.assertEqual(result.skipped, {})
-        self.assertEqual(
-            [event["event"] for event in self._events()],
-            ["run_start", "batch_summary", "run_end"],
-        )
+        self.assertEqual([event["event"] for event in self._events()], ["run_start", "batch_summary", "run_end"])
 
 
 if __name__ == "__main__":

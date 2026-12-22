@@ -53,7 +53,7 @@ PARAGRAPHS = [
     f"Paragraph {i}: the travelers waited beside the quiet river and watched the boats."
     for i in range(15)
 ]
-BODY = "\n\n".join(PARAGRAPHS) + "\n"
+BODY = "\n\n".join(PARAGRAPHS)
 CONTENT = "The Bell\n\nJohn Smith\n\n" + BODY
 ENVELOPE = (
     "The Project Gutenberg eBook of The Bell\n\n"
@@ -62,6 +62,13 @@ ENVELOPE = (
     + "\n\n*** END OF THE PROJECT GUTENBERG EBOOK THE BELL ***\n\n"
     "THE FULL PROJECT GUTENBERG LICENSE\n"
 )
+
+
+def _enter_context(test_case, context_manager):
+    """Enter a context manager with unittest cleanup on Python 3.10+."""
+    value = context_manager.__enter__()
+    test_case.addCleanup(context_manager.__exit__, None, None, None)
+    return value
 
 
 def fixture_record(*, language="en", media_type="text/plain; charset=utf-8"):
@@ -108,10 +115,10 @@ class LiveGatherTests(unittest.TestCase):
                 filename, authors, source=source, registry=self.registry_path
             )
 
-        self.enterContext(
+        _enter_context(self, 
             mock.patch.object(registry, "check_story", side_effect=check_test_story)
         )
-        self.enterContext(
+        _enter_context(self, 
             mock.patch.object(registry, "add_story", side_effect=add_test_story)
         )
         self.archive = self.root / "fixture.tar.bz2"
@@ -613,9 +620,7 @@ class LiveGatherTests(unittest.TestCase):
                 # Each status must encounter genuinely uncached sources/outputs.
                 self.cache = self.root / f"cache-{status}"
                 self.data = self.root / f"data-{status}"
-                self.registry_path = (
-                    self.root / f"registry-{status}" / "test_registry.db"
-                )
+                self.registry_path = self.root / f"registry-{status}" / "test_registry.db"
                 self.manager = lifecycle.CatalogManager(self.cache)
                 self.store = resources.ResourceStore(self.cache)
                 books, client, requests = self.http_batch(status)

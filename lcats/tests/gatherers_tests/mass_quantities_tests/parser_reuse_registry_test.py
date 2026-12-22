@@ -9,6 +9,13 @@ from unittest import mock
 from lcats.gatherers import parser
 
 
+def _enter_context(test_case, context_manager):
+    """Enter a context manager with unittest cleanup on Python 3.10+."""
+    value = context_manager.__enter__()
+    test_case.addCleanup(context_manager.__exit__, None, None, None)
+    return value
+
+
 class ParserReuseRegistryTest(unittest.TestCase):
     """Verify local published outputs take precedence over registry membership."""
 
@@ -19,23 +26,17 @@ class ParserReuseRegistryTest(unittest.TestCase):
         self.root = pathlib.Path(temporary.name)
         self.gatherer = types.SimpleNamespace(path=str(self.root))
         self.metadata = types.SimpleNamespace(titles=["Story"], authors=["Writer"])
-        self.source = types.SimpleNamespace(
-            metadata=mock.Mock(return_value=self.metadata), read=mock.Mock()
-        )
-        self.enterContext(
-            mock.patch.object(parser, "_metadata_rejection", return_value=None)
-        )
-        self.enterContext(
+        self.source = types.SimpleNamespace(metadata=mock.Mock(return_value=self.metadata), read=mock.Mock())
+        _enter_context(self, mock.patch.object(parser, "_metadata_rejection", return_value=None))
+        _enter_context(self, 
             mock.patch.object(
                 parser.names,
                 "title_and_author_to_filename",
                 return_value="story__writer.txt",
             )
         )
-        self.check = self.enterContext(
-            mock.patch.object(parser.registry, "check_story")
-        )
-        self.add = self.enterContext(mock.patch.object(parser.registry, "add_story"))
+        self.check = _enter_context(self, mock.patch.object(parser.registry, "check_story"))
+        self.add = _enter_context(self, mock.patch.object(parser.registry, "add_story"))
         self.story_file = self.root / "story__writer" / "story.json"
 
     def test_local_file_wins_over_duplicate_registry_entry(self):
@@ -82,9 +83,7 @@ class ParserReuseRegistryTest(unittest.TestCase):
 
     def test_metadata_rejection_does_not_register(self):
         """Rejected metadata has no registry or publication side effects."""
-        with mock.patch.object(
-            parser, "_metadata_rejection", return_value="not eligible"
-        ):
+        with mock.patch.object(parser, "_metadata_rejection", return_value="not eligible"):
             result = parser.gather_story_result(self.gatherer, 7, source=self.source)
 
         self.assertEqual(result.disposition, "skipped")

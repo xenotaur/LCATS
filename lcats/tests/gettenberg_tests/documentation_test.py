@@ -35,6 +35,13 @@ from tests.gettenberg_tests import resources_test
 DOCS = pathlib.Path(__file__).resolve().parents[2] / "docs"
 
 
+def _enter_context(test_case, context_manager):
+    """Enter a context manager with unittest cleanup on Python 3.10+."""
+    value = context_manager.__enter__()
+    test_case.addCleanup(context_manager.__exit__, None, None, None)
+    return value
+
+
 class DocumentationTests(unittest.TestCase):
     def migration_example(self, name):
         """Select a named example without coupling tests to document block order."""
@@ -141,10 +148,10 @@ class DocumentationTests(unittest.TestCase):
                     filename, authors, source=source, registry=registry_path
                 )
 
-            self.enterContext(
+            _enter_context(self, 
                 mock.patch.object(registry, "check_story", side_effect=check_test_story)
             )
-            self.enterContext(
+            _enter_context(self, 
                 mock.patch.object(registry, "add_story", side_effect=add_test_story)
             )
             cache = root / "cache"
