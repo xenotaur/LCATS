@@ -27,6 +27,8 @@ After approval, only references to PR #569 were updated, because it merged on th
 
 Later on 2026-12-22 the owner asked for Decision 5 to be rewritten, before any human review. Experiment logic now goes in the tested library by default, each new runner has a dry run, and package CI never loads experiment code. Related lines in the Summary, Decisions 1, 2, 4 and 7, the Non-Goals and the Implementation Plan were updated to match.
 
+The owner then confirmed the state of each experiment: 03, 05, 08, 09 and 11 are active, and 01, 02, 04, 06, 07 and 10 are frozen. The first draft had listed 08 and 09 as frozen, which open work contradicted.
+
 # Validation
 
 - `lrh validate`: 0 errors, and no warnings for the new file.
@@ -39,6 +41,6 @@ Later on 2026-12-22 the owner asked for Decision 5 to be rewritten, before any h
 # Follow-up
 
 - Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY`, whose Decision 1 lets `main` reach code in `experiments/` through a bridge.
-- Resolve the proposal's five open questions, including whether experiments 03, 04 and 11 are finished.
+- Resolve the proposal's four remaining open questions.
 - Keep PR #524 open and its branch in place until experiment 10's commits are tagged. Do not create the tags until version matching is limited to release tags.
 - If the proposal is adopted, create the workstream described in its Implementation Plan.

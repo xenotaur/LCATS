@@ -247,8 +247,14 @@ bridge stays until the logic it covers has moved or its experiment is frozen.
   `archive_checkpoints.py` probably belongs in `lcats/tools/`. This also fixes
   `lcats/src/lcats/visualize/sources.py:28-33`, which defaults to result files
   in this experiment that an installed copy does not have.
-- **11:** its comparison functions move if it is expected to be rerun.
-  Otherwise its bridge is removed when it is frozen.
+  Two tools in `lcats/tools/` already read its committed results. They may
+  keep doing so until it is frozen.
+- **11:** its comparison functions go to the library, because
+  `WI-PROMOTE-0136` plans to rerun it. Its bridge stays until then.
+- **03:** `lcats/tests/analysis_tests/text_segmenter_test.py:1104-1110` reads
+  a fixture file from this active experiment. A package test needs a stable
+  copy, so the fixture moves to `lcats/tests/`, or is copied there if the
+  experiment still uses it.
 - **04 and 10:** their package tests are moved or retired. The local endpoint
   logic that 04 shares with 05 is a candidate for the library.
 
@@ -303,14 +309,20 @@ saved outputs have leaked secrets here before
 
 ### Decision 7: How existing experiments are classified
 
-Proposed, for the owner and Kenny Moorman to confirm:
+Confirmed by the owner on 2026-12-22 from the planned work below. Kenny
+Moorman has not reviewed it yet. An active experiment whose planned work is
+dropped can be frozen as it is.
 
 | Experiment | State | Note |
 |---|---|---|
-| 01, 02, 06, 07, 08, 09 | Frozen | |
-| 10 | Frozen | Needs archive tags. `qualification_helpers_test.py`, which runs its scripts at head, is moved or retired. |
+| 01, 02, 06, 07 | Frozen | |
+| 03 | Active | `WI-EVENT-0030` and its staged plan (`WI-EVENT-0078` to `0081`) are still proposed |
+| 04 | Frozen | `WI-ASSESS-0051` records the sample as delivered and the full run as retired |
 | 05 | Active until its reusable part graduates | Two tools and the package read its results |
-| 03, 04, 11 | Open | See Open Questions |
+| 08 | Active | `WI-VISUALIZE-0093` and `0094` plan new figures and results there |
+| 09 | Active | PR #550 is open and adds results; its audit is pending |
+| 10 | Frozen | Needs archive tags. `qualification_helpers_test.py`, which runs its scripts at head, is moved or retired. |
+| 11 | Active | `WI-PROMOTE-0136` plans a runner change and another run |
 
 `qualify_narrow_corpus.py` is frozen at the last `main` commit before PR #555
 merges. That commit is already on `main`, so **this proposal does not hold up
@@ -339,8 +351,9 @@ Several PRs, governed by a workstream:
 5. Freeze the finished experiments, and remove the package tests that load or
    run them.
 6. Widen output stripping, then move the notebooks and update references.
-7. Move the reusable parts of experiment 05 into the library, then remove its
-   bridges.
+7. Move the reusable parts of experiments 05 and 11 into the library, then
+   remove their bridges. Give the package its own copy of the experiment 03
+   fixture.
 8. Amend `PROP-EXPERIMENTAL-CODE-BOUNDARY` to match Decision 5. This should
    happen before its work items move any code into `experiments/`.
 
@@ -355,14 +368,13 @@ Items 1 and 3 can start independently. Item 2 needs item 1.
 
 ## Open Questions
 
-1. Are experiments 03, 04 and 11 finished?
-2. Where does `lcats/KMo/` go? `lcats/experimental/` is suggested, if Kenny
+1. Where does `lcats/KMo/` go? `lcats/experimental/` is suggested, if Kenny
    Moorman agrees. `KMo/analyze.py` has the same title as notebook 07.
-3. How does a user of an installed copy find and open a package notebook? A
+2. How does a user of an installed copy find and open a package notebook? A
    command that copies it to the working folder is one option.
-4. Can an experiment 10 runner be rerun at its recorded commit and match its
+3. Can an experiment 10 runner be rerun at its recorded commit and match its
    archived results? This is untested. Its scripts were relocated after they
    were run, so a rerun has to combine the old source with the current
    experiment folder.
-5. Does `qualify_narrow_corpus.py` still pass on `main` before PR #555? This
+4. Does `qualify_narrow_corpus.py` still pass on `main` before PR #555? This
    is also untested, and needs the catalog and text caches.
