@@ -12,7 +12,9 @@ related_design:
   - project/design/proposals/proposed/experimental-code-boundary/00_proposal.md
   - STYLE.md
   - experimental/README.md
-work_items: []
+work_items:
+  - WI-TEST-0140
+  - WI-TEST-0141
 exit_criteria:
   - "The one-way rule is written in the places Decision 4 of the proposal names"
   - "The guard test runs in the main suite and fails on a new dependency on lcats/experimental/"
@@ -53,15 +55,19 @@ ones, and lets experimental code be tested without meeting the main standard.
 
 ## Work Items
 
-Planned, not yet filed:
+Items 1 and 2 are filed. Items 3 to 6 are planned, not yet filed.
 
-1. **Rule and guard test**, with the seven-file allowlist. Can start now.
-2. **Runner, declaration format and workflow.** Settles whether one declaration
-   may list several folders. Also tidies the proposal's two uses of "project"
-   and its mention of `upgrade_to_lcats_standards/v2`.
+1. **Rule and guard test** (`WI-TEST-0140`), with the seven-file allowlist. Can
+   start now.
+2. **Runner, declaration format and workflow** (`WI-TEST-0141`). Depends on item 1,
+   because the guard's exception list names the runner. One declaration covers one
+   folder and lists only `unittest` arguments. Also tidies the proposal's two uses
+   of "project" and its mentions of `upgrade_to_lcats_standards/v2` and
+   `lcats/KMo/`.
 3. **Declarations for existing projects.** Depends on item 2 and needs Kenny
    Moorman's agreement. `backmatter` and `upgrade_to_lcats_standards` `v1`, `v3`
-   and `v4` stay undeclared until their imports work.
+   and `v4` stay undeclared until their imports work. `genre_counts` (PR #577) also
+   has a test.
 4. **Fixtures for `text_segmenter_test` and `rendering_test`.** Depends on item 1
    and the owner's answer on fixture copies.
 5. **`model_comparison_harness_test` and the `experiments/03` read.** Depends on
@@ -97,5 +103,5 @@ As listed in the frontmatter.
 
 - No lint, format or coverage requirements for experimental code.
 - No change to `scripts/test`, `tests.yml` or main test discovery.
-- No rules for experiments, notebooks or `lcats/KMo/`; PR #573 covers those.
+- No rules for experiments or notebooks; PR #573 covers those.
 - No adoption of the proposal; that is decided at closeout.
