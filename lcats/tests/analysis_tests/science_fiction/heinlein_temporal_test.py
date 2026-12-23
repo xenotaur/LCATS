@@ -6,6 +6,7 @@ import copy
 import dataclasses
 import hashlib
 import json
+import pathlib
 import unittest
 
 from lcats.analysis.science_fiction import evidence
@@ -839,7 +840,7 @@ class SidecarWiringTest(unittest.TestCase):
 
         self.assertEqual("temporal-1", data["current"]["heinlein_temporal_analysis_id"])
         self.assertEqual(
-            "heinlein-temporal-v1",
+            "heinlein-temporal-v2",
             data["analyses"]["heinlein_temporal"][0]["provenance"]["rubric_version"],
         )
         self.assertTrue(sidecar.validate_sidecar(data).valid)
@@ -1004,11 +1005,18 @@ def _tool_premise(**overrides):
         "novel_at_composition": "true",
         "dated_prediction": None,
         "timeline": [
-            {"from": None, "to": "1965", "standing": "open", "source": "Pre-Mariner."},
+            {
+                "from": None,
+                "to": "1965",
+                "standing": "open",
+                "evidence_kind": "real_world",
+                "source": "Pre-Mariner.",
+            },
             {
                 "from": "1965",
                 "to": None,
                 "standing": "contradicted",
+                "evidence_kind": "real_world",
                 "source": "Mariner 4 flyby, July 1965.",
             },
         ],
@@ -1168,7 +1176,13 @@ class BuildAnalysisTest(unittest.TestCase):
         self.assertIn("status_as_written", analysis.premise_quarantine[0].reason)
 
     def test_every_period_must_name_its_source(self):
-        period = {"from": None, "to": None, "standing": "supported", "source": ""}
+        period = {
+            "from": None,
+            "to": None,
+            "standing": "supported",
+            "evidence_kind": "real_world",
+            "source": "",
+        }
 
         _assert_quarantined(
             self,
@@ -1222,7 +1236,11 @@ class BuildAnalysisTest(unittest.TestCase):
 
 class RequiredKeysTest(unittest.TestCase):
     def test_an_omitted_key_is_rejected_but_an_explicit_null_is_allowed(self):
-        period = {"standing": "supported", "source": "A fact."}
+        period = {
+            "standing": "supported",
+            "evidence_kind": "real_world",
+            "source": "A fact.",
+        }
         _assert_quarantined(
             self,
             _tool_result(premises=[_tool_premise(timeline=[period])]),
@@ -1552,7 +1570,13 @@ class SelfReviewFollowUpTest(unittest.TestCase):
     """Edge cases found by the pre-PR review of WI-SF-0137."""
 
     def test_a_value_of_the_wrong_type_quarantines_only_that_premise(self):
-        period = {"from": None, "to": None, "standing": ["open"], "source": "S."}
+        period = {
+            "from": None,
+            "to": None,
+            "standing": ["open"],
+            "evidence_kind": "real_world",
+            "source": "S.",
+        }
         for bad in (
             _tool_premise(materiality=["central"]),
             _tool_premise(kind={"x": 1}),
@@ -1628,3 +1652,357 @@ class SelfReviewFollowUpTest(unittest.TestCase):
             with self.subTest(name):
                 with self.assertRaises(ValueError):
                     heinlein_temporal.analysis_from_dict(broken)
+
+
+# --- WI-SF-0138: the no_evidence standing and the timeline source check ---
+
+V1_FIXTURE = (
+    pathlib.Path(__file__).parent / "fixtures" / "heinlein_temporal_v1_record.json"
+)
+
+# The Blue Cross, WI-SF-0131 trial 1: the paragraph text around the Valentin
+# premise, exactly as the story prepares it (a line break and indentation).
+VALENTIN_TEXT = (
+    "For this was Valentin himself, the\n      head of the Paris police and the "
+    "most famous investigator of the world;"
+)
+VALENTIN_PARAGRAPHS = (_Paragraph("p00001", 900, "He was a man. " + VALENTIN_TEXT),)
+
+
+def _valentin_premise(**period_overrides):
+    """The trial-1 Valentin premise, as the model returned it, in the v2 schema."""
+
+    period = {
+        "from": None,
+        "source": "story",
+        "standing": "supported",
+        "to": None,
+        "evidence_kind": "real_world",
+    }
+    period.update(period_overrides)
+    return {
+        "claim": "Valentin is the head of the Paris police and a famous investigator.",
+        "dated_prediction": None,
+        "kind": "counterfactual_divergence",
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "paragraph_id": "p00001",
+        "premise_id": "premise-1",
+        "quote": (
+            "For this was Valentin himself, the head of the Paris police and the "
+            "most famous investigator of the world;"
+        ),
+        "timeline": [period],
+    }
+
+
+def _valentin_build(**period_overrides):
+    return _build(
+        _tool_result(
+            premises=[_valentin_premise(**period_overrides)],
+            essential={
+                "status": "present",
+                "premise_ids": ["premise-1"],
+                "rationale": "E.",
+            },
+        ),
+        paragraphs=VALENTIN_PARAGRAPHS,
+        composition=_interval("1910", "1910"),
+    )
+
+
+_NO_CRITERION = {"status": "absent", "premise_ids": [], "rationale": "E."}
+
+
+def _no_evidence(start=None, end=None, note="no real-world evidence known"):
+    return heinlein_temporal.StandingPeriod(
+        standing="no_evidence", from_date=start, to_date=end, note=note
+    )
+
+
+class NoEvidenceStandingTest(unittest.TestCase):
+    def test_r2_no_evidence_is_not_assessable_unless_contradicted_too(self):
+        status = heinlein_temporal.status_from_standings
+        self.assertEqual("not_assessable", status(("no_evidence",)))
+        for other in ("supported", "open", "contested"):
+            with self.subTest(other=other):
+                self.assertEqual("not_assessable", status(("no_evidence", other)))
+        self.assertEqual("ambiguous", status(("no_evidence", "contradicted")))
+        self.assertEqual("ambiguous", status(("open", "no_evidence", "contradicted")))
+
+    def test_r2_over_an_interval_and_today(self):
+        timeline = (
+            _no_evidence(None, "1965-06"),
+            _period("contradicted", "1965-07", None),
+        )
+        premise = _premise(timeline=timeline)
+
+        self.assertEqual(
+            "not_assessable",
+            heinlein_temporal.status_as_written(
+                premise, _interval("1957", "1957"), ANALYSIS_DATE
+            ),
+        )
+        self.assertEqual(
+            "ambiguous",
+            heinlein_temporal.status_as_written(
+                premise, _interval("1960", "1970"), ANALYSIS_DATE
+            ),
+        )
+        self.assertEqual(
+            "absent", heinlein_temporal.status_today(premise, ANALYSIS_DATE, None)
+        )
+
+    def test_r3_any_no_evidence_end_is_not_assessable(self):
+        for timeline in (
+            (_no_evidence(),),
+            (_no_evidence(None, "1965-06"), _period("supported", "1965-07", None)),
+            (_period("open", None, "1965-06"), _no_evidence("1965-07", None)),
+        ):
+            with self.subTest(timeline=timeline):
+                self.assertEqual(
+                    "not_assessable",
+                    heinlein_temporal.relation_to_today(
+                        _premise(timeline=timeline),
+                        _interval("1957", "1957"),
+                        ANALYSIS_DATE,
+                        None,
+                    ),
+                )
+
+    def test_r6_no_evidence_makes_a_premise_speculative(self):
+        premise = _premise(timeline=(_no_evidence(),), novel="false")
+
+        self.assertTrue(
+            heinlein_temporal.is_speculative(
+                premise, _interval("1957", "1957"), ANALYSIS_DATE
+            )
+        )
+        flag = heinlein_temporal.speculative_flag(
+            (premise,), _interval("1957", "1957"), ANALYSIS_DATE
+        )
+        self.assertEqual({"central": 1, "substantial": 0}, flag["by_materiality"])
+
+    def test_a_record_with_no_evidence_is_undetermined_and_round_trips(self):
+        analysis = _analysis(premises=(_premise(timeline=(_no_evidence(),)),))
+        data = analysis.to_dict()
+
+        self.assertEqual("ambiguous", data["assessment"]["plausible_as_written"])
+        self.assertEqual("undetermined", data["assessment"]["category"])
+        self.assertEqual(
+            "not_assessable", data["assessment"]["per_premise"][0]["relation"]
+        )
+        self.assertEqual(
+            data, heinlein_temporal.analysis_from_dict(copy.deepcopy(data)).to_dict()
+        )
+
+    def test_a_no_evidence_period_needs_a_note(self):
+        with self.assertRaises(ValueError):
+            _no_evidence(note="")
+
+    def test_only_a_real_world_source_can_carry_another_standing(self):
+        for kind in ("story", "author_invention", "none_known"):
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                heinlein_temporal.StandingPeriod(
+                    standing="supported", evidence_kind=kind, source="S."
+                )
+        heinlein_temporal.StandingPeriod(
+            standing="supported", evidence_kind="real_world", source="S."
+        )
+        with self.assertRaises(ValueError):
+            heinlein_temporal.StandingPeriod(
+                standing="supported", evidence_kind="hearsay", source="S."
+            )
+
+    def test_unset_new_fields_are_omitted_so_v1_periods_serialize_as_before(self):
+        self.assertEqual(
+            {"from", "to", "standing", "basis", "source"},
+            set(_period("supported").to_dict()),
+        )
+        self.assertEqual(
+            {"from", "to", "standing", "basis", "source", "note"},
+            set(_no_evidence().to_dict()),
+        )
+
+
+class TimelineSourceCheckTest(unittest.TestCase):
+    def test_the_trial_1_valentin_premise_is_stored_as_no_evidence(self):
+        analysis = _valentin_build()
+        period = analysis.premises[0].timeline[0]
+
+        self.assertEqual("no_evidence", period.standing)
+        self.assertEqual("real_world", period.evidence_kind)
+        self.assertEqual("story", period.source)
+        self.assertEqual(
+            heinlein_temporal.NOTE_SOURCE_TEXT_NAMES_STORY + "; the model gave "
+            "'supported'",
+            period.note,
+        )
+        per_premise = analysis.assessment()["per_premise"][0]
+        self.assertEqual("not_assessable", per_premise["status_as_written"])
+        self.assertEqual("not_assessable", per_premise["relation"])
+
+    def test_every_non_real_world_kind_becomes_no_evidence_with_its_note(self):
+        for kind, note in (
+            ("story", heinlein_temporal.NOTE_SOURCE_IS_STORY),
+            ("author_invention", heinlein_temporal.NOTE_SOURCE_IS_AUTHOR),
+            ("none_known", heinlein_temporal.NOTE_NO_SOURCE_KNOWN),
+        ):
+            for standing in ("supported", "open", "contradicted"):
+                with self.subTest(kind=kind, standing=standing):
+                    period = (
+                        _valentin_build(
+                            evidence_kind=kind,
+                            standing=standing,
+                            source="Mariner 4 flyby, July 1965",
+                        )
+                        .premises[0]
+                        .timeline[0]
+                    )
+                    self.assertEqual("no_evidence", period.standing)
+                    self.assertEqual(kind, period.evidence_kind)
+                    self.assertEqual(
+                        f"{note}; the model gave {standing!r}", period.note
+                    )
+
+    def test_source_texts_seen_in_the_trial_results_are_recognized(self):
+        for source in (
+            "story",
+            "story text",
+            "Fictional narrative",
+            "Andersen's story, 1845",
+            "Author's creation",
+            "Author's speculation, 1953-07",
+        ):
+            with self.subTest(source=source):
+                self.assertTrue(heinlein_temporal.source_names_story(source))
+                period = _valentin_build(source=source).premises[0].timeline[0]
+                self.assertEqual("no_evidence", period.standing)
+        for source in (
+            "Historical record",
+            "U.S. presidential records, 1861-1865",
+            "Bathurst vanished in November 1809",
+            "Mariner 4 flyby, July 1965",
+            # Real sources that merely contain a story word (self-review).
+            "New York Times news story on Sputnik, October 1957",
+            "Astounding Science Fiction, March 1944",
+            "Herodotus' narrative",
+            "The Story-Teller, September 1910",
+        ):
+            with self.subTest(source=source):
+                self.assertFalse(heinlein_temporal.source_names_story(source))
+                period = _valentin_build(source=source).premises[0].timeline[0]
+                self.assertEqual("supported", period.standing)
+                self.assertEqual("", period.note)
+
+    def test_a_no_evidence_answer_is_kept_with_a_note(self):
+        period = (
+            _valentin_build(
+                standing="no_evidence",
+                evidence_kind="none_known",
+                source="no real-world evidence known",
+            )
+            .premises[0]
+            .timeline[0]
+        )
+        self.assertEqual("no_evidence", period.standing)
+        self.assertEqual(heinlein_temporal.NOTE_NO_SOURCE_KNOWN, period.note)
+
+        period = (
+            _valentin_build(standing="no_evidence", source="Census of 1900")
+            .premises[0]
+            .timeline[0]
+        )
+        self.assertEqual(heinlein_temporal.NOTE_MODEL_NO_EVIDENCE, period.note)
+
+    def test_evidence_kind_is_required_and_checked(self):
+        missing = _valentin_premise()
+        del missing["timeline"][0]["evidence_kind"]
+        _assert_quarantined(
+            self,
+            _tool_result(premises=[missing], essential=_NO_CRITERION),
+            "missing keys",
+            paragraphs=VALENTIN_PARAGRAPHS,
+        )
+        _assert_quarantined(
+            self,
+            _tool_result(
+                premises=[_valentin_premise(evidence_kind="hearsay")],
+                essential=_NO_CRITERION,
+            ),
+            "evidence_kind",
+            paragraphs=VALENTIN_PARAGRAPHS,
+        )
+
+    def test_a_built_record_round_trips_and_validates_in_a_sidecar(self):
+        analysis = _valentin_build()
+        data = pipeline.assemble_sidecar_data(
+            _inputs(with_temporal=True, analysis=analysis)
+        )
+
+        self.assertTrue(sidecar.validate_sidecar(data).valid)
+        stored = data["analyses"]["heinlein_temporal"][0]
+        self.assertEqual("heinlein-temporal-v2", stored["provenance"]["rubric_version"])
+        self.assertEqual(
+            stored,
+            heinlein_temporal.analysis_from_dict(copy.deepcopy(stored)).to_dict(),
+        )
+
+
+class RubricVersionCompatibilityTest(unittest.TestCase):
+    def _v1(self):
+        data = json.loads(V1_FIXTURE.read_text(encoding="utf-8"))
+        return data["record"]
+
+    def test_the_copied_v1_record_parses_unchanged(self):
+        record = self._v1()
+        self.assertEqual("heinlein-temporal-v1", record["provenance"]["rubric_version"])
+        # The fixture's kept period cites the story as supported, which a new
+        # answer would store as no_evidence; reading never re-checks it.
+        period = record["premises"][0]["timeline"][0]
+        self.assertEqual(("supported", "story"), (period["standing"], period["source"]))
+
+        rebuilt = heinlein_temporal.analysis_from_dict(copy.deepcopy(record))
+
+        self.assertEqual(record, rebuilt.to_dict())
+
+    def test_the_copied_v1_record_validates_in_a_sidecar(self):
+        record = self._v1()
+        rebuilt = heinlein_temporal.analysis_from_dict(copy.deepcopy(record))
+        inputs = dataclasses.replace(
+            _inputs(with_temporal=True, analysis=rebuilt),
+            story_hash=record["story_hash"],
+            evidence_sets=(
+                dataclasses.replace(
+                    _evidence_set(),
+                    evidence_set_id=record["evidence_set_id"],
+                    story_hash=record["story_hash"],
+                ),
+            ),
+        )
+        data = pipeline.assemble_sidecar_data(inputs)
+
+        result = sidecar.validate_sidecar(data)
+        self.assertTrue(result.valid, [f.message for f in result.findings])
+        self.assertEqual(record, data["analyses"]["heinlein_temporal"][0])
+
+    def test_a_v1_record_cannot_use_the_v2_additions(self):
+        record = self._v1()
+        for edit in (
+            lambda p: p.update(standing="no_evidence", note="n"),
+            lambda p: p.update(evidence_kind="real_world"),
+            lambda p: p.update(note="n"),
+        ):
+            broken = copy.deepcopy(record)
+            edit(broken["premises"][0]["timeline"][0])
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                heinlein_temporal.analysis_from_dict(broken)
+
+    def test_an_unknown_rubric_version_is_rejected_by_the_validator(self):
+        data = pipeline.assemble_sidecar_data(_inputs(with_temporal=True))
+        data["analyses"]["heinlein_temporal"][0]["provenance"][
+            "rubric_version"
+        ] = "heinlein-temporal-v9"
+
+        kinds = {f.kind for f in sidecar.validate_sidecar(data).findings}
+        self.assertIn("invalid_rubric_version", kinds)

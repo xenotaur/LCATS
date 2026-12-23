@@ -1,0 +1,245 @@
+{
+  "description": "A heinlein-temporal-v1 record copied unchanged from the WI-SF-0131 live validation (post-WI-SF-0137 trial 1, The Blue Cross). Its one kept period cites the story as supported, the case WI-SF-0138's source check targets in new answers only. Tests use it to show a v1 record still parses and validates.",
+  "source_path": "experimental/science_fiction_analysis_trial/results/worldcon_spike/heinlein_temporal_validation/local/post-wi-sf-0137/trial-1/chesterton__blue_cross-f460a410e166/science-fiction-sidecar.json",
+  "record": {
+    "analysis_id": "chesterton__blue_cross-heinlein-temporal-v2",
+    "story_hash": "3975cf761007248909469f5d612d8604462361f3e8a7317dd03f78396ae1cb0b",
+    "evidence_set_id": "sfes-3fb02ec3be619445",
+    "provenance": {
+      "run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+      "rubric_version": "heinlein-temporal-v1",
+      "code_commit": "c869feac1a25f168e78969972e2a4299020597b9",
+      "backend": "openai-compatible",
+      "model": "gpt-oss:20b",
+      "prompt_hash": "4673d6a9cceebadf359d0cc4075261fc250cc0a92a52046107347d99fae41aa1",
+      "schema_hash": "3fb0c6f010315caab6c7fd5ce40b2849b6ba12e8486f98da942238b27a27a993",
+      "chunk_config_hash": null,
+      "generation_parameters": {
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "reused_from_checkpoint": false,
+        "source_run_id": "run-fd5cf525b750413281fddf5d3b865ba5",
+        "source_code_commit": "c869feac1a25f168e78969972e2a4299020597b9"
+      },
+      "token_usage": {
+        "input": 13960,
+        "output": 2302
+      },
+      "estimated_cost_usd": 0.0,
+      "generated_at": "fixed-for-byte-stability",
+      "parent_evidence_set_id": "sfes-3fb02ec3be619445"
+    },
+    "status": "complete",
+    "failures": [],
+    "analysis_date": "2026-12-14",
+    "model_knowledge_cutoff": null,
+    "composition": {
+      "earliest": null,
+      "latest": "1910-07",
+      "sources": [
+        {
+          "kind": "owner_supplied",
+          "value": "unknown to 1910-07",
+          "hard_bound": false,
+          "basis": "Two opened sources agree (2026-12-11): Wikipedia, The Blue Cross (short story), and Wikipedia, Father Brown: first published as 'Valentin Follows a Curious Trail' in The Saturday Evening Post, 23 July 1910, then as 'The Blue Cross' in The Story-Teller, September 1910. A publication month is an upper bound on composition. Accepted by the owner on 2026-12-11.",
+          "confidence": null
+        }
+      ],
+      "override": true,
+      "caveats": [
+        "Moderate independence: both sources are Wikipedia pages.",
+        "A search-result summary (not opened) gave June 1910 for the same appearance; it is not relied on.",
+        "No lower bound is set; no opened source dates the writing of this story."
+      ]
+    },
+    "premises": [
+      {
+        "premise_id": "premise-1",
+        "kind": "counterfactual_divergence",
+        "claim": "Valentin is the head of the Paris police and a famous investigator.",
+        "anchor": {
+          "offset": 960,
+          "quote": "For this was Valentin himself, the\n      head of the Paris police and the most famous investigator of the world;",
+          "match_notes": [
+            "matched ignoring differences in spaces and line breaks"
+          ]
+        },
+        "materiality": "central",
+        "novel_at_composition": "true",
+        "dated_prediction": null,
+        "timeline": [
+          {
+            "from": null,
+            "to": null,
+            "standing": "supported",
+            "basis": "model_asserted",
+            "source": "story"
+          }
+        ]
+      }
+    ],
+    "existing_statuses": {},
+    "assessment": {
+      "plausible_as_written": "present",
+      "plausible_today": "present",
+      "different_as_written": "present",
+      "condition": null,
+      "per_premise": [
+        {
+          "premise_id": "premise-1",
+          "status_as_written": "present",
+          "status_today": "present",
+          "relation": "stable",
+          "calendar_expired": false,
+          "condition": null
+        }
+      ],
+      "essential_as_written": {
+        "status": "present",
+        "premise_ids": [
+          "premise-1"
+        ],
+        "rationale": "These premises are essential to the plot."
+      },
+      "causal_as_written": {
+        "status": "present",
+        "premise_ids": [
+          "premise-1"
+        ],
+        "rationale": "The human problem of pursuit and theft is caused by these premises."
+      },
+      "human": {
+        "status": "not_computed",
+        "source_heinlein_analysis_id": null
+      },
+      "comparison_with_existing": [],
+      "today_reason": null,
+      "speculative_premises": {
+        "has": true,
+        "counted": 1,
+        "by_materiality": {
+          "central": 1,
+          "substantial": 0
+        }
+      },
+      "category": "evergreen",
+      "verdict_as_written": "indeterminate",
+      "consistency": {
+        "status": "consistent",
+        "violations": []
+      }
+    },
+    "premise_quarantine": [
+      {
+        "reason": "quote is not in the cited paragraph",
+        "premise": {
+          "claim": "Flambeau is a notorious criminal who has escaped many times.",
+          "dated_prediction": null,
+          "kind": "counterfactual_divergence",
+          "materiality": "central",
+          "novel_at_composition": "true",
+          "paragraph_id": "p00002",
+          "premise_id": "premise-2",
+          "quote": "the police of three countries had tracked the great criminal at last from Ghent to Brussels, from Brussels to the Hook of Holland;",
+          "timeline": [
+            {
+              "from": null,
+              "source": "story",
+              "standing": "supported",
+              "to": null
+            }
+          ]
+        }
+      },
+      {
+        "reason": "quote is not in the cited paragraph",
+        "premise": {
+          "claim": "Father Brown is a priest from Essex carrying a silver cross with sapphires.",
+          "dated_prediction": null,
+          "kind": "counterfactual_divergence",
+          "materiality": "central",
+          "novel_at_composition": "true",
+          "paragraph_id": "p00071",
+          "premise_id": "premise-3",
+          "quote": "Father Brown from Essex was bringing up a silver cross with sapphires, a relic of considerable value, to show some of the foreign priests at the congress.",
+          "timeline": [
+            {
+              "from": null,
+              "source": "story",
+              "standing": "supported",
+              "to": null
+            }
+          ]
+        }
+      },
+      {
+        "reason": "quote is not in the cited paragraph",
+        "premise": {
+          "claim": "An Eucharistic Congress is taking place in London where priests gather.",
+          "dated_prediction": null,
+          "kind": "counterfactual_divergence",
+          "materiality": "central",
+          "novel_at_composition": "true",
+          "paragraph_id": "p00002",
+          "premise_id": "premise-4",
+          "quote": "the unfamiliarity and confusion of the Eucharistic Congress, then taking place in London;",
+          "timeline": [
+            {
+              "from": null,
+              "source": "story",
+              "standing": "supported",
+              "to": null
+            }
+          ]
+        }
+      },
+      {
+        "reason": "quote is not in the cited paragraph",
+        "premise": {
+          "claim": "Flambeau stole the silver cross from Father Brown.",
+          "dated_prediction": null,
+          "kind": "counterfactual_divergence",
+          "materiality": "central",
+          "novel_at_composition": "true",
+          "paragraph_id": "p00107",
+          "premise_id": "premise-5",
+          "quote": "Flambeau tore a brown‑paper parcel out of his inner pocket and rent it in pieces.",
+          "timeline": [
+            {
+              "from": null,
+              "source": "story",
+              "standing": "supported",
+              "to": null
+            }
+          ]
+        }
+      }
+    ],
+    "criterion_adjustments": [
+      {
+        "criterion": "essential",
+        "removed_premise_ids": [
+          "premise-2",
+          "premise-3",
+          "premise-4",
+          "premise-5"
+        ],
+        "status_before": "present",
+        "status_after": "present",
+        "reason": "removed references to quarantined premises"
+      },
+      {
+        "criterion": "causal",
+        "removed_premise_ids": [
+          "premise-2",
+          "premise-3",
+          "premise-4",
+          "premise-5"
+        ],
+        "status_before": "present",
+        "status_after": "present",
+        "reason": "removed references to quarantined premises"
+      }
+    ]
+  }
+}
