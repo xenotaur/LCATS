@@ -104,6 +104,31 @@ Preserve historical measurement bytes and original source attribution. When
 moving evidence, update current navigation and provide an old-to-new path map;
 do not rewrite past measurements as if revised runners produced them.
 
+### Experimental code boundary
+
+Code in `lcats/experimental/` may use the `lcats` package. Nothing in
+`lcats/src/`, `lcats/tests/`, `lcats/tools/`, `lcats/scripts/` or the
+repository-root `experiments/` may import, run or read anything in
+`lcats/experimental/`, or add it to `sys.path`. A CI workflow that runs the main
+test suite must not reach into it either.
+
+When main code needs something from there, move that part first:
+
+- Shared or product code goes in `lcats/src/lcats/`, with unit tests.
+- Data that a package test needs goes in fixtures under `lcats/tests/`.
+- A durable experiment goes in `experiments/`, with its own tests beside it.
+  Do not add package tests that load them.
+
+A path in a comment, a docstring or a data file that only records where
+something came from is allowed. A command that runs the experimental tests may
+read each project's test declaration and start its tests in a separate process,
+but must not import experimental code itself.
+
+`lcats/tests/dev_tests/experimental_boundary_test.py` checks most of this rule.
+It does not cover workflows, notebooks or indirect links, such as a path passed
+through a function. It lists the files that broke the rule before it was written.
+Remove files from that list as they are fixed; never add one.
+
 ---
 
 ## 3. Imports
@@ -233,6 +258,7 @@ Rules:
 - Deterministic tests only
 - No network calls (unless mocked)
 - Avoid printing or use the lcats.utils.capture library to suppress output
+- Tests must not depend on `lcats/experimental/`; see [Experimental code boundary](#experimental-code-boundary)
 - Mirror package structure - test sample_module in sample_module_tests
 - Mocking is allowed, but prefer testing behavior through upstream objects with stubbed internals rather than mocking the exact method under test
 
