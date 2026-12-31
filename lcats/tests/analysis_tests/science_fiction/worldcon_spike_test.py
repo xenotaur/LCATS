@@ -4343,5 +4343,278 @@ def _all_strings(value):
             yield from _all_strings(item)
 
 
+# WI-SF-0131 trial 1, The Call of Cthulhu, sf_evidence (values copied from the
+# persisted backend-error records, not read from them).
+CTHULHU_INPUT_TOKENS = 18624
+CTHULHU_OUTPUT_TOKENS = 8192
+CTHULHU_RAW_CONTENT = '{"content": "", "tool_calls": []}'
+
+# The stage fingerprint of a fixed input with no reasoning setting, computed
+# with the runner as it was before WI-SF-0139. It must not change, so runs
+# without the setting keep reusing their checkpoints.
+FINGERPRINT_WITHOUT_REASONING_EFFORT = (
+    "1c93f564b6d47fe930d7de685837186ef27658424124c0e12a8213f6cae80934"
+)
+FINGERPRINT_INPUT_KEYS = [
+    "backend_kind",
+    "base_url",
+    "max_tokens",
+    "model",
+    "payload_sha256",
+    "stage",
+    "system_prompt_sha256",
+    "temperature",
+    "tool_schema_sha256",
+    "version",
+]
+
+
+class _TruncateWithReasoningOnceBackend:
+    """Cut off the first evidence call with reasoning only, then succeed."""
+
+    def __init__(self):
+        self.delegate = run_worldcon_spike.DeterministicSpikeBackend()
+        self.evidence_calls = 0
+        self.reasoning = "Checking each paragraph for the novum. " * 50
+
+    def complete(self, **kwargs):
+        if kwargs["tool"]["name"] == run_worldcon_spike.EVIDENCE_TOOL_NAME:
+            self.evidence_calls += 1
+            if self.evidence_calls == 1:
+                raise llm_backend.TruncatedResponseError(
+                    "truncated",
+                    stop_reason="length",
+                    max_tokens=kwargs["max_tokens"],
+                    input_tokens=CTHULHU_INPUT_TOKENS,
+                    output_tokens=CTHULHU_OUTPUT_TOKENS,
+                    raw_content=CTHULHU_RAW_CONTENT,
+                    output_split=llm_backend.output_split(
+                        llm_backend.OUTPUT_SPLIT_CHARACTERS,
+                        reasoning=len(self.reasoning),
+                        answer=0,
+                        source="message.reasoning",
+                    ),
+                    reasoning_content=self.reasoning,
+                )
+            response = self.delegate.complete(**kwargs)
+            response.output_split = llm_backend.output_split(
+                llm_backend.OUTPUT_SPLIT_TOKENS,
+                reasoning=4000,
+                answer=553,
+                source="usage.completion_tokens_details.reasoning_tokens",
+            )
+            return response
+        return self.delegate.complete(**kwargs)
+
+
+class WorldconReasoningRecordTest(unittest.TestCase):
+    """WI-SF-0139: the output split per attempt and the reasoning setting."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.tmp.name)
+        self.manifest_path = run_worldcon_spike.DEFAULT_MANIFEST
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _options(self, **updates):
+        return run_worldcon_spike.RunnerOptions(
+            manifest_path=self.manifest_path,
+            output_root=self.root / "out",
+            max_stories=1,
+            **updates,
+        )
+
+    def test_split_is_recorded_on_truncation_and_on_success(self):
+        backend = _TruncateWithReasoningOnceBackend()
+        with patch.object(run_worldcon_spike, "_make_backend", return_value=backend):
+            summary = run_worldcon_spike.run_spike(self._options())
+        self.assertEqual("complete", summary["status"])
+        raw_root = pathlib.Path(summary["stories"][0]["raw_response_path"])
+        failed = json.loads(
+            (raw_root / "sf_evidence-backend-error.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(CTHULHU_RAW_CONTENT, failed["raw_content"])
+        self.assertEqual(backend.reasoning, failed["reasoning_content"])
+        self.assertEqual(
+            {
+                "available": True,
+                "unit": "characters",
+                "reasoning": len(backend.reasoning),
+                "answer": 0,
+                "source": "message.reasoning",
+            },
+            failed["output_split"],
+        )
+        retried = json.loads(
+            (raw_root / "sf_evidence-attempt-2.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual("tokens", retried["output_split"]["unit"])
+        self.assertEqual(4000, retried["output_split"]["reasoning"])
+        # A stage whose backend does not measure the split records it as
+        # unavailable, never as zero reasoning.
+        knight = json.loads(
+            (raw_root / f"{run_worldcon_spike.KNIGHT_STAGE}.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual({"available": False}, knight["output_split"])
+
+    def test_failure_without_a_split_records_unavailable(self):
+        backend = _AlwaysTruncatedBackend(run_worldcon_spike.KNIGHT_TOOL_NAME)
+        with patch.object(run_worldcon_spike, "_make_backend", return_value=backend):
+            summary = run_worldcon_spike.run_spike(
+                self._options(stop_on_first_failure=True)
+            )
+        raw_root = pathlib.Path(summary["stories"][0]["raw_response_path"])
+        for name in (
+            "sf_knight-backend-error.json",
+            "sf_knight-backend-error-attempt-2.json",
+        ):
+            failed = json.loads((raw_root / name).read_text(encoding="utf-8"))
+            self.assertEqual({"available": False}, failed["output_split"])
+            self.assertIsNone(failed["reasoning_content"])
+            self.assertEqual("partial", failed["raw_content"])
+
+    def test_text_fallback_keeps_reasoning_text_with_the_attempt(self):
+        class FallbackBackend:
+            def __init__(self):
+                self.delegate = run_worldcon_spike.DeterministicSpikeBackend()
+
+            def complete(self, **kwargs):
+                if kwargs["tool"]["name"] == run_worldcon_spike.EVIDENCE_TOOL_NAME:
+                    raise llm_backend.NoToolCallError(
+                        "no tool call",
+                        input_tokens=CTHULHU_INPUT_TOKENS,
+                        output_tokens=120,
+                        raw_content="not json at all",
+                        output_split=llm_backend.output_split(
+                            llm_backend.OUTPUT_SPLIT_CHARACTERS,
+                            reasoning=8,
+                            answer=15,
+                            source="message.reasoning",
+                        ),
+                        reasoning_content="thinking",
+                    )
+                return self.delegate.complete(**kwargs)
+
+        with patch.object(
+            run_worldcon_spike, "_make_backend", return_value=FallbackBackend()
+        ):
+            summary = run_worldcon_spike.run_spike(
+                self._options(stop_on_first_failure=True)
+            )
+        raw_path = pathlib.Path(summary["stories"][0]["raw_response_path"])
+        raw_root = raw_path if raw_path.is_dir() else raw_path.parent
+        saved = json.loads(
+            (raw_root / f"{run_worldcon_spike.EVIDENCE_STAGE}.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual("not json at all", saved["text"])
+        self.assertEqual("thinking", saved["reasoning_content"])
+        self.assertEqual(8, saved["output_split"]["reasoning"])
+
+    def _fingerprint(self, **updates):
+        options = run_worldcon_spike.RunnerOptions(
+            backend_kind=run_worldcon_spike.OPENAI_COMPATIBLE_BACKEND,
+            model="gpt-oss:20b",
+            base_url="http://127.0.0.1:11435/v1",
+            max_tokens=8192,
+            temperature=0.0,
+            **updates,
+        )
+        return run_worldcon_spike._model_stage_fingerprint(
+            stage=run_worldcon_spike.EVIDENCE_STAGE,
+            options=options,
+            system_prompt="system",
+            payload={"story": "text"},
+            tool_schema={"name": "t"},
+        )
+
+    def test_fingerprint_is_unchanged_without_the_setting(self):
+        fingerprint = self._fingerprint()
+        self.assertEqual(FINGERPRINT_WITHOUT_REASONING_EFFORT, fingerprint["sha256"])
+        self.assertEqual(FINGERPRINT_INPUT_KEYS, sorted(fingerprint["inputs"]))
+
+    def test_fingerprint_records_the_setting_when_set(self):
+        fingerprint = self._fingerprint(reasoning_effort="low")
+        self.assertEqual("low", fingerprint["inputs"]["reasoning_effort"])
+        self.assertNotEqual(FINGERPRINT_WITHOUT_REASONING_EFFORT, fingerprint["sha256"])
+        self.assertNotEqual(
+            fingerprint["sha256"], self._fingerprint(reasoning_effort="high")["sha256"]
+        )
+
+    def test_setting_is_rejected_for_other_backends(self):
+        for backend_kind in (
+            run_worldcon_spike.FAKE_BACKEND,
+            run_worldcon_spike.OPENAI_BACKEND,
+            run_worldcon_spike.ANTHROPIC_BACKEND,
+        ):
+            with self.subTest(backend_kind=backend_kind):
+                with self.assertRaisesRegex(ValueError, "--reasoning-effort"):
+                    run_worldcon_spike.run_spike(
+                        self._options(
+                            backend_kind=backend_kind,
+                            reasoning_effort="low",
+                            dry_run=True,
+                        )
+                    )
+
+    def test_run_configuration_records_the_setting_only_when_set(self):
+        unset = run_worldcon_spike.run_spike(
+            self._options(
+                backend_kind=run_worldcon_spike.OPENAI_COMPATIBLE_BACKEND,
+                base_url="http://127.0.0.1:11435/v1",
+                dry_run=True,
+            )
+        )
+        self.assertNotIn("reasoning_effort", unset["plan"])
+        set_ = run_worldcon_spike.run_spike(
+            self._options(
+                backend_kind=run_worldcon_spike.OPENAI_COMPATIBLE_BACKEND,
+                base_url="http://127.0.0.1:11435/v1",
+                reasoning_effort="medium",
+                dry_run=True,
+            )
+        )
+        self.assertEqual("medium", set_["plan"]["reasoning_effort"])
+
+    def test_backend_is_built_with_the_setting(self):
+        with patch("openai.OpenAI"):
+            built = run_worldcon_spike._make_backend(
+                run_worldcon_spike.RunnerOptions(
+                    backend_kind=run_worldcon_spike.OPENAI_COMPATIBLE_BACKEND,
+                    base_url="http://127.0.0.1:11435/v1",
+                    reasoning_effort="low",
+                )
+            )
+            unset = run_worldcon_spike._make_backend(
+                run_worldcon_spike.RunnerOptions(
+                    backend_kind=run_worldcon_spike.OPENAI_COMPATIBLE_BACKEND,
+                    base_url="http://127.0.0.1:11435/v1",
+                )
+            )
+        self.assertIsInstance(built, openai_backend.OpenAIBackend)
+        self.assertEqual("low", built.reasoning_effort)
+        self.assertIsNone(unset.reasoning_effort)
+
+    def test_command_line_option(self):
+        args = run_worldcon_spike._parse_args(
+            ["--backend", "openai-compatible", "--reasoning-effort", "low"]
+        )
+        self.assertEqual(
+            "low", run_worldcon_spike._options_from_args(args).reasoning_effort
+        )
+        self.assertIsNone(
+            run_worldcon_spike._options_from_args(
+                run_worldcon_spike._parse_args([])
+            ).reasoning_effort
+        )
+        with self.assertRaises(SystemExit), patch("sys.stderr"):
+            run_worldcon_spike._parse_args(["--reasoning-effort", "maximum"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,54 @@ import dataclasses
 
 from typing import Any, Callable, Optional, Protocol, runtime_checkable
 
+# How a model's output divides between hidden reasoning and the answer
+# (WI-SF-0139). A backend records the most precise unit its provider exposes:
+# tokens when usage reports a reasoning token count, otherwise characters
+# when the message carries a reasoning field. When neither is available the
+# split is recorded as unavailable, never as zero.
+OUTPUT_SPLIT_TOKENS = "tokens"
+OUTPUT_SPLIT_CHARACTERS = "characters"
+OUTPUT_SPLIT_UNITS = frozenset({OUTPUT_SPLIT_TOKENS, OUTPUT_SPLIT_CHARACTERS})
+
+
+def output_split(
+    unit: Optional[str] = None,
+    *,
+    reasoning: Optional[int] = None,
+    answer: Optional[int] = None,
+    source: Optional[str] = None,
+) -> dict[str, Any]:
+    """Return a JSON-serializable record of how one output was spent.
+
+    Args:
+        unit: ``OUTPUT_SPLIT_TOKENS``, ``OUTPUT_SPLIT_CHARACTERS``, or None
+            when the split is unavailable.
+        reasoning: Reasoning size in ``unit``.
+        answer: Answer size in ``unit`` (content plus tool-call arguments).
+        source: Where the numbers came from, for example
+            ``"usage.completion_tokens_details.reasoning_tokens"``.
+
+    Raises:
+        ValueError: If ``unit`` is not a known unit, or a known unit is given
+            without a reasoning size.
+    """
+
+    if unit is None:
+        return {"available": False}
+    if unit not in OUTPUT_SPLIT_UNITS:
+        raise ValueError(f"unknown output split unit: {unit!r}")
+    if reasoning is None:
+        raise ValueError("an available output split needs a reasoning size")
+    data: dict[str, Any] = {
+        "available": True,
+        "unit": unit,
+        "reasoning": reasoning,
+        "answer": answer,
+    }
+    if source is not None:
+        data["source"] = source
+    return data
+
 
 class TruncatedResponseError(RuntimeError):
     """Raised when a backend's response was cut off before completion.
@@ -21,6 +69,12 @@ class TruncatedResponseError(RuntimeError):
     available before normalization. Callers can therefore preserve both
     billed usage and failure evidence when the response cannot be returned as
     a BackendResponse.
+
+    output_split (optional, see ``output_split()``) records how the output
+    divided between reasoning and answer, and reasoning_content carries any
+    reasoning text the provider returned. Both stay None for backends that do
+    not report them. reasoning_content is kept apart from raw_content, which
+    holds only the message content and tool calls.
     """
 
     def __init__(
@@ -32,6 +86,8 @@ class TruncatedResponseError(RuntimeError):
         input_tokens: int = 0,
         output_tokens: int = 0,
         raw_content: str = "",
+        output_split: Optional[dict[str, Any]] = None,
+        reasoning_content: Optional[str] = None,
     ):
         super().__init__(message)
         self.stop_reason = stop_reason
@@ -39,6 +95,8 @@ class TruncatedResponseError(RuntimeError):
         self.input_tokens = input_tokens
         self.output_tokens = output_tokens
         self.raw_content = raw_content
+        self.output_split = output_split
+        self.reasoning_content = reasoning_content
 
 
 class NoToolCallError(RuntimeError):
@@ -53,6 +111,10 @@ class NoToolCallError(RuntimeError):
     that usage so callers with cost/usage tracking (or a benchmark harness
     computing latency/throughput) don't silently record it as zero, the
     same rationale as TruncatedResponseError above.
+
+    raw_content is the plain message content, which callers may parse as the
+    answer, so reasoning text is never added to it; it goes in
+    reasoning_content, next to the optional output_split.
     """
 
     def __init__(
@@ -62,11 +124,15 @@ class NoToolCallError(RuntimeError):
         input_tokens: int = 0,
         output_tokens: int = 0,
         raw_content: str = "",
+        output_split: Optional[dict[str, Any]] = None,
+        reasoning_content: Optional[str] = None,
     ):
         super().__init__(message)
         self.input_tokens = input_tokens
         self.output_tokens = output_tokens
         self.raw_content = raw_content
+        self.output_split = output_split
+        self.reasoning_content = reasoning_content
 
 
 class TransientProviderError(RuntimeError):
@@ -112,6 +178,9 @@ class BackendResponse:
             opposed to None) is a genuine cache miss, not evidence caching
             wasn't attempted (WI-PILOT-0057).
         raw: The raw, provider-specific SDK response object, for debugging.
+        output_split: How the output divided between reasoning and answer
+            (see ``output_split()``), when the backend reports it. None when
+            the backend does not measure it at all.
     """
 
     text: str
@@ -122,6 +191,7 @@ class BackendResponse:
     cache_creation_input_tokens: Optional[int] = None
     cache_read_input_tokens: Optional[int] = None
     raw: Any = dataclasses.field(repr=False, default=None)
+    output_split: Optional[dict[str, Any]] = None
 
 
 @runtime_checkable

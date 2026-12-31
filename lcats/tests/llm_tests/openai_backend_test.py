@@ -6,6 +6,7 @@ import unittest
 
 from unittest.mock import patch
 
+from lcats.llm import backend
 from lcats.llm import openai_backend
 
 
@@ -472,6 +473,287 @@ class TestOpenAIBackendRequestRecorder(unittest.TestCase):
         self._complete(backend_under_test, tool=None)
         self.assertEqual({"type": "json_object"}, captured[0]["response_format"])
         self.assertNotIn("tools", captured[0])
+
+
+# WI-SF-0131 trial 1, The Call of Cthulhu, sf_evidence: both attempts were cut
+# off with empty content and no tool call (values copied from the persisted
+# backend-error records; the files themselves are not read).
+CTHULHU_INPUT_TOKENS = 18624
+CTHULHU_FIRST_OUTPUT_TOKENS = 8192
+CTHULHU_RETRY_OUTPUT_TOKENS = 14144
+CTHULHU_RAW_CONTENT = '{"content": "", "tool_calls": []}'
+
+EVIDENCE_TOOL = {
+    "name": "record_evidence",
+    "description": "",
+    "input_schema": {"type": "object", "properties": {}},
+}
+
+
+def _message(content=None, tool_call_arguments=None, **extra):
+    """Build a stub message; extra fields model server-specific additions."""
+    tool_calls = None
+    if tool_call_arguments is not None:
+        function = types.SimpleNamespace(
+            name="record_evidence", arguments=tool_call_arguments
+        )
+        tool_calls = [
+            types.SimpleNamespace(id="call-1", type="function", function=function)
+        ]
+    return types.SimpleNamespace(content=content, tool_calls=tool_calls, **extra)
+
+
+def _response_with(
+    message,
+    *,
+    finish_reason="stop",
+    prompt_tokens=5,
+    completion_tokens=7,
+    reasoning_tokens=None,
+):
+    details = (
+        types.SimpleNamespace(reasoning_tokens=reasoning_tokens)
+        if reasoning_tokens is not None
+        else None
+    )
+    usage = types.SimpleNamespace(
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+        completion_tokens_details=details,
+    )
+    choice = types.SimpleNamespace(message=message, finish_reason=finish_reason)
+    return types.SimpleNamespace(choices=[choice], usage=usage, model="gpt-oss:20b")
+
+
+class TestOpenAIBackendOutputSplit(unittest.TestCase):
+    """WI-SF-0139: each attempt records how its output divides."""
+
+    def _complete(self, response, tool=EVIDENCE_TOOL, **backend_kwargs):
+        client = _StubOpenAIClient(response)
+        with patch("openai.OpenAI", return_value=client):
+            backend_under_test = openai_backend.OpenAIBackend(**backend_kwargs)
+        result = backend_under_test.complete(
+            system="sys",
+            messages=[{"role": "user", "content": "story"}],
+            model="gpt-oss:20b",
+            max_tokens=8192,
+            tool=tool,
+        )
+        return result, client
+
+    def test_reasoning_token_count_is_used_when_usage_reports_one(self):
+        arguments = '{"evidence": []}'
+        result, _client = self._complete(
+            _response_with(
+                _message(tool_call_arguments=arguments, reasoning="thinking"),
+                completion_tokens=4553,
+                reasoning_tokens=4000,
+            )
+        )
+        self.assertEqual(
+            {
+                "available": True,
+                "unit": "tokens",
+                "reasoning": 4000,
+                "answer": 553,
+                "source": "usage.completion_tokens_details.reasoning_tokens",
+            },
+            result.output_split,
+        )
+
+    def test_reasoning_field_is_measured_in_characters_with_the_answer(self):
+        arguments = '{"evidence": [1, 2]}'
+        result, _client = self._complete(
+            _response_with(
+                _message(
+                    content="ok", tool_call_arguments=arguments, reasoning="r" * 900
+                )
+            )
+        )
+        self.assertEqual(
+            {
+                "available": True,
+                "unit": "characters",
+                "reasoning": 900,
+                "answer": len("ok") + len(arguments),
+                "source": "message.reasoning",
+            },
+            result.output_split,
+        )
+
+    def test_reasoning_content_field_is_recognized(self):
+        result, _client = self._complete(
+            _response_with(_message(tool_call_arguments="{}", reasoning_content="abc"))
+        )
+        self.assertEqual("characters", result.output_split["unit"])
+        self.assertEqual(3, result.output_split["reasoning"])
+        self.assertEqual("message.reasoning_content", result.output_split["source"])
+
+    def test_zero_token_count_does_not_hide_reasoning_text(self):
+        result, _client = self._complete(
+            _response_with(
+                _message(tool_call_arguments="{}", reasoning="abc"),
+                completion_tokens=9,
+                reasoning_tokens=0,
+            )
+        )
+        self.assertEqual("characters", result.output_split["unit"])
+        self.assertEqual(3, result.output_split["reasoning"])
+
+    def test_zero_token_count_without_reasoning_text_is_kept(self):
+        result, _client = self._complete(
+            _response_with(
+                _message(tool_call_arguments="{}"),
+                completion_tokens=9,
+                reasoning_tokens=0,
+            )
+        )
+        self.assertEqual("tokens", result.output_split["unit"])
+        self.assertEqual(0, result.output_split["reasoning"])
+        self.assertEqual(9, result.output_split["answer"])
+
+    def test_empty_reasoning_does_not_hide_reasoning_content(self):
+        result, _client = self._complete(
+            _response_with(
+                _message(
+                    tool_call_arguments="{}", reasoning="", reasoning_content="abcd"
+                )
+            )
+        )
+        self.assertEqual(4, result.output_split["reasoning"])
+        self.assertEqual("message.reasoning_content", result.output_split["source"])
+
+    def test_real_sdk_message_extra_reasoning_field_is_read(self):
+        from openai.types.chat import ChatCompletion
+
+        response = ChatCompletion.model_validate(
+            {
+                "id": "x",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "gpt-oss:20b",
+                "choices": [
+                    {
+                        "index": 0,
+                        "finish_reason": "length",
+                        "message": {
+                            "role": "assistant",
+                            "content": "",
+                            "reasoning": "abc",
+                        },
+                    }
+                ],
+                "usage": {
+                    "prompt_tokens": CTHULHU_INPUT_TOKENS,
+                    "completion_tokens": CTHULHU_FIRST_OUTPUT_TOKENS,
+                    "total_tokens": CTHULHU_INPUT_TOKENS + CTHULHU_FIRST_OUTPUT_TOKENS,
+                    "completion_tokens_details": {"reasoning_tokens": 0},
+                },
+            }
+        )
+        with self.assertRaises(backend.TruncatedResponseError) as caught:
+            self._complete(response)
+        self.assertEqual("message.reasoning", caught.exception.output_split["source"])
+        self.assertEqual("abc", caught.exception.reasoning_content)
+
+    def test_split_is_unavailable_not_zero_without_either_source(self):
+        result, _client = self._complete(
+            _response_with(_message(tool_call_arguments="{}"))
+        )
+        self.assertEqual({"available": False}, result.output_split)
+
+    def test_truncation_records_split_and_keeps_reasoning_out_of_raw_content(self):
+        reasoning = "Let me look at the story again. " * 400
+        response = _response_with(
+            _message(content="", reasoning=reasoning),
+            finish_reason="length",
+            prompt_tokens=CTHULHU_INPUT_TOKENS,
+            completion_tokens=CTHULHU_FIRST_OUTPUT_TOKENS,
+        )
+        with self.assertRaises(backend.TruncatedResponseError) as caught:
+            self._complete(response)
+        error = caught.exception
+        self.assertEqual(CTHULHU_INPUT_TOKENS, error.input_tokens)
+        self.assertEqual(CTHULHU_FIRST_OUTPUT_TOKENS, error.output_tokens)
+        # raw_content is exactly what WI-SF-0131 saved: content and tool calls.
+        self.assertEqual(CTHULHU_RAW_CONTENT, error.raw_content)
+        self.assertEqual(reasoning, error.reasoning_content)
+        self.assertEqual(
+            {
+                "available": True,
+                "unit": "characters",
+                "reasoning": len(reasoning),
+                "answer": 0,
+                "source": "message.reasoning",
+            },
+            error.output_split,
+        )
+
+    def test_truncation_without_reasoning_records_unavailable(self):
+        response = _response_with(
+            _message(content=""),
+            finish_reason="length",
+            prompt_tokens=CTHULHU_INPUT_TOKENS,
+            completion_tokens=CTHULHU_RETRY_OUTPUT_TOKENS,
+        )
+        with self.assertRaises(backend.TruncatedResponseError) as caught:
+            self._complete(response)
+        self.assertEqual({"available": False}, caught.exception.output_split)
+        self.assertIsNone(caught.exception.reasoning_content)
+        self.assertEqual(CTHULHU_RAW_CONTENT, caught.exception.raw_content)
+
+    def test_no_tool_call_raw_content_stays_the_plain_answer(self):
+        response = _response_with(_message(content='{"a": 1}', reasoning="thinking"))
+        with self.assertRaises(backend.NoToolCallError) as caught:
+            self._complete(response)
+        self.assertEqual('{"a": 1}', caught.exception.raw_content)
+        self.assertEqual("thinking", caught.exception.reasoning_content)
+        self.assertEqual(8, caught.exception.output_split["reasoning"])
+        self.assertEqual(len('{"a": 1}'), caught.exception.output_split["answer"])
+
+    def test_invalid_tool_arguments_carry_the_split(self):
+        response = _response_with(
+            _message(tool_call_arguments='{"v": ', reasoning="xy")
+        )
+        with self.assertRaises(json.JSONDecodeError) as caught:
+            self._complete(response)
+        self.assertEqual(2, caught.exception.output_split["reasoning"])
+        self.assertEqual("xy", caught.exception.reasoning_content)
+
+
+class TestOpenAIBackendReasoningEffort(unittest.TestCase):
+    """WI-SF-0139: the optional reasoning-length setting."""
+
+    def _kwargs(self, **backend_kwargs):
+        client = _StubOpenAIClient(_response_with(_message(tool_call_arguments="{}")))
+        with patch("openai.OpenAI", return_value=client):
+            backend_under_test = openai_backend.OpenAIBackend(**backend_kwargs)
+        backend_under_test.complete(
+            system="sys",
+            messages=[{"role": "user", "content": "story"}],
+            model="gpt-oss:20b",
+            tool=EVIDENCE_TOOL,
+        )
+        return client.last_kwargs
+
+    def test_setting_is_forwarded_when_set(self):
+        self.assertEqual(
+            "low", self._kwargs(reasoning_effort="low")["reasoning_effort"]
+        )
+
+    def test_request_is_unchanged_when_unset(self):
+        self.assertNotIn("reasoning_effort", self._kwargs())
+
+    def test_request_record_shows_the_setting(self):
+        client = _StubOpenAIClient(_response_with(_message(tool_call_arguments="{}")))
+        with patch("openai.OpenAI", return_value=client):
+            backend_under_test = openai_backend.OpenAIBackend(reasoning_effort="high")
+        captured = []
+        backend_under_test.request_recorder = captured.append
+        backend_under_test.complete(
+            system="sys", messages=[], model="m", tool=EVIDENCE_TOOL
+        )
+        self.assertEqual("high", captured[0]["reasoning_effort"])
 
 
 if __name__ == "__main__":
