@@ -429,3 +429,69 @@ PYTHONPATH=src python experimental/science_fiction_analysis_trial/run_worldcon_s
 
 The run plan's `composition_dates` entry should list nine stories with dates
 and none without.
+
+## Reasoning length and output split (WI-SF-0139)
+
+In the `WI-SF-0131` trials the shared evidence stage ran out of output room on
+long stories (The Call of Cthulhu and A Case of Sunburn in trials 1 and 2, and
+The Blue Cross on its first trial-3 attempt) and saved empty content with no
+tool call, although successful evidence answers are
+only about 930 to 3,000 characters of JSON. The likely cause is the model's
+hidden reasoning, but those trials recorded nothing that shows it.
+
+**What every attempt now records.** Each raw response file
+(`<stage>.json`, `<stage>-attempt-N.json`) and each failure file
+(`<stage>-backend-error*.json`) has an `output_split`:
+
+- `"unit": "tokens"` when the server's usage reports a reasoning token count
+  (`usage.completion_tokens_details.reasoning_tokens`);
+- otherwise `"unit": "characters"` when the message carries a reasoning field
+  (`reasoning`, as Ollama names it, or `reasoning_content`), measuring the
+  reasoning field and the answer (content plus tool-call arguments) the same way;
+- otherwise `{"available": false}`. Treat that as unknown, not zero.
+
+`source` names the field the numbers came from. A reported reasoning token
+count of 0 is not used when the message carries reasoning text; the
+characters are recorded instead. A failure file also keeps any
+reasoning text in `reasoning_content`, apart from `raw_content`, so a truncated
+attempt shows what filled it without changing what the runner parses as the
+answer. Characters and tokens are not comparable with each other, or with
+`output_tokens`; compare an attempt's reasoning against its own answer.
+
+**The setting.** `--reasoning-effort low|medium|high` sends the chat
+completions `reasoning_effort` parameter on every call. It is off by default and
+accepted only with `--backend openai-compatible`; the runner refuses it for
+every other backend. When set it is recorded in the run plan and in every stage
+fingerprint, so all stages of that run are recomputed, and checkpoints from a
+run without it are not reused (nor are its checkpoints reused by a run without
+it). Runs without it keep their existing fingerprints.
+
+**Which servers honor it.** Not yet checked in this repository: no live run has
+used the setting. Ollama's OpenAI-compatibility documentation lists
+`reasoning_effort` among the accepted parameters
+(<https://docs.ollama.com/api/openai-compatibility>, checked 2026-12-31), but a
+server may ignore it or reject an unsupported value, and a user reports
+`gpt-oss:20b` still reasoning at length with `low`
+(<https://huggingface.co/openai/gpt-oss-20b/discussions/28>, a single report,
+not verified here). The request record
+(`request-<stage>.json`) shows whether the parameter was sent; only the recorded
+split shows whether it had an effect.
+
+**Using it in the follow-up live run.** Rerun the long stories (Cthulhu,
+Sunburn, Blue Cross) on a new empty output root, once without the setting and
+once with `--reasoning-effort low`, on the private server as above. Keep
+`--max-tokens 8192`; input plus a 16,384-token retry already fills the
+32,768-token context for Cthulhu. For each evidence attempt read `output_split`:
+
+- reasoning large and the answer near zero on a truncated attempt confirms that
+  reasoning fills the output;
+- if `low` brings the evidence stage to completion with the reasoning share
+  clearly smaller, long stories fit with the setting;
+- if the answer itself is long, the remedy is a separate item (an evidence
+  cap), not this setting;
+- if the split is unavailable, the server reports neither field and the run
+  cannot decide the question.
+
+A reasoning limit may also change answer quality, so compare verdicts with
+the runs without it, not only completion. Follow the inspection checklist and
+the stop conditions above.

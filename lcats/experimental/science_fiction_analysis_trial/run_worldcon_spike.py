@@ -98,6 +98,9 @@ FAKE_BACKEND = "fake"
 OPENAI_BACKEND = "openai"
 ANTHROPIC_BACKEND = "anthropic"
 OPENAI_COMPATIBLE_BACKEND = "openai-compatible"
+# WI-SF-0139: values accepted by --reasoning-effort (the chat completions
+# reasoning_effort parameter).
+REASONING_EFFORT_CHOICES = ("low", "medium", "high")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -184,6 +187,10 @@ class RunnerOptions:
     composition_earliest: str | None = None
     composition_latest: str | None = None
     composition_dates_file: pathlib.Path | None = None
+    # WI-SF-0139: optional reasoning-length setting forwarded to the
+    # OpenAI-compatible backend. Off by default; it joins the run
+    # configuration and every stage fingerprint only when set.
+    reasoning_effort: str | None = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -992,7 +999,11 @@ def _run_model_stage(
                     model=options.model,
                     input_tokens=error.input_tokens,
                     output_tokens=error.output_tokens,
+                    output_split=getattr(error, "output_split", None),
                 )
+                # Keep the reasoning text with the attempt: if the fallback
+                # text later fails to parse, this raw file is its only record.
+                response.reasoning_content = getattr(error, "reasoning_content", None)
                 response.effective_max_tokens = max_tokens
                 raw_response = response
                 call_outcome = "text_fallback"
@@ -1254,6 +1265,9 @@ def _model_stage_fingerprint(
         "tool_schema_sha256": _hash_text(_stable_json(tool_schema)),
         "payload_sha256": _hash_text(_stable_json(payload)),
     }
+    if options.reasoning_effort is not None:
+        # Only when set, so runs without it keep their existing fingerprints.
+        data["reasoning_effort"] = options.reasoning_effort
     return {
         "version": data["version"],
         "sha256": _hash_text(_stable_json(data)),
@@ -1503,9 +1517,26 @@ def _write_raw_response(
         "cache_read_input_tokens": response.cache_read_input_tokens,
         "text": response.text,
         "tool_result": tool_result,
+        "output_split": _recorded_output_split(getattr(response, "output_split", None)),
     }
+    reasoning_content = getattr(response, "reasoning_content", None)
+    if reasoning_content is not None:
+        # Only the no-tool-call text fallback sets this (WI-SF-0139).
+        payload["reasoning_content"] = reasoning_content
     _write_json_atomic(path, payload, output_root=output_root)
     return path
+
+
+def _recorded_output_split(split: Any) -> dict[str, Any]:
+    """Return the output split to persist for one attempt (WI-SF-0139).
+
+    A backend that does not measure the split leaves it None; that is
+    recorded as unavailable, never as zero reasoning.
+    """
+
+    if isinstance(split, dict):
+        return split
+    return llm_backend.output_split()
 
 
 def _write_raw_artifact_index(
@@ -1567,6 +1598,10 @@ def _write_backend_failure(
         "output_tokens": getattr(error, "output_tokens", 0),
         "effective_max_tokens": getattr(error, "effective_max_tokens", None),
         "raw_content": getattr(error, "raw_content", None),
+        "output_split": _recorded_output_split(getattr(error, "output_split", None)),
+        # Reasoning text is kept apart from raw_content, so a truncated
+        # attempt shows what filled it without changing the parsed answer.
+        "reasoning_content": getattr(error, "reasoning_content", None),
     }
     _write_json_atomic(path, payload, output_root=output_root)
     return path
@@ -3779,7 +3814,9 @@ def _make_backend(options: RunnerOptions) -> llm_backend.LLMBackend:
     if options.backend_kind == FAKE_BACKEND:
         return DeterministicSpikeBackend()
     if options.backend_kind in {OPENAI_BACKEND, OPENAI_COMPATIBLE_BACKEND}:
-        return openai_backend.OpenAIBackend(base_url=options.base_url)
+        return openai_backend.OpenAIBackend(
+            base_url=options.base_url, reasoning_effort=options.reasoning_effort
+        )
     if options.backend_kind == ANTHROPIC_BACKEND:
         return anthropic_backend.AnthropicBackend()
     raise ValueError(f"unsupported backend kind: {options.backend_kind!r}")
@@ -3792,6 +3829,16 @@ def _enforce_run_gate(
     composition_dates: CompositionDates | None = None,
 ) -> None:
     gate = manifest.gates[options.mode]
+    if (
+        options.reasoning_effort is not None
+        and options.backend_kind != OPENAI_COMPATIBLE_BACKEND
+    ):
+        # Any other backend would ignore the setting, yet it would still
+        # change every stage fingerprint and recompute every stage.
+        raise ValueError(
+            "--reasoning-effort is only supported with the "
+            f"{OPENAI_COMPATIBLE_BACKEND} backend, not {options.backend_kind!r}"
+        )
     if options.include_heinlein_temporal:
         # Operator date inputs are checked before any model call, so a typo
         # fails the run immediately instead of after four stages have spent
@@ -4071,6 +4118,11 @@ def _plan(
         "approve_paid": options.approve_paid,
         "approve_full_sample": options.approve_full_sample,
         "resume": options.resume,
+        **(
+            {"reasoning_effort": options.reasoning_effort}
+            if options.reasoning_effort is not None
+            else {}
+        ),
         **({"include_heinlein": True} if options.include_heinlein else {}),
         **(
             {"include_heinlein_temporal": True}
@@ -4752,6 +4804,13 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         "own composition interval; a story with no entry is unbounded; cannot be "
         "combined with --composition-earliest or --composition-latest",
     )
+    parser.add_argument(
+        "--reasoning-effort",
+        choices=REASONING_EFFORT_CHOICES,
+        help="limit the model's reasoning (OpenAI-compatible backend only); "
+        "off by default; sent as the chat completions reasoning_effort "
+        "parameter, which a server may ignore or reject",
+    )
     return parser.parse_args(argv)
 
 
@@ -4781,6 +4840,7 @@ def _options_from_args(args: argparse.Namespace) -> RunnerOptions:
         composition_earliest=args.composition_earliest,
         composition_latest=args.composition_latest,
         composition_dates_file=args.composition_dates_file,
+        reasoning_effort=args.reasoning_effort,
     )
 
 

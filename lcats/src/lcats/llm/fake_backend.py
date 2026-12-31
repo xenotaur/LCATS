@@ -22,12 +22,14 @@ class FakeBackend:
         model: str = "fake-1.0",
         input_tokens: int = 0,
         output_tokens: int = 0,
+        output_split: Optional[dict] = None,
     ):
         self.response_text = response_text
         self.tool_result = tool_result
         self.model = model
         self.input_tokens = input_tokens
         self.output_tokens = output_tokens
+        self.output_split = output_split
         self.calls = []
 
     def complete(
@@ -58,4 +60,5 @@ class FakeBackend:
             input_tokens=self.input_tokens,
             output_tokens=self.output_tokens,
             raw=None,
+            output_split=self.output_split,
         )

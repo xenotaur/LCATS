@@ -127,5 +127,52 @@ class TestFakeBackend(unittest.TestCase):
         self.assertEqual(backend_under_test.calls[1]["tool"], {"name": "t"})
 
 
+class TestOutputSplit(unittest.TestCase):
+    """WI-SF-0139: the output split record."""
+
+    def test_unavailable_split_has_no_numbers(self):
+        self.assertEqual({"available": False}, backend.output_split())
+
+    def test_available_split_records_unit_and_sizes(self):
+        self.assertEqual(
+            {
+                "available": True,
+                "unit": "tokens",
+                "reasoning": 10,
+                "answer": 2,
+                "source": "usage",
+            },
+            backend.output_split("tokens", reasoning=10, answer=2, source="usage"),
+        )
+
+    def test_rejects_unknown_unit_and_missing_reasoning(self):
+        with self.assertRaises(ValueError):
+            backend.output_split("words", reasoning=1)
+        with self.assertRaises(ValueError):
+            backend.output_split("characters")
+
+    def test_response_and_errors_default_to_no_split(self):
+        response = backend.BackendResponse(
+            text="", tool_result=None, model="m", input_tokens=0, output_tokens=0
+        )
+        self.assertIsNone(response.output_split)
+        error = backend.TruncatedResponseError("t", stop_reason="length", max_tokens=1)
+        self.assertIsNone(error.output_split)
+        self.assertIsNone(error.reasoning_content)
+        self.assertIsNone(backend.NoToolCallError("n").reasoning_content)
+
+    def test_fake_backend_passes_a_split_through(self):
+        split = backend.output_split("characters", reasoning=3, answer=4)
+        result = fake_backend.FakeBackend(output_split=split).complete(
+            system="s", messages=[], model="m"
+        )
+        self.assertEqual(split, result.output_split)
+        self.assertIsNone(
+            fake_backend.FakeBackend()
+            .complete(system="s", messages=[], model="m")
+            .output_split
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
