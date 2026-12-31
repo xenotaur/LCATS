@@ -128,16 +128,28 @@ show a spelled-out title and a digit-form alternate title:
   change from one Python run to the next.
 - `gutenberg_source.py` now takes the primary title whenever there is one, and uses an
   alternate only when there is none. That choice does not vary between runs.
-- By its file list at head `3809ddf6`, PR #555 changes neither `gutenberg_source.py`,
-  `gatherers/parser.py` nor `utils/names.py`, so the renames are expected to remain.
+- PR #555 changes neither `gutenberg_source.py` nor `utils/names.py`. It does change
+  `gatherers/parser.py`, but at heads `3809ddf6` and `d6fa68ba` that file still takes
+  `metadata.titles[0]`, so the renames are expected to remain. (Corrected 2026-12-31: this
+  note first said the PR did not change `parser.py`, from a file listing that had been
+  cut off.)
 
 Limits: the current titles were read from the public pages through a summarizing fetch,
 not from the catalog the gather uses. The `gutenbergpy` code read is the copy installed
 on the owner's machine, which may not be the version that ran the old gather. How many
 other stories have an alternate title has not been counted.
 
-**Open choice:** accept the primary-title names for these three, or keep the assessed
-names, which their existing sidecars are attached to.
+**Owner decision, 2026-12-24, names:** accept the primary-title names for ebooks 60862,
+65446 and 66435, because the new code's choice is deterministic. The gather code does not
+change. Left to do with the chosen release option, not in this work item:
+
+- Rename the three `corpora/` story folders, and update their sidecars and the
+  binding-check baseline to match. Past experiment results keep the old names, so record
+  the relocation.
+- Option 1 (carry the assessed files forward) must do this rename first, or it restores the
+  old names.
+- The rename alone does not make these stories pass the binding check, which compares the
+  whole `story.json`.
 
 PR #555's head was `3809ddf6` on 2026-12-18; its commits after `3a93f070` have not been
 read.
