@@ -56,3 +56,7 @@ Example:
 Follow Repository Structure in [STYLE.md](STYLE.md) and the inherited root guidance.
 Keep project/ free of executable code; record decisions there and link to the
 prototype, archival experiment, or tested library that implements them.
+
+Do not make `src/`, `tests/`, `tools/`, `scripts/` or the repository-root
+`experiments/` depend on `experimental/`. See
+[Experimental code boundary](STYLE.md#experimental-code-boundary).

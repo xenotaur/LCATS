@@ -26,6 +26,12 @@ Example:
 - Use table-driven tests with `subTest` where appropriate.
 - For serializers/extractors: add an invariant test such as “result can be `json.dumps`’d”.
 
+## Experimental code
+- Do not import, run or read anything in `lcats/experimental/`. Move the code
+  into `src/lcats/`, or the data into fixtures under `tests/`, first.
+- `dev_tests/experimental_boundary_test.py` checks this. Never add a file to its
+  allowlist. See "Experimental code boundary" in STYLE.md.
+
 ## Parameterized tests
 - Prefer decorator-style parameterized tests for curated case tables:
   - `from parameterized import parameterized`

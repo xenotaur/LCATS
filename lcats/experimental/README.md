@@ -20,9 +20,11 @@ are not a reason to put new executable code into `project/`.
 Name project folders for what they investigate, such as `model_comparison`.
 Move a personal project up to `<project>/` when someone else starts to rely on it.
 
-Package code and tests should not import or read anything here, including
-`users/`. The proposed rule is in
-[the experimental code boundary proposal](../project/design/proposals/proposed/experimental-code-boundary/00_proposal.md).
+Package code, package tests and the repository-root `experiments/` must not
+import, run or read anything here, including `users/`. Code here may use the
+`lcats` package. The rule is
+[STYLE.md's experimental code boundary](../STYLE.md#experimental-code-boundary),
+and a package test checks it.
 
 ## READMEs
 
